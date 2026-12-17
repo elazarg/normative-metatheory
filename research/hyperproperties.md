@@ -68,6 +68,28 @@ If the actor instead sets one **ranking** per label and uses it on every menu, a
 
 The [common witness theorem](../theory/connections.md#complete-registers-and-finite-evidence) gives the general test for a deadline, a response or a ranking shared across cases. A sample refutes the requirement exactly when it excludes every candidate witness. With a complete register one can also use the absence of records.
 
+## Pooling the records of several explanations
+
+An auditor has three possible files, $ab,bc,ac$, with one distinguishable record per case. Each file permits its own choice of priorities. Does one choice work across all three? Yes under the two-record certificate assumption above. Any failure in the pooled file $abc$ would already have shown up in one of the three pairs. For a fixed menu of three acts the answer can change. Let each case rule out just its corresponding act at a single shared label. Every pair permits a common response, yet the triple rules them all out.
+
+Let $\mathcal D$ be the candidate families of histories, $R(T)$ the records available from $T$, and $P_w$ the histories on which witness $w$ succeeds. A family passes when some $w$ covers it, meaning $T\subseteq P_w$. Say that the candidates **cover samples of size at most $k$** if every such sample from $R(\bigcup\mathcal D)$ occurs together in $R(T)$ for at least one $T\in\mathcal D$. The sources of individual records in that candidate may differ from their sources in the pool.
+
+**Bounded witness theorem.** Sample coverage is necessary and sufficient for the following inference to hold for **every** witness task with $k$-safety. If each candidate passes with its own witness, one witness works across all candidates.
+
+If the pool fails, a refuting sample occurs in some candidate by coverage. This contradicts success there. Conversely suppose a small sample $F$ from the pool is missing from every candidate. Offer one witness per $i\in F$. Let it succeed on histories that cannot supply $i$. Each candidate can choose a missing record, while the pool cannot. Failure has the certificate $F$ itself. This also handles $F=\varnothing$ if empty witness types are allowed.
+
+The [unrestricted theorem](../theory/connections.md#when-can-we-use-one-witness-for-all-explanations) requires a greatest candidate. The three pairs have no greatest member. For bounded tasks the assumption can be checked on records alone. It guarantees the inference for the entire class of tasks. A particular task may need less.
+
+**A different test for complete registers.** Let $H(T)$ contain every history whose records all occur in $R(T)$. Equal complete registers always give the same success verdict for a fixed task iff
+
+$$
+\forall w\ \exists v,\qquad H(P_w)\subseteq P_v .
+$$
+
+Indeed $P_w$ passes and has the same register as $H(P_w)$, which must therefore pass. Conversely if $T\subseteq P_w$ and $R(U)=R(T)$, then $U\subseteq H(P_w)\subseteq P_v$. The replacement witness may change. For instance, if two histories have identical records and one witness covers both, a second witness covering only one can fail individual safety without affecting the verdict.
+
+[Lean proofs](../Normative/CommonWitness.lean) of `Hyperproperty.bounded_uniformization_iff` and `common_preserved_iff`.
+
 ## Scope in the metatheory
 
 | Requirement | Evidence and assumptions |

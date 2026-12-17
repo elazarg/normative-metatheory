@@ -63,4 +63,28 @@ This connects two [chapter 4](../theory/realization.md#overlapping-reports) resu
 
 The Lean theorems [`Recovery.replacement_iff`](../Normative/Reservations.lean) and [`Profiles.replacement_iff`](../Normative/Profiles.lean) give the two tests from counts. A private claim must be absent at every other record in the file, including those assigned to other profiles.
 
+## Arbitrary files and actual choice
+
+Suppose the file and menu can both be infinite. A minimal failing subfile need no longer exist. The separating menu in the finite proof still works.
+
+Write $C(A)=\bigcap_{s\in A}L(s)$ for the **common acts** on $A$. Write $D_j$ for an old report cell. A new channel $K$ can replace $D$ on every file and menu iff every nonempty $A$ left together by $K$ admits an old report $j$ with
+
+$$
+A\cap D_j\ne\varnothing,\qquad C(A\cap D_j)=C(A).
+$$
+
+If the test fails, take $A$ as the file and offer all acts outside $C(A)$. Every old report still possible offers a common act from that menu. The new report covering $A$ fails. Conversely apply the test to the part of the file behind each new report. An act supplied by the old policy at the indicated report works throughout that part.
+
+**Against full information** the old report picks a single row. The following three conditions are therefore equivalent.
+
+1. The channel matches full information on every file and menu.
+2. Within each report, every nonempty subfamily of permission sets has a **least** member under inclusion.
+3. The channel admits [aligned priorities](alignment.md#choosing-after-the-menu-is-known) with at least one maximal act on **every** nonempty menu.
+
+For the last equivalence, condition 2 implies nesting by considering pairs. Use the violation ranking. On a given menu restrict attention to rows for which compliance is feasible. If any remain, choose a menu act from the least permission set. It works on all those rows and hence is maximal. If none remain, every menu act is maximal. Conversely, when full information works on a nonempty file, the menu is nonempty and every remaining row admits compliance. Choose a maximal act at each report. Alignment guarantees success.
+
+For example, take $L(n)=\lbrace x\in\mathbb N\mid x\ge n\rbrace$ with a blank report. Every finite file has a most demanding row and aligned priorities exist. On the entire file with menu $\mathbb N$, full information works but no common act exists. Every aligned ranking must put $n+1$ strictly above $n$ for every $n$.
+
+[Lean proofs](../Normative/ReportChoice.lean) of `Channel.substitutes_all_iff`, `substitutes_id_iff_least` and `substitutes_id_iff_attained`.
+
 [Priorities and identity](../theory/connections.md#when-priority-rules-can-replace-information) · [Changing the acts during inquiry](inquiry.md#comparison-when-inquiry-changes-the-options) · [Research index](README.md)

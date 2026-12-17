@@ -89,4 +89,65 @@ theorem common_safety_iff (k : ℕ) :
     obtain ⟨v, hv, hvi⟩ := he hi
     exact hn ⟨v, hw hv, hvi⟩
 
+/-- The complete register determines success iff each witness can be
+replaced by one that also covers all indistinguishable additions. -/
+theorem common_preserved_iff :
+    (∀ T U, seen E T = seen E U → T ∈ common passes → U ∈ common passes) ↔
+      ∀ w, hull E (passes w) ∈ common passes := by
+  constructor
+  · exact fun h w ↦ h _ _ (seen_hull ..).symm ⟨w, Subset.rfl⟩
+  · rintro h T U eq ⟨w, hw⟩
+    obtain ⟨v, hv⟩ := h w
+    refine ⟨v, fun u hu ↦ hv ?_⟩
+    intro i hi
+    obtain ⟨t, ht, hti⟩ := eq.ge (show i ∈ seen E U from ⟨u, hu, hi⟩)
+    exact ⟨t, hw ht, hti⟩
+
+/-- Each small sample from the pooled register occurs together in at
+least one candidate. Its records may have different sources there. -/
+def CoversSamples (E : H → Set I) (k : ℕ) (D : Set (Set H)) : Prop :=
+  ∀ F ∈ atMost E k (⋃₀ D), ∃ T ∈ D, F ⊆ seen E T
+
+theorem CoversSamples.uniformize {E : H → Set I} {k : ℕ} {D : Set (Set H)}
+    {passes : W → Set H} (cover : CoversSamples E k D)
+    (safe : Safety (atMost E k) (common passes)) (ok : ∀ T ∈ D, T ∈ common passes) :
+    ∃ w, ∀ T ∈ D, T ⊆ passes w := by
+  have pooled : ⋃₀ D ∈ common passes := by
+    by_contra hn
+    obtain ⟨F, hf, bad⟩ := safe _ hn
+    obtain ⟨T, ht, sub⟩ := cover F hf
+    exact bad ⟨T, ok T ht, ⟨hf.1.1, sub⟩, hf.2⟩
+  obtain ⟨w, hw⟩ := pooled
+  exact ⟨w, fun _ ht ↦ (subset_sUnion_of_mem ht).trans hw⟩
+
+universe v
+
+/-- If failures have certificates of size at most k, sample coverage
+replaces the greatest-member hypothesis. A missing sample separates
+the two quantifier orders using its own records as witnesses. -/
+theorem bounded_uniformization_iff {I : Type v} (E : H → Set I) (k : ℕ) (D : Set (Set H)) :
+    (∀ (W : Type v) (passes : W → Set H), Safety (atMost E k) (common passes) →
+      (∀ T ∈ D, T ∈ common passes) → ∃ w, ∀ T ∈ D, T ⊆ passes w) ↔
+    CoversSamples E k D := by
+  constructor
+  · intro h F hf
+    by_contra bad
+    let avoids := fun i : F ↦ {t : H | i.val ∉ E t}
+    have survives (U : Set H) : U ∈ common avoids ↔ ¬ F ⊆ seen E U := by
+      constructor
+      · rintro ⟨i, hi⟩ sub
+        obtain ⟨t, ht, hit⟩ := sub i.property
+        exact hi ht hit
+      · intro hn
+        obtain ⟨i, hi, miss⟩ := not_subset.mp hn
+        exact ⟨⟨i, hi⟩, fun t ht hit ↦ miss ⟨t, ht, hit⟩⟩
+    have safe : Safety (atMost E k) (common avoids) := by
+      intro U hu
+      exact ⟨F, ⟨⟨hf.1.1, not_not.mp (mt (survives U).mpr hu)⟩, hf.2⟩,
+        fun ⟨V, hv, hF⟩ ↦ (survives V).mp hv hF.1.2⟩
+    obtain ⟨i, hi⟩ := h F avoids safe fun T ht ↦
+      (survives T).mpr fun sub ↦ bad ⟨T, ht, sub⟩
+    exact (survives _).mp ⟨i, sUnion_subset hi⟩ hf.1.2
+  · exact fun cover _ _ ↦ cover.uniformize
+
 end Normative.Hyperproperty

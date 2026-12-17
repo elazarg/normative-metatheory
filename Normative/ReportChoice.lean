@@ -5,8 +5,8 @@ public import Normative.Objectives
 /-!
 # A fixed task with overlapping reports
 
-Vary both the file and the menu. The tests that distinguish two channels
-are exactly the finite sets of rows that can form a minimal obstruction.
+Vary both the file and the menu. On finite files it suffices to test
+minimal obstructions. Arbitrary files require the full intersection test.
 -/
 
 @[expose] public section
@@ -33,6 +33,58 @@ def Essential (L : S → Set X) (A : Set S) : Prop :=
 def Together (K : Channel S I) (A : Set S) : Prop := ∃ i, A ⊆ K.cell i
 
 variable {K : Channel S I} {D : Channel S J} {L : S → Set X} {A F : Set S} {M : Set X}
+
+/-- Acts acceptable throughout the subfile before the menu is known. -/
+def commonActs (L : S → Set X) (A : Set S) : Set X := {x | ∀ s ∈ A, x ∈ L s}
+
+/-- A replacement works on arbitrary files iff every subfile it can
+leave together has the same common acts as one of the old reports
+restricted to that subfile. Test with all acts outside the intersection. -/
+theorem substitutes_all_iff (K : Channel S I) (D : Channel S J) (L : S → Set X) :
+    (∀ F M, D.Solves L F M → K.Solves L F M) ↔
+    ∀ A, A.Nonempty → K.Together A →
+      ∃ j, (A ∩ D.cell j).Nonempty ∧ commonActs L (A ∩ D.cell j) = commonActs L A := by
+  constructor
+  · rintro transfer A ⟨s, hs⟩ ⟨i, sub⟩
+    have bad : ¬ D.Solves L A (commonActs L A)ᶜ := by
+      intro ok
+      obtain ⟨x, hx, good⟩ := transfer _ _ ok i ⟨s, hs, sub hs⟩
+      exact hx fun t ht ↦ good t ⟨ht, sub ht⟩
+    unfold Solves at bad
+    push Not at bad
+    obtain ⟨j, ne, fail⟩ := bad
+    refine ⟨j, ne, Subset.antisymm ?_ (fun _ good t ht ↦ good t ht.1)⟩
+    intro x hx
+    by_contra hn
+    obtain ⟨t, ht, no⟩ := fail x hn
+    exact no (hx t ht)
+  · intro h F M ok i hi
+    obtain ⟨j, ⟨s, hs, hj⟩, eq⟩ := h _ hi ⟨i, inter_subset_right⟩
+    obtain ⟨x, hx, good⟩ := ok j ⟨s, hs.1, hj⟩
+    refine ⟨x, hx, ?_⟩
+    change x ∈ commonActs L (F ∩ K.cell i)
+    rw [← eq]
+    exact fun t ht ↦ good t ⟨ht.1.1, ht.2⟩
+
+/-- With no finiteness restriction, every nonempty subfile within
+one report must have a least permission set under inclusion. -/
+theorem substitutes_id_iff_least (K : Channel S I) (L : S → Set X) :
+    (∀ F M, (read id).Solves L F M → K.Solves L F M) ↔
+    ∀ A, A.Nonempty → K.Together A → ∃ s ∈ A, ∀ t ∈ A, L s ⊆ L t := by
+  rw [substitutes_all_iff]
+  constructor
+  · intro h A ne together
+    obtain ⟨j, ⟨s, hs, hj⟩, eq⟩ := h A ne together
+    change j = s at hj
+    subst j
+    refine ⟨s, hs, fun t ht x hx ↦ ?_⟩
+    have good : x ∈ commonActs L (A ∩ (read id).cell s) :=
+      fun u hu ↦ (show s = u from hu.2) ▸ hx
+    exact (eq.subset good) t ht
+  · intro h A ne together
+    obtain ⟨s, hs, least⟩ := h A ne together
+    exact ⟨s, ⟨s, hs, rfl⟩, Subset.antisymm
+      (fun _ good t ht ↦ least t ht (good s ⟨hs, rfl⟩)) (fun _ good t ht ↦ good t ht.1)⟩
 
 private theorem separation (K : Channel S I) (h : Essential L A) (ha : A.Nonempty) :
     K.Solves L A {x | ∃ s ∈ A, x ∉ L s} ↔ ¬ K.Together A := by
@@ -119,5 +171,30 @@ theorem aligned_iff_substitutes_id (K : Channel S I) (L : S → Set X) :
     have us : u = s := hu (mem_insert _ _)
     have ut : u = t := hu (mem_insert_of_mem _ rfl)
     exact hxt (us.symm.trans ut ▸ hx)
+
+/-- For arbitrary files the extra requirement on priorities is
+attainment, even on infinite menus. -/
+theorem substitutes_id_iff_attained (K : Channel S I) (L : S → Set X) :
+    (∀ F M, (read id).Solves L F M → K.Solves L F M) ↔
+    ∃ R, K.AlignedObjective L R ∧
+      ∀ i, ∀ M : Set X, M.Nonempty → ((R i).maximal.choose M).Nonempty := by
+  constructor
+  · intro h
+    have aligned := (aligned_iff_substitutes_id K L).mpr fun F _ ↦ h F
+    refine ⟨K.objective L, K.objective_aligned L ((alignedObjective_iff ..).mp aligned), ?_⟩
+    intro i M hm
+    let A := {s ∈ K.cell i | (M ∩ L s).Nonempty}
+    by_cases ne : A.Nonempty
+    · obtain ⟨s, hs, least⟩ := (substitutes_id_iff_least ..).mp h A ne ⟨i, fun _ ht ↦ ht.1⟩
+      obtain ⟨x, hx, ok⟩ := hs.2
+      exact ⟨x, mem_objective hx fun t ht feasible ↦ least t ⟨ht, feasible⟩ ok⟩
+    · obtain ⟨x, hx⟩ := hm
+      exact ⟨x, mem_objective hx fun t ht feasible ↦ (ne ⟨t, ht, feasible⟩).elim⟩
+  · rintro ⟨R, aligned, attained⟩ F M full i ⟨s, hs, _⟩
+    obtain ⟨z, hz, _⟩ := full s ⟨s, hs, rfl⟩
+    obtain ⟨x, hx⟩ := attained i M ⟨z, hz⟩
+    refine ⟨x, hx.1, fun t ht ↦ aligned i t ht.2 M ?_ hx⟩
+    obtain ⟨y, hy, ok⟩ := full t ⟨t, ht.1, rfl⟩
+    exact ⟨y, hy, ok t ⟨ht.1, rfl⟩⟩
 
 end Normative.Channel
