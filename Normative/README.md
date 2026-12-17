@@ -55,16 +55,18 @@ Use `import Normative` for the [whole library](../Normative.lean) or import a si
 
 ## Connections between results
 
-[What a register must remember](../theory/connections.md) gives the joint interpretation of the following proofs.
+[What a register must remember](../theory/connections.md) gives the joint interpretation of the following proofs. [Further consequences](../research/proofs.md) traces the reusable steps and suggests the next statements to check.
 
 | Question | Lean results |
 |---|---|
 | Can moral impact depend only on specified facts? | [MoralView](MoralView.lean) proves the local test `History.impact_iff_supports` and the exact closure criterion `History.impact_view_iff`. [PracticeImpact](PracticeImpact.lean) adds `practice_impact_iff`, `least_compatible` and `refine_practice` for a hidden endorsement shared across histories. |
 | What can establish that an act counted? | [Recognition](Recognition.lean) proves `Charter.enabled_of_future_change`, `Charter.permanent_suffix` and `Charter.forced_bound`. [Reconstruction](Reconstruction.lean) proves the [two recognition tests](../research/recognition.md) in `AttemptTable.realizable_iff` and `AttemptTable.universal_iff`. [RecognitionTest](RecognitionTest.lean) proves the bounded deletion test in `AttemptTable.deletion_iff`. |
-| Which imperfect reports preserve decisions? | [ReportChoice](ReportChoice.lean) proves the directional test `Channel.substitutes_iff` and the equivalence with priority choice against full information in `Channel.aligned_iff_substitutes_id`. |
+| How many extra standards are necessary? | [Silent](Silent.lean) proves the [inspection bound](../research/recognition.md#counting-extra-silent-standards) in `AttemptTable.Explains.inspection_bound`. [Inspection](Inspection.lean) proves `Inspection.cost_iff` and `Inspection.filing_rejected` for a family with exact cost. |
+| Which imperfect reports preserve decisions? | [ReportChoice](ReportChoice.lean) proves the directional test `Channel.substitutes_iff` and the equivalence with priority choice against full information in `Channel.aligned_iff_substitutes_id`. For [arbitrary files](../research/reservations.md#arbitrary-files-and-actual-choice) see `substitutes_all_iff`, `substitutes_id_iff_least` and `substitutes_id_iff_attained`. |
+| Can several loss estimates hold together? | [LossEnvelope](LossEnvelope.lean) proves `Recovery.loss_intervals_iff` and `realize_lossEnvelope` for [partial losses into one target](../research/identification.md#partial-losses-into-one-target). |
 | How does claim identity affect choice? | [ClaimChoice](ClaimChoice.lean) gives `Recovery.guaranteed_budget_iff`, `Recovery.essential_iff`, `Recovery.some_objective`, `Recovery.all_objectives_iff`, `Recovery.no_report_iff_unique` and `Recovery.shared_objective_iff`. |
 | How many claims must be reserved for a report? | [Reservations](Reservations.lean) proves `Recovery.budget_at_least_iff` and `replacement_iff`. [BudgetInterval](BudgetInterval.lean) proves `budget_intermediate` and `budget_iff`. [Profiles](Profiles.lean) handles separate release profiles in `Profiles.budget_iff`, `some_iff`, `every_iff` and `replacement_iff`. |
-| When can the same witness work across explanations? | [CommonWitness](CommonWitness.lean) proves `Hyperproperty.uniformization_iff` and the audit tests `common_possible_iff`, `common_forced_iff`, `common_uniform_iff` and `common_safety_iff`. |
+| When can the same witness work across explanations? | [CommonWitness](CommonWitness.lean) proves `Hyperproperty.uniformization_iff` and the audit tests `common_possible_iff`, `common_forced_iff`, `common_uniform_iff` and `common_safety_iff`. The [pooling tests](../research/hyperproperties.md#pooling-the-records-of-several-explanations) are `bounded_uniformization_iff` and `common_preserved_iff`. |
 
 [Trade](Trade.lean) and [TestDesign](TestDesign.lean) prove the [minimum test design](../research/observations.md). See `Release.trade`, `Release.Design.unique_minimum`, `small_iff` and `extra_iff`. [Rounding](Rounding.lean) proves the [finite obstruction theorem](../research/ordered.md) in `Rounding.finite_test`, with `rational_iff` handling the choice of field. Run `python3 research/test_observations.py` and `python3 research/test_recognition.py` to reproduce the small computational checks.
 

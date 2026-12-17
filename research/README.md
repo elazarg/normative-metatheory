@@ -60,6 +60,7 @@ The models in [chapter 1](../theory/systems.md) differ in the sources of their s
 
 ## Shared mathematics
 
+- [What else follows from the proofs?](proofs.md) traces five results to reusable proof steps and gives six further statements to formalize.
 - [Constructions](constructions.md) gives the common calculations for dependence on a view, joint choice, generation, comparison and update.
 - [Interfaces](interfaces.md) asks which data must cross between two descriptions or survive into the future.
 - [Order theory](information.md) treats the fragment closed under arbitrary unions and intersections. The restrictions matter when a rule needs two inputs jointly.
@@ -68,8 +69,8 @@ The models in [chapter 1](../theory/systems.md) differ in the sources of their s
 
 ## Open problems
 
-**Observation costs.** With known total demand and unrestricted profiles the [minimum collection](observations.md#exact-minimum-for-unrestricted-profiles) is unique. For a specified family the [hitting set and rank tests](observations.md#a-specified-family-of-claims) characterize the minimum. How much can adaptive choices save in the worst case when each test costs one and all profiles are allowed?
+**Observation costs.** With known total demand and unrestricted profiles the [minimum fixed collection](observations.md#exact-minimum-for-unrestricted-profiles) is unique. [Adaptive testing](observations.md#choosing-the-next-test-from-earlier-answers) has linear cost at fixed positive demand and saves nothing at sufficiently high demand. What is the exact worst-case cost between these regimes? For two units, no releases and $i\ge 3$ items, are $2i-1$ tests always necessary?
 
-**Ordered records.** The [finite criterion](ordered.md#a-finite-criterion-with-no-bound-on-the-data) decides when fractional feasibility suffices for all integral data given an order and a set of comparisons. [Separating the records into pieces](ordered.md#a-separator-that-preserves-the-answer-in-both-directions) can reduce that test. We still lack a structural classification like [Sullivant's minor criterion](identification.md#the-exact-graph-criterion-for-incomparable-records) for incomparable records.
+**Ordered records.** The [finite criterion](ordered.md#a-finite-criterion-with-no-bound-on-the-data) decides when fractional feasibility suffices for all integral data given an order and a set of comparisons. [Separating the records into pieces](ordered.md#a-separator-that-preserves-the-answer-in-both-directions) can reduce that test. [Comparisons sharing one endpoint](identification.md#partial-losses-into-one-target) always admit rounding. We still lack a structural classification like [Sullivant's minor criterion](identification.md#the-exact-graph-criterion-for-incomparable-records) for incomparable records.
 
-**The cost of hidden recognition.** The [decision procedure](recognition.md) works with complete finite-state duty records and any finite number of silent standards. It constructs an explanation when possible. What sharp lower bounds on the number of silent standards can be read from the observations when recognition can vary across founding bases? The [delay example](force.md#the-cost-of-delaying-a-duty) settles a restricted case with universal recognition.
+**The cost of hidden recognition.** The [decision procedure](recognition.md) constructs a charter when possible. The [inspection bound](recognition.md#counting-extra-silent-standards) is sharp for a family with variable recognition, while the [delay example](force.md#the-cost-of-delaying-a-duty) counts the standards needed to carry information through repeated steps. How can one combine the constraints from several inspections when the same standards have to transmit information between them?
