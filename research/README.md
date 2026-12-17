@@ -6,19 +6,21 @@ For example, a ranking can be known in advance, in which case we can test whethe
 
 [Introduction](../theory/README.md) · [References](../REFERENCES.md) · [Proof guide](../Normative/README.md) · [Discuss a model](https://github.com/elazarg/normative-metatheory/discussions)
 
+[What a register must remember](../theory/connections.md) connects the results on origins, claim identity, choice and auditing. The [priority tests](../theory/connections.md#when-priority-rules-can-replace-information) show why a separate ranking for each explanation and a single ranking across explanations can require very different information.
+
 ## Systems and their origins
 
 The models in [chapter 1](../theory/systems.md) differ in the sources of their standards, the choices they permit and the way standards enter or leave force.
 
 | Subject | Research notes |
 |---|---|
-| Sources of legal authority | [Kinds and dependence on inputs](kinds.md) · [Public institutions, custom and legal origins](law.md) |
+| Sources of legal authority | [Kinds and dependence on inputs](kinds.md) · [Public institutions, custom and legal origins](law.md) · [Moral impact with limited inputs](law.md#when-moral-assessment-has-limited-inputs) |
 | Preference and permission | [Choice on menus](models.md) · [Rankings from violations](violations.md) |
 | Alignment between systems | [Compliance and alignment](../theory/alignment.md) · [Information needed to choose and to audit](alignment.md) |
 | Objects of moral assessment | [Acts, codes and character](ethics.md) · [Plans, policies and feasibility](plans.md) |
 | Conventions and collective conduct | [Practice and acceptance](practice.md) · [Joint guidance and equilibria](comparison.md) |
 | Obedience and the exercise of power | [Reasons for action and obedience](authority.md) · [Power, amendment and finality](institutions.md) |
-| Inference from observed conduct | [Hidden standards and transmission of authority](force.md) · [Changing authorization](force.md#when-authorized-histories-differ) · [Observable implications of theories](expressiveness.md) |
+| Inference from observed conduct | [Hidden standards and transmission of authority](force.md) · [Observed changes in authorization](force.md#when-authorized-histories-differ) · [Hidden recognition](recognition.md) · [Observable implications of theories](expressiveness.md) |
 
 ## People, institutions and information
 
@@ -45,8 +47,8 @@ The models in [chapter 1](../theory/systems.md) differ in the sources of their s
 | Interpretation across provisions | [Joint readings and marginal probabilities](readings.md) |
 | Performance and discharge | [Credit, shortfall and timing](performance.md) |
 | Obligations over time | [Deadlines and eventual payment](../theory/time.md) · [Requirements on families of histories](hyperproperties.md) |
-| Information needed for a decision | [Substitution and correlations](composition.md) |
-| Identification of claims | [Evidence rules, untested records and simultaneous bounds](identification.md) |
+| Information needed for a decision | [Substitution and correlations](composition.md) · [Named reservations and overlapping reports](reservations.md) |
+| Identification of claims | [Evidence rules, untested records and simultaneous bounds](identification.md) · [Minimum collections of tests](observations.md) · [Fractional and whole claims](ordered.md) |
 
 ## Comparing representations
 
@@ -66,8 +68,8 @@ The models in [chapter 1](../theory/systems.md) differ in the sources of their s
 
 ## Open problems
 
-**Economy of observation.** The [bound on the size of joint tests](identification.md#bounds-on-the-size-of-joint-tests) uses only total demand and allows every combination of evidence and releases up to a given size. For a specified family of claims it may be possible to omit many tests. A characterization of the smallest sufficient collections remains open.
+**Observation costs.** With known total demand and unrestricted profiles the [minimum collection](observations.md#exact-minimum-for-unrestricted-profiles) is unique. For a specified family the [hitting set and rank tests](observations.md#a-specified-family-of-claims) characterize the minimum. How much can adaptive choices save in the worst case when each test costs one and all profiles are allowed?
 
-**Simultaneous bounds on ordered records.** For incomparable records [Sullivant's criterion](identification.md#the-exact-graph-criterion-for-incomparable-records) settles exactly when fractional feasibility suffices for every integral dataset. With inclusions we have a [sufficient condition and necessary tests](identification.md#bounds-for-ordered-records). Testing the antichains of the original order alone misses obstructions exposed by contracting blocks. We lack a characterization for a given order and set of comparisons. Complete columns on a chain have a separate [direct test](identification.md#nested-targets).
+**Ordered records.** The [finite criterion](ordered.md#a-finite-criterion-with-no-bound-on-the-data) decides when fractional feasibility suffices for all integral data given an order and a set of comparisons. [Separating the records into pieces](ordered.md#a-separator-that-preserves-the-answer-in-both-directions) can reduce that test. We still lack a structural classification like [Sullivant's minor criterion](identification.md#the-exact-graph-criterion-for-incomparable-records) for incomparable records.
 
-**Hidden recognition.** The [test across founding bases](force.md#when-authorized-histories-differ) assumes recognition is observable. If we observe only the duties in force after each attempted act, we would like to distinguish cases that require at least one rejected act from those in which all attempts could have counted.
+**The cost of hidden recognition.** The [decision procedure](recognition.md) works with complete finite-state duty records and any finite number of silent standards. It constructs an explanation when possible. What sharp lower bounds on the number of silent standards can be read from the observations when recognition can vary across founding bases? The [delay example](force.md#the-cost-of-delaying-a-duty) settles a restricted case with universal recognition.

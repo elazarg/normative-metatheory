@@ -168,6 +168,33 @@ Moral recognition of a new obligation already follows from moral inertia. Legal 
 
 **Restricted projection.** With the [fixed duty code](kinds.md#three-kinds-on-the-same-frame), no moral addition ever occurs. Impact then requires exactly $V_\ell(s)\cap D=\varnothing$ everywhere, relative to the other legal requirements. The same holds for the loss-minimizing kind when the whole table is constant. In the three-state example a change of losses can instead support the addition of $n$. Take candidate codes $\varnothing,\lbrace n\rbrace$ with total losses $(0,1)$ at 0 and $(1,0)$ thereafter. This forces $n$ into moral force at 1 and recognizes that change. Thus the unrestricted projection does real work.
 
+### When moral assessment has limited inputs
+
+Consider an assessment that can depend on the circumstances of a promise, but cannot consult who entered the minutes. Two histories that agree on the allowed facts must receive the same moral assessment, including when they come from different branches of the institution's history. The unrestricted projection above could instead copy the legal answers, using every fact the legal system uses.
+
+Fix the legal system on a tree and a view $u(h)$ of each history. Ask for **some** moral force $M(h)=m(u(h))$ satisfying impact on $D$. Moral recognition and conduct are otherwise unrestricted. First check the pedigree condition above. Then, separately for each duty $n\in D$, mark the following views.
+
+| Legal observation | Constraint on moral presence of $n$ |
+|---|---|
+| Live at $h$ | Require $u(h)$. |
+| Added on $s\to t$ | Forbid $u(s)$. |
+| Removed on $s\to t$ | Forbid $u(t)$. |
+| Absent at $t$ on a legally recognized designated step $s\to t$ | Draw the implication $u(t)\to u(s)$. |
+
+**Exact test.** Close the required views under the implications. An explanation exists iff the closure misses every forbidden view, for every duty.
+
+To prove necessity, a live legal duty needs a live moral duty. Legal entry must be a new moral entry. A legal duty could not lapse if moral force continued. Finally a moral duty appearing for the first time on the step in the last row would seed a legal duty at $t$, contrary to its absence. Hence if morally present there it must have been present before.
+
+Conversely take precisely that closure as moral presence and recognize all steps morally. Check one transition using the parent's legal membership. Every continuing duty continues morally and every removal ends it. Each addition has a fresh moral entry, a designated label by pedigree and legal recognition by inertia. A spurious seed on an absent duty is ruled out by the last row. The root has no legal duties under comparison, so induction proves impact. This constructs the **least** moral force on the compared duties. It also shows that every implication-closed choice respecting the positive and negative marks works. [Lean checks both directions](../Normative/MoralView.lean).
+
+**Two individually possible recognitions.** From view $a$, one branch adds a duty at view $b$. It requires $b$ and forbids $a$. A second branch passes from $a$ through $c$ to another occurrence of $b$, with the duty legally absent throughout. Make every step designated. The first branch counts. Other legal force stays constant, so either step of the second branch can be rejected. Recognizing just its first step gives $c\to a$, consistent with $c$ false. Recognizing just its second gives $b\to c$, consistent with $c$ true. Recognizing both forces $b\to c\to a$, a contradiction. All three views are distinct. The problem arises only when the two occurrences of $b$ have to agree.
+
+For example the steps could be acts of two different offices. The moral inputs record the circumstances of the parties but omit which office acted. Revealing the office so that the two occurrences of $b$ can be distinguished removes this particular obstruction. In general refining the permitted moral inputs can only enlarge the class of compatible legal histories.
+
+**A link with practice.** One can instead require moral presence to be the intersection of practice at $h$ and a hidden endorsement at $u(h)$, using the [hidden-attitude model](practice.md#eliminate-a-hidden-attitude). In the same four rows substitute the endorsement bit at practiced occurrences and the constant false elsewhere. A required false is impossible. Forbidding false and implications with false premise have no effect. An implication to false forbids its premise. The remaining graph test now gives the least compatible endorsement. This variant treats practice as an additional restriction on the proposed moral account. It illustrates how one shared hidden attitude can constrain several apparent sources of obligation.
+
+### Reinforcement and institutional authority
+
 **Adding reinforcement.** As a separate model, assign each duty $n$ a set of supporting reasons $R_m(s,n)$, nonempty exactly when $n\in V_m(s)$. Have moral recognition cover changes in these reasons. Keep the same designation and recognition requirements for seeding, but allow a seed when $R_m(t,n)\setminus R_m(s,n)$ is nonempty. Continue to propagate while the duty remains in moral force. This deliberately keeps only the fact that a new reason appeared. It does not measure its weight.
 
 With the moral information visible the models differ. A duty supported by $a$ before an enactment and by $a,b$ afterward can now enter legal force. With unrestricted morality and reasons hidden, the projection theorem above is unchanged. Every new legal duty still needs a designated edge. Conversely the earlier construction works with a single reason per duty, present exactly while the duty is live. This comparison illustrates one consequence of distinguishing reinforcement from creation. It is only a model of that distinction in Greenberg's account.

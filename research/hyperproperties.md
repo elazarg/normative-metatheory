@@ -66,6 +66,8 @@ The [chapter 4 decision tables](../theory/realization.md#information-required-fo
 
 If the actor instead sets one **ranking** per label and uses it on every menu, a different bound applies. [Two records suffice](alignment.md#two-records-against-a-common-objective) to refute the existence of such a ranking when each can establish a common label and opposite permission judgments about a pair of acts.
 
+The [common witness theorem](../theory/connections.md#complete-registers-and-finite-evidence) gives the general test for a deadline, a response or a ranking shared across cases. A sample refutes the requirement exactly when it excludes every candidate witness. With a complete register one can also use the absence of records.
+
 ## Scope in the metatheory
 
 | Requirement | Evidence and assumptions |

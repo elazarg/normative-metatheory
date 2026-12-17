@@ -48,6 +48,8 @@ A claim disappears exactly when $Q$ removes every supporting item. Apply the sam
 
 Separate comparisons can miss the pairing. Let statements $i,j$ each support a different one-unit claim and let $e$ release just one. Swap which claim $e$ releases. With both statements admitted all release tests agree. With no releases all withdrawal tests agree. Admit only $i$ and then exercise $e$. The required amounts differ. The [size bound for joint tests](../research/identification.md#bounds-on-the-size-of-joint-tests) shows how much of this experiment suffices when total demand is bounded.
 
+With the total known in advance, the [minimum collection theorem](../research/observations.md) identifies exactly which tests a shortest list must contain. It counts one exact amount as one observation.
+
 ## Bounds on changes in claim identity
 
 Now allow grounds that require several items together. Fix one release profile and take unit claims. The counts $f=f_L$ are known on a finite family of records $\mathcal B$ ordered by inclusion, containing $\varnothing$ and $I$. Assume $f(\varnothing)=0$ and restrict attention to the $f(I)$ claims present at $I$. Each persists when items are added. We seek explanations by sets $A(B)$ of these claims satisfying
@@ -95,6 +97,8 @@ Indeed $d(B,B')=0$ exactly when the class of $B$ is below or equal to that of $B
 With items $i,j$, the counts $0,1,1,2$ on the empty record, the two singletons and the full record admit two explanations. One uses a separate claim for each item. The other uses one claim supported by either item and another requiring both. In contrast, counts $0,1,1,1$ force the very same claim at both singletons because each is comparable to the full record of count one.
 
 Apply the criterion separately to each release profile. Claims in different profiles cannot be interchanged without changing their powers of release. The conclusion concerns unit claims and their behavior on the tested records. The data do not name the creditors, distinguish a two-unit claim from two otherwise identical unit claims, or determine the actual derivations used by a judge.
+
+The same criterion has a consequence for action. Within one release profile, identity is determined up to renaming exactly when, in every explanation, the club can [set priorities for named reservations](connections.md#when-priority-rules-can-replace-information) without learning which record the panel used.
 
 The [next chapter](realization.md) asks what a representation must preserve when we also care about recognition of the releases or a policy for the debtor.
 

@@ -1,0 +1,60 @@
+# Reservations and reports
+
+The [treasurer's problem](../theory/connections.md#one-case-with-two-explanations) starts with two possible records and one release profile. We now allow several records, creditors with different powers of release and reports that overlap. The main distinction is between replacing full information and replacing another imperfect report.
+
+## One budget for a whole report
+
+Use the [increasing explanations](../theory/recovery.md#bounds-on-changes-in-claim-identity) for one release profile. Write $P$ for the finite ordered family of records, $I$ for the full record, $A(s)$ for the set of claims present at $s$ and $f(s)$ for its known cardinality. There are $n=f(I)$ unit claims and no other constraints linking their triggers. Let $K$ be a nonempty set of records left open by a report. Reserve a unit per named claim with no reuse and allow unused reservations.
+
+Once the explanation $A$ is fixed the least budget is $b_A(K)=|\bigcup_{s\in K}A(s)|$. If reservations can wait for the actual record, the least sufficient budget is $\max_{s\in K} f(s)$. How large can the difference be?
+
+**Upper endpoint.** Maximize $\sum_{s\in K}g_s(I)$ subject to the following conditions on nonnegative integer tables on $P$.
+
+1. Each $g_s$ is increasing and $g_s(s)=g_s(I)$.
+2. $f-\sum_{s\in K}g_s$ is nonnegative and increasing.
+
+The optimum is exactly $\max_A b_A(K)$. In any explanation, assign each claim in the union to one record in $K$ where it occurs. Count the claims in group $s$ present at each record to get $g_s$. The unassigned claims give the residual table. Conversely realize the tables and the residual on disjoint sets of labels, using initial segments of the proper lengths. Every label of group $s$ occurs at $s$. Thus the union reaches at least the objective, proving equality. With two records the [path formula](../theory/connections.md#the-cost-of-acting-before-the-file-is-known) eliminates the unknown tables.
+
+**No gaps.** Every integer between $\max_{s\in K}f(s)$ and this optimum occurs. The same operation shows why all lower endpoints can be attained simultaneously. Start with an explanation attaining the maximum for $K$. A claim has an upper set of records on which it occurs. Replace any two incomparable upper sets $U,V$ by $U\cup V,U\cap V$. Both new patterns contain $I$, omit the empty record and preserve every count because the two indicators have the same sum. For any report the number of these two patterns meeting it stays unchanged or falls by one. The sum of squared pattern sizes increases by $2|U\setminus V||V\setminus U|$, so replacement eventually stops. The resulting patterns are nested. At each record the live claims are then an initial segment in order of decreasing pattern size. The union over any report has its minimum size. The bound of one per step proves the assertion for $K$.
+
+For a fixed channel the least budget available before seeing the report is the largest of the budgets of its nonempty cells. The largest possible such budget over explanations is the maximum of their separate upper endpoints. Indeed two maxima commute. The same replacement proof gives all intermediate values of the largest budget. It need not realize each cell's upper endpoint together. With three singleton records of count one and a full count of two, any pair may require two reservations. Three pair reports cannot all require two in one explanation.
+
+## Creditors with different powers
+
+Allow all release experiments. [Inversion](../theory/recovery.md#identification-by-release) supplies counts $f_L$ for each release profile $L$. Name claims separately within profiles. The possible assignments in different profiles are independent and their costs add. For a fixed report the endpoints above add, and all intermediate totals occur. In particular the smallest possible advance budget for $K$ is $\sum_L\max_{s\in K} f_L(s)$. The least budget if the exact record will arrive before reservation is $\max_{s\in K}\sum_L f_L(s)$. These can differ even when each profile is identified perfectly.
+
+For example one claimant can be released by East and another by West. The letter establishes only the first, the minutes only the second, and both together establish both. The profile counts determine the entire assignment. One unit suffices for either singleton record, yet two named reservations are needed if the treasurer cannot tell them apart.
+
+Write $d_L$ for the directed path distance in profile $L$. Compare two preorders on records.
+
+| Relation | Meaning |
+|---|---|
+| $s\preceq_f t$ iff $f_L(s)\le f_L(t)$ for all $L$ | Inclusion is possible, simultaneously for all such comparisons, using initial segments in every profile. |
+| $s\preceq_{\ast} t$ iff $d_L(s,t)=0$ for all $L$ | Inclusion is forced in every explanation by the sharp path bounds. |
+
+The second relation implies the first. Both are preorders since they describe inclusion in one assignment or in every assignment. Compare menus of all named plans, without a fixed budget. The designer sees the explanation, then chooses one preorder on plans per report. By the [alignment test](../theory/alignment.md#one-objective-for-several-situations), the permissible plans must be nested within each cell, equivalently the live sets must be nested in the reverse order.
+
+* **Some** explanation permits such a design iff every report cell is a chain for $\preceq_f$. Necessity uses componentwise cardinalities. The initial segments give sufficiency simultaneously.
+* **Every** explanation permits its own design iff every cell is a chain for $\preceq_{\ast}$. If the vectors of counts cross, neither inclusion can ever hold. Otherwise orient them in nondecreasing order. A failure of forced inclusion gives an explanation with a loss in that direction. Reverse inclusion is impossible in that explanation, by counting even when the totals are equal. The converse is immediate.
+
+In each problem the minimum number of messages when the sender knows the record but must send before the menu arrives is the **width of the corresponding order after identifying ties**. Take a minimum chain partition and send the chain. Conversely even overlapping messages give a chain cover, from which one can select a chain for each class. This is [Dilworth's theorem](https://people.math.gatech.edu/~trotter/book.pdf#page=129) applied twice. With one profile the first width is always one. The second can be arbitrarily large. Give $k$ incomparable singleton records count one, the full record count two and the empty record count zero. Each pair can receive different claims, so the second width is $k$ even with just two claims. **Each individual explanation needs at most two messages**, but a channel selected in advance to work for all explanations needs $k$.
+
+## Replacing another imperfect report
+
+Consider a general task, a fixed set $L(s)$ of acceptable acts per situation. A channel gives each situation one or more possible reports. Ask whether a policy exists on a finite file $F$ with a common menu $M$. The actor sees the report and menu, and the policy must work on every compatible situation in $F$. A report can leave a set $K$ **together** if all members can produce it.
+
+Call a finite nonempty $K$ **essential** for $L$ if each $s\in K$ rules out an act accepted by every other member. Equivalently no row can be dropped without enlarging the intersection of acceptable sets. This describes which sets can be minimal obstructions after a suitable menu restriction, apart from singletons that fail only on the empty menu.
+
+**Replacement theorem.** Channel $D$ can be replaced by $C$ without losing any successful file and menu iff every essential set left together by $C$ can also occur together under $D$.
+
+**Proof.** If $C$ fails, some report has no common response in the file. An empty menu or a single impossible situation defeats both channels. Otherwise take an inclusion-minimal obstruction within the report. Removing a situation leaves an act on the menu that works throughout the remainder. The removed situation must reject it. Thus the obstruction is essential, so it is together under $D$ and $D$ fails too.
+
+Conversely use the essential set itself as the file. Offer one witnessing act per member. No act works throughout the set, but every proper subset has a common choice. Leaving the set together under $C$ alone separates the channels. $\square$
+
+This connects two [chapter 4](../theory/realization.md#overlapping-reports) results. For deterministic views it suffices to check incomparable pairs. Every essential set of size at least two consists of pairwise incomparable rows and equalities of reports are transitive. For arbitrary channels, comparison with **full information** still uses only pairs since full information never leaves a distinct pair together. For two overlapping channels one can need larger sets.
+
+**For named plans** a record rules out a plan that covers all the other records exactly when it has a claim absent everywhere else in $K$. Omit that claim alone to construct the plan. Thus a set is essential exactly when each member has such a claim. Three records requiring one distinct claim each illustrate the difference. One channel leaves any pair together but never the triple, a second leaves all three together. Offer the three two-claim plans. Both channels group the same pairs, but only the first supports a policy. [Lean checks the general theorem](../Normative/ReportChoice.lean) and [the characterization by claims](../Normative/ClaimChoice.lean).
+
+**Testing replacement from counts alone.** In one profile, $K$ is essential in some explanation iff there is an increasing binary table $u_s$ on $P$ for each $s\in K$, equal to one at $s$ and zero on $K\setminus\lbrace s\rbrace$, such that $f-\sum_s u_s$ is nonnegative and increasing. Necessity removes one distinct witnessing claim per member. Conversely make precisely these claims and realize the residual by initial segments. With multiple profiles assign each witness to one profile and check the residuals separately. To guarantee replacement in **every** explanation, check the together condition on exactly the sets passing this feasibility test. If one set fails the comparison, its witnessing explanation and separating menu suffice.
+
+[Priorities and identity](../theory/connections.md#when-priority-rules-can-replace-information) · [Changing the acts during inquiry](inquiry.md#comparison-when-inquiry-changes-the-options) · [Research index](README.md)

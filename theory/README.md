@@ -55,6 +55,10 @@ The bus goes to the wrong gate. [Responsibility for a missed inquiry](responsibi
 
 The team hires a taxi. The panel orders the club to reimburse the fare. [Obligations over time](time.md) compares two orders, one with a deadline and one without. [Requirements on families of histories](../research/hyperproperties.md) then examines promises about the handling of all such claims.
 
+## How the results fit together
+
+[What a register must remember](connections.md) follows the treasurer's decision across the four chapters and the case studies. It shows when identifying claims is equivalent to being able to set priorities without seeing the file. It also asks when a single rule can work across all explanations of the evidence.
+
 ## Notation and terminology
 
 The first chapter uses a **frame** to specify the situations, the actors, the acts they can perform and the possible events. Different systems can be compared on the same frame.

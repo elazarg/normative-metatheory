@@ -169,6 +169,8 @@ Consider a [moral impact account](../research/law.md#law-and-morality-as-a-pair)
 
 Hiding unrestricted morality leaves **exactly two conditions** on otherwise admissible legal systems. No duty in $D$ is initially live, and additions occur only at designated events. Necessity follows by tracing each duty to its origin. Conversely take moral force to be the legally live duties in $D$ and recognize every occurrence morally. Legal inertia already guarantees recognition of every addition. Induction gives precisely the proposed legal duties.
 
+If the moral system must use the same assessment wherever specified facts agree, copying the legal history may be impossible. The [restricted test](../research/law.md#when-moral-assessment-has-limited-inputs) identifies exactly which facts can be shared across histories without a contradiction.
+
 **Scope of the model.** [Greenberg's discussion of pre-existing moral obligations](https://yalelawjournal.org/article/the-moral-impact-theory-of-law) also includes duties altered or reinforced by legal institutions. An enactment can add a reason to honor an existing duty while the duty remains in moral force throughout. A comparison of membership before and after the event misses that change. The result here concerns new entries only.
 
 If the impact requirement covers every standard including grants, it conflicts with an institution that needs a live grant for any change and must have an effective enactment. No first grant could arise. Restricting it to duties leaves room for founding powers.
@@ -186,6 +188,8 @@ Every step is a direct image or the identity, and intersection with the duty sto
 **Relation to dataflow analysis.** The fixed sequence uses the familiar composition of union-preserving maps. In the finite setting [Reps, Horwitz and Sagiv, Theorems 3.3 and 3.5](https://web.stanford.edu/class/archive/cs/cs295/cs295.1086/papers/p49-reps.pdf#page=5) represent distributive dataflow functions by relations and compose them along paths. Our transmission step is the case with no output from the empty stock. A rejected step uses the identity relation. The question about authority is when the same sequence of relations applies under a change of basis.
 
 **Variation in recognition.** Suppose an act in jurisdiction counts exactly when some live grant authorizes it. Keep jurisdiction facts and transmission relations fixed. If every act of $w$ counts from each of $L,L'$, then each also counts from their union and the equality still holds. At every step the combined stock is the union of the two stocks, so it contains an authorizing grant and the next direct image again preserves that union. Thus a duty unique to the combined basis can refute independent transmission even when grants can lapse. The [full test](../research/force.md#when-authorized-histories-differ) also uses which acts would count next.
+
+If we observe only the duties after each attempted act, the [hidden recognition test](../research/recognition.md) distinguishes unavoidable rejection from an inconsistent transmission account. The test uses observations from later events as well as the ones immediately after the attempt.
 
 ## Power and outcome
 

@@ -4,6 +4,8 @@ Laws, moral codes and conventions guide conduct. They can also give people the p
 
 This project studies mathematical accounts of such **normative systems**. Two theories may describe the same rules in different terms. They may also agree on every decision we have observed and disagree about the effect of a single amendment. A **metatheory** compares the assumptions of these theories and the conclusions they entail.
 
+**[What a register must remember](theory/connections.md)** brings the results together through one decision. A club knows it owes one bus. That settles the budget for a voucher either team can use. It can still leave the treasurer unable to make a reservation in a team's name. The difference connects the source of the duty, the evidence for it, the identity of the claimant and the information required for action.
+
 ## Preference, permission and power
 
 Suppose a club requires teams to submit their rosters by Friday. It encourages submission by Thursday to give the organizers time to prepare. The secretary has authority to register a roster even after the deadline.

@@ -53,6 +53,20 @@ Use `import Normative` for the [whole library](../Normative.lean) or import a si
 | Obligations over time | [Temporal](Temporal.lean) proves the safety and liveness decomposition in `Records.decompose`. `Records.safety_iff_preserved` characterizes preservation by records. `Temporal.hide_date` projects a dated order to eventual payment. `Temporal.robust_payment_iff` gives the [common deadline test](../theory/time.md#the-deadline-implicit-in-a-guarantee). |
 | Families of histories | [Hyperproperty](Hyperproperty.lean) proves the [singleton test](../research/hyperproperties.md#the-unit-of-assessment), shows that a uniform bound on payment delays is hyperliveness and bounds evidence against a common policy in `Hyperproperty.uniform_safety`. |
 
+## Connections between results
+
+[What a register must remember](../theory/connections.md) gives the joint interpretation of the following proofs.
+
+| Question | Lean results |
+|---|---|
+| Can moral impact depend only on specified facts? | [MoralView](MoralView.lean) proves the local test `History.impact_iff_supports` and the exact closure criterion `History.impact_view_iff`. |
+| What can establish that an act counted? | [Recognition](Recognition.lean) proves `Charter.enabled_of_future_change`, `Charter.permanent_suffix` and `Charter.forced_bound`. The [full reconstruction](../research/recognition.md) has a mathematical proof and an executable test. Lean covers the necessary conditions listed here. |
+| Which imperfect reports preserve decisions? | [ReportChoice](ReportChoice.lean) proves the directional test `Channel.substitutes_iff` and the equivalence with priority choice against full information in `Channel.aligned_iff_substitutes_id`. |
+| How does claim identity affect choice? | [ClaimChoice](ClaimChoice.lean) gives `Recovery.guaranteed_budget_iff`, `Recovery.essential_iff`, `Recovery.some_objective`, `Recovery.all_objectives_iff`, `Recovery.no_report_iff_unique` and `Recovery.shared_objective_iff`. |
+| When can the same witness work across explanations? | [CommonWitness](CommonWitness.lean) proves `Hyperproperty.uniformization_iff` and the audit tests `common_possible_iff`, `common_forced_iff`, `common_uniform_iff` and `common_safety_iff`. |
+
+The [minimum test designs](../research/observations.md) and [fractional feasibility criterion](../research/ordered.md) are proved in the research notes. Run `python3 research/test_observations.py` and `python3 research/test_recognition.py` to reproduce the small computational checks.
+
 The formal results have local hypotheses. Grant generation and moral impact use the full tree of finite event histories, with the newest event at the head of a list. A hearing has one judge and one ruling. The allocation test assumes interchangeable units and exclusive credit. The proofs leave merging histories, review procedures, more general matching rules and most of the alternative accounts in the research notes open.
 
 [Return to the introduction](../README.md) · [Read the chapters](../theory/README.md) · [Ask about a proof](https://github.com/elazarg/normative-metatheory/discussions)

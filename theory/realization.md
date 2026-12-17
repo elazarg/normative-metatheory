@@ -152,6 +152,8 @@ This theorem compares **views**, even when a single failure needs more than two 
 
 In particular a report distinguishing $\lbrace a\rbrace$ from $\lbrace a,b\rbrace$ alone can be dropped for all these existence tests. It still tells the actor when $b$ is an option. The [inquiry result](../research/inquiry.md#simplification-of-reports) extends the theorem to adaptive requests for total, fixed reports. It also shows why a request that can fail needs a separate account of availability.
 
+For [overlapping reports on a fixed task](../research/reservations.md#replacing-another-imperfect-report), compare all groups in which each row rules out some act accepted by the others. With the three sets $\lbrace a,b\rbrace,\lbrace b,c\rbrace,\lbrace a,c\rbrace$, a report leaving the triple together can be distinguished from a family leaving every pair together but never the triple. For comparison with full information, pairs still suffice.
+
 ---
 
 [Reading guide](README.md) · [Proof guide](../Normative/README.md) · [Previous chapter](recovery.md) · [Case study in responsibility](responsibility.md) · [Open questions](../research/README.md#open-problems)

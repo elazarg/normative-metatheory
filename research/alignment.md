@@ -55,6 +55,8 @@ Existence of an aligned objective per report is then **2-safety** in the sense o
 
 For comparison, disproving a common **response on a fixed menu** can require one record per act. When the fixed menu offers a permitted act in every case, requiring success over all finite menus including that one is stronger. Its failure can be easier to establish. In both arguments the auditor can see something the actor cannot. [`Hyperproperty.objective_safety`](../Normative/Objectives.lean) states the certificate hypothesis.
 
+The [reservation problem](reservations.md) applies these comparisons when the permission sets themselves depend on a hidden assignment of claims. It gives the exact message counts when the sender chooses a reporting rule before learning that assignment.
+
 ## Inclusion of policies
 
 Now fix one menu and ask whether **every policy** that meets source requirements $L_s$ also meets target requirements $P_s$. A policy chooses an act for each report, and it must work on every occasion that could give that report. Assume the source admits a policy. The exact test is
