@@ -126,6 +126,33 @@ Implement the machines by individual standards as follows.
 
 After a counted word, the permanent copies are precisely those for its suffixes in $K_0$, including the empty suffix. Equal copies may merge. From the empty basis the whole word contributes the prescribed answer, shorter suffixes add nothing outside it by (P), and concatenation closure prevents any shorter suffix enabling an extra step. From a nonempty basis the optional tokens supply the full answer by (O). By (P) and the compatibility check, permanent copies can add neither an unwanted duty nor an unwanted authorization. Thus the machines have the specified valid words and outputs. Missing edges preserve the observed continuation, which proves the claim for attempted words as well. $\square$
 
+## Counting extra silent standards
+
+A filing leaves the list of duties empty. On inspection the clerk sometimes has to arrange a bus. How many standards must the institution retain to distinguish the files? Count only **extra** standards, excluding the permanent token, the optional founders and all visible duties. Allow any of those named standards to grant authority and transmit other standards.
+
+**The inspection bound.** Choose rows consisting of a basis and an attempted history ending with no visible duties. Choose columns consisting of one inspection event and a duty to look for. Each column must pass a control test. At the initial stock with **all** founders, the inspection provably counts and leaves its specified duty absent. Use the [continuation test](#read-the-entire-future-of-a-record) to certify that an inspection counts, even if its immediate effect is invisible.
+
+Enter a one when the duty appears after the inspection. Enter a zero when it stays absent and the inspection provably counts. Leave all other entries open. A rectangle consists of a set of rows crossed with a set of columns.
+
+**Every explanation needs at least as many extra standards as it takes rectangles to cover all the ones without covering any certified zero.** Indeed, the control test rules out every founder and the permanent token as a source of the column's duty. No visible duty is live at the start of any row. Each extra standard gives one rectangle. Take the rows where it is live and the columns where it transmits the indicated duty. A new duty requires a counted step and a source, so these rectangles cover every one. A counted step transmits the whole stock, so they miss every certified zero.
+
+Here is why the open entries matter. Let a filing of type $i$ leave $g$, founder $p_i$ and a single extra standard $z$. Inspection $j$ needs $p_j$, which sends a duty to log the inspection. On every inspection $z$ sends the bus duty if the inspection counts. At the full initial basis each inspection produces only the log duty. After filing, the bus duty appears exactly on the diagonal. The other inspections are rejected. Treating those absences as certified zeros would charge one extra standard per file. One suffices. To implement filing, let $g$ authorize it and send itself and $z$, with only the matching founder sending itself.
+
+### A family with exact cost
+
+Choose any finite binary matrix $M$. Take two optional founders $p,q$. Starting with no duties or file, specify the observations after every attempted history by these rules.
+
+* A filing of type $i$ replaces the file and clears both duties when $p$ is present. Otherwise it leaves everything unchanged.
+* Inspection $j$ clears the file and replaces the duties. It always requires the clerk to log the inspection. It also requires a bus exactly when $q$ is present and the file held some $i$ with $M_{ij}=1$.
+
+With both founders, the rows immediately after each filing and the columns testing for a bus give exactly $M$. The new log duty certifies every inspection in the matrix and at the control. The minimum number of extra standards is **the Boolean rank of $M$**, the least number of all-one rectangles covering its ones.
+
+The bound above proves necessity. For sufficiency keep $g,p,q$ whenever present. Give $p$ the power to file. On a counted filing, $q$ sends one standard for each rectangle containing that row. Give $g$ the power to inspect and let it send the log duty on each inspection. Each rectangle standard sends the bus duty exactly on inspections in its column set. All other transmissions except the three persistence loops are empty. This also implements repeated filings, repeated inspections and the other founding bases.
+
+For an $n$ by $n$ identity matrix the exact cost is $n$. Two diagonal entries in one rectangle would force a zero entry into it. More generally a pair of diagonal ones needs separate rectangles as soon as **one** crossed entry is a certified zero. And any positive cell forces a rejection somewhere. After filing then inspecting, neither singleton basis produces the bus duty and their union does. The inspections must have counted on both singleton bases because the log duty appeared. The [union law](../Normative/Reconstruction.lean) therefore places a rejection at the filing itself on at least one singleton basis.
+
+[Lean checks the general bound](../Normative/Silent.lean) in `AttemptTable.Explains.inspection_bound` and the diagonal test in `RectangleCover.diagonal`. The [complete construction](../Normative/Inspection.lean) proves `Inspection.cost_iff` and `Inspection.filing_rejected`. The control and empty-row assumptions belong to the bound. Other histories can place additional constraints on a general charter.
+
 ## Locating a particular rejection
 
 One can ask whether a **specified** attempt counted, or whether several guesses about receipts are jointly possible. Keep the complete finite-state duty data. The following extension deals with any finite list of such questions.

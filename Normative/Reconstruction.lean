@@ -41,6 +41,22 @@ structure Reduced : Prop where
   reach : ∀ q, ∃ L w, q = t.act w (t.root L)
   separate : ∀ q r, (∀ v, t.out (t.act v q) = t.out (t.act v r)) → q = r
 
+def answer (L : Set P) (w : List E) := t.out (t.act w (t.root L))
+
+/-- Some continuation distinguishes the attempt from its omission. -/
+def Revealed (t : AttemptTable E P Q D) (L : Set P) (w : List E) (e : E) : Prop :=
+  ∃ v, t.answer L (v ++ e :: w) ≠ t.answer L (v ++ w)
+
+theorem Reduced.revealed_iff {t : AttemptTable E P Q D} (red : t.Reduced)
+    (L : Set P) (w : List E) (e : E) :
+    t.Revealed L w e ↔ t.step e (t.act w (t.root L)) ≠ t.act w (t.root L) := by
+  simp only [Revealed, answer, act_append, act, comp_apply]
+  constructor
+  · rintro ⟨v, hv⟩ eq
+    exact hv (by rw [eq])
+  · intro ne
+    exact not_forall.mp fun same ↦ ne (red.separate _ _ same)
+
 def basis (g : N) (f : P → N) (L : Set P) : Set N := insert g (f '' L)
 
 @[simp] theorem basis_empty (g : N) (f : P → N) : basis g f ∅ = {g} := by simp [basis]
@@ -117,22 +133,17 @@ def actual (w : List E) : Row P Q := fun L ↦ {q |
 
 variable {t c g f d}
 
-private theorem forced (red : t.Reduced) (hc : t.Explains c g f d) (L : Set P)
-    (w : List E) (e : E) (h : t.step e (t.act w (t.root L)) ≠ t.act w (t.root L)) :
+theorem Explains.enabled (h : t.Explains c g f d) {L w e} (r : t.Revealed L w e) :
     c.enabled e (c.stock (basis g f L) w) := by
-  by_contra hn
-  apply h
-  apply red.separate
-  intro v
-  change t.out (t.act v (t.act (e :: w) (t.root L))) = _
-  rw [← comp_apply (f := t.act v), ← t.act_append, ← comp_apply (f := t.act v) (g := t.act w),
-    ← t.act_append, ← hc.2.2, ← hc.2.2]
-  exact by_contra fun ne ↦ hn (c.enabled_of_future_change (fun F ↦ d ⁻¹' F) ne)
+  obtain ⟨v, hv⟩ := r
+  exact c.enabled_of_future_change (fun F ↦ d ⁻¹' F) (v := v) (by
+    simpa only [h.2.2, answer] using hv)
 
 theorem necessary (red : t.Reduced) (hc : t.Explains c g f d) :
     t.Viable (t.act '' {w | c.authorized {g} w}) (range (actual t c g f)) := by
+  have force (L w e) (ne : t.step e (t.act w (t.root L)) ≠ t.act w (t.root L)) :=
+    hc.enabled ((red.revealed_iff L w e).mpr ne)
   obtain ⟨inj, pg, read⟩ := hc
-  have force := forced red (show t.Explains c g f d from ⟨inj, pg, read⟩)
   constructor
   · intro L
     change t.out (t.act [] (t.root L)) = ∅
@@ -408,7 +419,15 @@ def Universal : Prop :=
   ∃ (N : Type) (_ : Finite N) (c : Charter E N) (g : N) (f : P → N) (d : D → N),
     t.Explains c g f d ∧ ∀ L w, c.authorized (basis g f L) w
 
-def answer (L : Set P) (w : List E) := t.out (t.act w (t.root L))
+/-- A single comparison of three answers only needs authorization
+of the word at the two smaller bases. -/
+theorem Explains.answer_union {t : AttemptTable E P Q D} {c : Charter E N}
+    {g : N} {f : P → N} {d : D → N} (h : t.Explains c g f d) {L M : Set P} {v : List E}
+    (hl : c.authorized (basis g f L) v) (hm : c.authorized (basis g f M) v) :
+    t.answer (L ∪ M) v = t.answer L v ∪ t.answer M v := by
+  have eq : basis g f (L ∪ M) = basis g f L ∪ basis g f M := by
+    ext; simp [basis, image_union, or_assoc]
+  simp only [answer, ← h.2.2, eq, (c.combine hl hm).2, preimage_union]
 
 /-- Deciding whether every attempt could count needs just two laws
 in addition to the initial condition. -/
@@ -419,10 +438,7 @@ theorem universal_iff [Finite P] [Finite Q] [Finite D] (red : t.Reduced) :
   constructor
   · rintro ⟨N, _, c, g, f, d, hc, valid⟩
     refine ⟨(necessary red hc).initial, ?_, ?_⟩
-    · intro L M v
-      have eq : basis g f (L ∪ M) = basis g f L ∪ basis g f M := by
-        ext; simp [basis, image_union, or_assoc]
-      simp only [answer, ← hc.2.2, eq, (c.combine (valid L v) (valid M v)).2, preimage_union]
+    · exact fun L M v ↦ hc.answer_union (valid L v) (valid M v)
     · intro v w
       have hv := valid ∅ v
       rw [basis_empty] at hv
