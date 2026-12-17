@@ -59,7 +59,7 @@ Use `import Normative` for the [whole library](../Normative.lean) or import a si
 
 | Question | Lean results |
 |---|---|
-| Can moral impact depend only on specified facts? | [MoralView](MoralView.lean) proves the local test `History.impact_iff_supports` and the exact closure criterion `History.impact_view_iff`. |
+| Can moral impact depend only on specified facts? | [MoralView](MoralView.lean) proves the local test `History.impact_iff_supports` and the exact closure criterion `History.impact_view_iff`. [PracticeImpact](PracticeImpact.lean) adds `practice_impact_iff`, `least_compatible` and `refine_practice` for a hidden endorsement shared across histories. |
 | What can establish that an act counted? | [Recognition](Recognition.lean) proves `Charter.enabled_of_future_change`, `Charter.permanent_suffix` and `Charter.forced_bound`. [Reconstruction](Reconstruction.lean) proves the [two recognition tests](../research/recognition.md) in `AttemptTable.realizable_iff` and `AttemptTable.universal_iff`. |
 | Which imperfect reports preserve decisions? | [ReportChoice](ReportChoice.lean) proves the directional test `Channel.substitutes_iff` and the equivalence with priority choice against full information in `Channel.aligned_iff_substitutes_id`. |
 | How does claim identity affect choice? | [ClaimChoice](ClaimChoice.lean) gives `Recovery.guaranteed_budget_iff`, `Recovery.essential_iff`, `Recovery.some_objective`, `Recovery.all_objectives_iff`, `Recovery.no_report_iff_unique` and `Recovery.shared_objective_iff`. |

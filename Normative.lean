@@ -8,6 +8,7 @@ public import Normative.Scheme
 public import Normative.Explanation
 public import Normative.Origins
 public import Normative.MoralView
+public import Normative.PracticeImpact
 public import Normative.Authority
 public import Normative.Recognition
 public import Normative.Reconstruction
