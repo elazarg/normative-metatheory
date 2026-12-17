@@ -30,6 +30,8 @@ Every remaining coefficient is strictly less than one. Otherwise subtract one co
 
 **Lower bound.** Totals zero and one are immediate. For two, take any pattern with positive weight. At every record with count one give the second claim the opposite bit. At constant records keep the common bit. On a compared or inclusion pair with two count-one endpoints the bits must be equal throughout the support or opposite throughout it. Indeed the count of joint ones is integral and either zero or one. The second pattern respects the same relation, including equality on inclusions. Constant endpoints impose only the given counts. Thus the two patterns give a whole explanation. $\square$
 
+[Lean checks the finite criterion](../Normative/Rounding.lean) in `Rounding.finite_test`. The proof of the upper bound works for any binary columns. The proof for total two tracks all four cells of a pair table after subtracting one pattern. Theorem `rational_iff` justifies testing rational feasibility even if the original weights are real.
+
 ## A separator that preserves the answer in both directions
 
 The finite test can be applied to smaller pieces. The important question is what the two pieces must agree on to [combine their explanations](interfaces.md#conditions-for-independent-descriptions).
