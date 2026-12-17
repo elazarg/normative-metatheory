@@ -60,7 +60,7 @@ Use `import Normative` for the [whole library](../Normative.lean) or import a si
 | Question | Lean results |
 |---|---|
 | Can moral impact depend only on specified facts? | [MoralView](MoralView.lean) proves the local test `History.impact_iff_supports` and the exact closure criterion `History.impact_view_iff`. |
-| What can establish that an act counted? | [Recognition](Recognition.lean) proves `Charter.enabled_of_future_change`, `Charter.permanent_suffix` and `Charter.forced_bound`. The [full reconstruction](../research/recognition.md) has a mathematical proof and an executable test. Lean covers the necessary conditions listed here. |
+| What can establish that an act counted? | [Recognition](Recognition.lean) proves `Charter.enabled_of_future_change`, `Charter.permanent_suffix` and `Charter.forced_bound`. [Reconstruction](Reconstruction.lean) proves the [two recognition tests](../research/recognition.md) in `AttemptTable.realizable_iff` and `AttemptTable.universal_iff`. |
 | Which imperfect reports preserve decisions? | [ReportChoice](ReportChoice.lean) proves the directional test `Channel.substitutes_iff` and the equivalence with priority choice against full information in `Channel.aligned_iff_substitutes_id`. |
 | How does claim identity affect choice? | [ClaimChoice](ClaimChoice.lean) gives `Recovery.guaranteed_budget_iff`, `Recovery.essential_iff`, `Recovery.some_objective`, `Recovery.all_objectives_iff`, `Recovery.no_report_iff_unique` and `Recovery.shared_objective_iff`. |
 | When can the same witness work across explanations? | [CommonWitness](CommonWitness.lean) proves `Hyperproperty.uniformization_iff` and the audit tests `common_possible_iff`, `common_forced_iff`, `common_uniform_iff` and `common_safety_iff`. |
