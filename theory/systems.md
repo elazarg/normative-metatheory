@@ -59,6 +59,22 @@ A code can take the form of a preorder on acts. The ranking may depend on the si
 
 A **greatest** act ranks at least as high as every act on the menu. A **maximal** act has no strictly better rival on that menu. If the menu contains just two incomparable acts, both are maximal and neither is greatest. If the two acts are tied, both are greatest as well as maximal. On a universe of just these two acts, observing maximal choices on every menu will therefore never distinguish a tie from incomparability.
 
+### Permission, availability and incentives
+
+A club awards a prize to the highest scoring entrant. Only members may receive it. A visitor scores 10 and a member scores 9. If the club checks eligibility after selecting the winner and makes no replacement, nobody receives the prize. If it compares only eligible entrants, the member wins. A third intervention, reducing the visitor's score by one point, leaves both entrants tied. The scoring rule would then select both entrants before any eligibility check.
+
+Let $M$ be the available acts, $P$ the permitted acts and $C$ a rule for choosing among the available acts. The example separates three operations.
+
+| Operation | Mathematical effect |
+|---|---|
+| Screen the chosen acts for permission | Keep $C(M)\cap P$. |
+| Remove prohibited acts before choosing | Choose from the smaller menu, giving $C(M\cap P)$. |
+| Change the merits of the alternatives | Change the comparison used to derive $C$, holding $M$ fixed. |
+
+A rule satisfies **contraction** if a selected act remains selected on every smaller menu that still offers it. Under contraction, $C(M)\cap P\subseteq C(M\cap P)$. The example shows how the inclusion can be strict. The [test for equality](../research/models.md#screening-and-restricting-a-menu) identifies the permission sets for which the order of operations makes no difference.
+
+There is a separate question of evidence. A rule can agree with compliance whenever a permissible act is available yet give a different answer when every option is prohibited. The [smallest-menu test](../research/models.md#agreement-when-compliance-is-possible) shows which comparisons suffice to establish this limited agreement.
+
 ## From force to guidance
 
 Give each $n$ a set of satisfying acts $P_n(s,a)$, taking all acts when the standard is silent. At fixed $s,a$ put

@@ -93,6 +93,43 @@ First apply the pair theorem. Let $P$ be the acts without loops. The table gives
 
 Thus preorders correspond bijectively to $\mathcal G$, strict partial orders to $\mathcal M$, and pairs $(P,r\text{ on }P)$ to $\mathcal H$. For maximal choice two preorders have identical guidance iff their strict parts agree. Even observing every menu can leave ties indistinguishable from incomparability. See also [Dietrich and List on choice representation](https://personal.lse.ac.uk/list/PDF-files/WhatMatters.pdf).
 
+For pairwise guidance accepting every singleton, [`Guidance.greatest_iff` and `Guidance.maximal_iff`](../Normative/Guidance.lean) check the two transitivity tests. For greatest choice the transitive relation is survival against a rival. For maximal choice it is exclusion by a rival.
+
+## Screening and restricting a menu
+
+Fix a permission set $P$. We compare the two procedures in the [prize example](../theory/systems.md#permission-availability-and-incentives) on every menu $M$.
+
+$$
+C(M)\cap P=C(M\cap P).
+$$
+
+Assume the [pair theorem](#one-relation-on-acts) applies. Write $xDy$ if $x\in C(\lbrace x\rbrace)$ and $xE_Cy$. Thus $y$ can disqualify an act $x$ that would be chosen alone. The singleton condition removes the rows of acts that already fail on their own.
+
+**Equality test.** The two procedures agree for every $M$ exactly when $P$ is closed under $D$. In other words, if $x$ is permitted and $xDy$, then $y$ must also be permitted.
+
+**Proof.** If a prohibited $y$ disqualifies a permitted $x$, use the pair $\lbrace x,y\rbrace$. Screening the choices loses $x$, while removing $y$ first leaves $x$ chosen alone. Conversely, suppose $P$ is closed. An act selected on $M\cap P$ is selected alone by contraction. It survives all the permitted rivals in $M$ by the pair theorem, and all the prohibited rivals by closure. Hence it belongs to $C(M)\cap P$. Contraction gives the reverse inclusion.
+
+This puts the compatible permission sets in the [bounds and implications class](information.md#bounds-and-implications) with no fixed bounds beyond the empty set and $X$. They are closed under arbitrary unions and intersections. The least compatible extension of a given permission set contains exactly the acts reachable from it by zero or more $D$ steps.
+
+**Every permission set.** Without any assumptions on $C$, the two procedures agree for every $P$ and $M$ exactly when $C$ is itself a fixed constraint. Take $M=X$ to get $C(P)=C(X)\cap P$ for every $P$. Conversely, two intersections commute.
+
+See [`screen_subset`, `screen_eq_restrict_iff_closed` and `screen_all_iff`](../Normative/Guidance.lean).
+
+## Agreement when compliance is possible
+
+A different comparison asks whether $C(M)=M\cap P$ whenever $M$ offers at least one permitted act. We may have access only to a family of menus. Suppose this family includes $X$ and for each $x,y$ contains a least menu $H(x,y)$ containing both. With unrestricted menus, $H(x,y)=\lbrace x,y\rbrace$.
+
+**Smallest-menu test.** Under contraction, agreement on every such menu offering a permitted act is equivalent to both conditions below.
+
+1. Every permitted act belongs to $C(X)$.
+2. For every prohibited $x$ and permitted $y$, the act $x$ is absent from $C(H(x,y))$.
+
+**Proof.** Agreement gives both tests directly. Conversely, contraction carries permission from $X$ down to any menu still offering the act. If a prohibited $x$ were selected alongside an available permitted $y$, contraction to $H(x,y)$ would contradict the second test. When $P$ is empty both tests and the agreement statement are vacuous.
+
+Expansion plays no role here. For example, if a timetable must offer all sessions of a course together, the smallest timetable containing two sessions can include further sessions. The test uses the actual smallest available menu.
+
+See [`agrees_iff_smallest` and `agrees_iff_pairs`](../Normative/Guidance.lean).
+
 ## Priority and combination
 
 **Lexicographic rankings.** For a finite list of preorders, pass to the next level only on a tie, meaning both $xRy$ and $yRx$ hold at this level. Incomparability stops the comparison. This gives a preorder. For two levels its relation is strict priority at the first level or first-level indifference followed by a weak second-level comparison. Transitivity follows since either strict first-level step makes the composite strict there, and two ties invoke transitivity at level two. Iterate. Single-level lists recover every preorder, so unrestricted lexical ranking adds no class. Complete inputs give precisely the complete preorders.

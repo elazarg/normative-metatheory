@@ -88,6 +88,118 @@ theorem pairwise_iff (C : Guidance X) :
       exact (h L hL).2 y hy
   · exact fun ⟨hc, he⟩ => ⟨_, eq_pairwise hc he⟩
 
+variable {C : Guidance X}
+
+/-- Whether an act survives the presence of a single rival. The diagonal
+records the choice on singleton menus. -/
+def survives (C : Guidance X) (x y : X) : Prop := x ∈ C.choose {x, y}
+
+theorem survives_pairwise {r : X → X → Prop} (hr : ∀ x, r x x) (x y : X) :
+    (pairwise r).survives x y ↔ r x y := by
+  change (x ∈ ({x, y} : Set X) ∧ ∀ z ∈ ({x, y} : Set X), r x z) ↔ _
+  simp [hr x]
+
+theorem mem_iff_survives (hc : C.Contracts) (he : C.Expands) (M : Set X) (x : X) :
+    x ∈ C.choose M ↔ x ∈ M ∧ ∀ y ∈ M, C.survives x y := by
+  exact Set.ext_iff.mp (congrArg (fun D => D.choose M) (eq_pairwise hc he)) x
+
+/-- Restricting the offers first can only add to the result of screening
+the original choices for permission. -/
+theorem screen_subset (hc : C.Contracts) (P M : Set X) :
+    C.choose M ∩ P ⊆ C.choose (M ∩ P) :=
+  fun _ h => hc Set.inter_subset_left ⟨C.subset M h.1, h.2⟩ h.1
+
+/-- For a pairwise rule the order of screening and choice is immaterial
+exactly when individually eligible, permitted acts survive every prohibited rival. -/
+theorem screen_eq_restrict_iff (hc : C.Contracts) (he : C.Expands) (P : Set X) :
+    (∀ M, C.choose M ∩ P = C.choose (M ∩ P)) ↔
+      ∀ x ∈ P, x ∈ C.choose {x} → ∀ y ∉ P, C.survives x y := by
+  constructor
+  · intro h x hx eligible y hy
+    have eq : ({x, y} : Set X) ∩ P = {x} := by
+      ext z
+      simp only [Set.mem_inter_iff, Set.mem_insert_iff, Set.mem_singleton_iff]
+      grind
+    have e := h {x, y}
+    rw [eq] at e
+    exact ((Set.ext_iff.mp e x).mpr eligible).1
+  · intro h M
+    apply Set.Subset.antisymm (screen_subset hc P M)
+    intro x hx
+    have hm := C.subset _ hx
+    have eligible := hc (Set.singleton_subset_iff.mpr hm) (Set.mem_singleton x) hx
+    refine ⟨(mem_iff_survives hc he M x).mpr ⟨hm.1, ?_⟩, hm.2⟩
+    intro y hy
+    by_cases hp : y ∈ P
+    · exact (mem_iff_survives hc he _ _).mp hx |>.2 y ⟨hy, hp⟩
+    · exact h x hm.2 eligible y hp
+
+/-- A rival can disqualify an act only if the act could be chosen alone. -/
+def disqualifiedBy (C : Guidance X) (x y : X) : Prop :=
+  x ∈ C.choose {x} ∧ ¬ C.survives x y
+
+/-- The permission sets for which the two orders agree are precisely the
+sets closed under the implications from acts to their disqualifying rivals. -/
+theorem screen_eq_restrict_iff_closed (hc : C.Contracts) (he : C.Expands) (P : Set X) :
+    (∀ M, C.choose M ∩ P = C.choose (M ∩ P)) ↔
+      ∀ x ∈ P, ∀ y, C.disqualifiedBy x y → y ∈ P := by
+  rw [screen_eq_restrict_iff hc he]
+  constructor
+  · intro h x hx y d
+    exact Classical.byContradiction fun hy => d.2 (h x hx d.1 y hy)
+  · intro h x hx eligible y hy
+    exact Classical.byContradiction fun bad => hy (h x hx y ⟨eligible, bad⟩)
+
+/-- Even without the pairwise assumptions, order never matters for any
+permission set exactly when choice itself is a fixed constraint. -/
+theorem screen_all_iff (C : Guidance X) :
+    (∀ P M, C.choose M ∩ P = C.choose (M ∩ P)) ↔
+      ∀ M, C.choose M = M ∩ C.choose Set.univ := by
+  constructor
+  · intro h M
+    simpa only [Set.univ_inter, Set.inter_comm M] using (h M Set.univ).symm
+  · intro h P M
+    rw [h M, h (M ∩ P), Set.inter_right_comm]
+
+/-- Compare the answers only when at least one permitted option is available. -/
+def AgreesWhereFeasible (C : Guidance X) (P : Set X) (menus : Set (Set X)) : Prop :=
+  ∀ M ∈ menus, (M ∩ P).Nonempty → C.choose M = M ∩ P
+
+/-- For a choice rule satisfying contraction, one checks permitted acts on
+the largest menu and excluded acts on the smallest relevant menus. -/
+theorem agrees_iff_smallest {C : Guidance X} (hc : C.Contracts) (P : Set X)
+    (menus : Set (Set X)) (top : Set.univ ∈ menus) (hull : X → X → Set X)
+    (mem : ∀ x y, hull x y ∈ menus)
+    (contains : ∀ x y, x ∈ hull x y ∧ y ∈ hull x y)
+    (least : ∀ M ∈ menus, ∀ x ∈ M, ∀ y ∈ M, hull x y ⊆ M) :
+    AgreesWhereFeasible C P menus ↔
+      P ⊆ C.choose Set.univ ∧ ∀ x ∉ P, ∀ y ∈ P, x ∉ C.choose (hull x y) := by
+  constructor
+  · intro h
+    constructor
+    · intro y hy
+      rw [h _ top ⟨y, Set.mem_univ _, hy⟩]
+      exact ⟨Set.mem_univ _, hy⟩
+    · intro x hx y hy
+      rw [h _ (mem x y) ⟨y, (contains x y).2, hy⟩]
+      exact fun hxy => hx hxy.2
+  · rintro ⟨best, exclude⟩ M hm ⟨y, hmy, hy⟩
+    ext x
+    constructor
+    · intro hx
+      have hmx := C.subset M hx
+      refine ⟨hmx, ?_⟩
+      by_contra bad
+      exact exclude x bad y hy (hc (least M hm x hmx y hmy) (contains x y).1 hx)
+    · exact fun hx => hc (Set.subset_univ M) hx.1 (best hx.2)
+
+/-- For unrestricted menus, the smallest menu containing two acts is their pair. -/
+theorem agrees_iff_pairs (hc : C.Contracts) (P : Set X) :
+    C.AgreesWhereFeasible P Set.univ ↔
+      P ⊆ C.choose Set.univ ∧ ∀ x ∉ P, ∀ y ∈ P, ¬ C.survives x y :=
+  agrees_iff_smallest hc P Set.univ (Set.mem_univ _) (fun x y => {x, y})
+    (fun _ _ => Set.mem_univ _) (by simp) (fun _ _ _ hx _ hy => Set.pair_subset hx hy)
+
 end Guidance
 
 namespace Ranking
@@ -143,4 +255,64 @@ theorem maximal_violations_eq_compliance (F : Set N) (P : N → Set X) (M : Set 
     exact ⟨hx, fun y _ _ => best h y⟩
 
 end Ranking
+
+namespace Guidance
+
+variable {C : Guidance X}
+
+/-- On pairwise guidance accepting every singleton, greatest-element
+representation is equivalent to transitivity of survival against one rival. -/
+theorem greatest_iff (hc : C.Contracts) (he : C.Expands) (hs : ∀ x, C.survives x x) :
+    (∃ R : Ranking X, R.greatest = C) ↔
+      ∀ x y z, C.survives x y → C.survives y z → C.survives x z := by
+  constructor
+  · rintro ⟨R, h⟩ x y z
+    rw [← h]
+    simp only [Ranking.greatest, survives_pairwise (r := R.ge) R.refl]
+    exact R.trans
+  · intro ht
+    exact ⟨⟨_, hs, fun {x y z} => ht x y z⟩, (eq_pairwise hc he).symm⟩
+
+theorem not_survives_maximal (R : Ranking X) (x y : X) :
+    ¬ R.maximal.survives x y ↔ R.ge y x ∧ ¬ R.ge x y := by
+  rw [Ranking.maximal, survives_pairwise (fun _ => id)]
+  exact not_imp
+
+/-- For maximal-element choice it is failure of survival that must be
+transitive. Its converse is the strict part of the representing ranking. -/
+theorem maximal_iff (hc : C.Contracts) (he : C.Expands) (hs : ∀ x, C.survives x x) :
+    (∃ R : Ranking X, R.maximal = C) ↔
+      ∀ x y z, ¬ C.survives x y → ¬ C.survives y z → ¬ C.survives x z := by
+  constructor
+  · rintro ⟨R, h⟩ x y z
+    rw [← h, not_survives_maximal, not_survives_maximal, not_survives_maximal]
+    rintro ⟨hyx, bad⟩ ⟨hzy, _⟩
+    exact ⟨R.trans hzy hyx, fun hxz => bad (R.trans hxz hzy)⟩
+  · intro tr
+    let R : Ranking X :=
+      { ge := fun x y => x = y ∨ ¬ C.survives y x
+        refl := fun _ => .inl rfl
+        trans := by
+          rintro x y z (rfl | h) k
+          · exact k
+          rcases k with rfl | k
+          · exact .inr h
+          · exact .inr (tr _ _ _ k h) }
+    have comp (x y) : (R.ge y x → R.ge x y) ↔ C.survives x y := by
+      constructor
+      · intro h
+        by_contra bad
+        rcases h (.inr bad) with e | k
+        · subst y; exact bad (hs x)
+        · exact tr x y x bad k (hs x)
+      · rintro h (e | k)
+        · exact .inl e.symm
+        · exact (k h).elim
+    refine ⟨R, ?_⟩
+    calc
+      R.maximal = pairwise C.survives :=
+        congrArg pairwise (funext fun x => funext fun y => propext (comp x y))
+      _ = C := (eq_pairwise hc he).symm
+
+end Guidance
 end Normative
