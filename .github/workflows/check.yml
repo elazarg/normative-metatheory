@@ -23,3 +23,7 @@ jobs:
           use-mathlib-cache: true
       - name: Check the anonymous examples
         run: lake env python3 experiment/inputs.py --check
+      - name: Check the recognition examples
+        run: python3 research/test_recognition.py
+      - name: Check the observation designs
+        run: python3 research/test_observations.py

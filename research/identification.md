@@ -43,6 +43,8 @@ For sharpness, suppose there are at least $t+2$ coordinates including at least o
 
 If $I$ is nonempty and $|I|+|\Lambda|\le t+1$, the observations suffice at every volume. They supply all proper-subset counts and the full set occurs zero times because $G$ is nonempty. Subtract counts of strict supersets in decreasing order of size. The argument requires integer demand and individually sufficient items. For joint grounds a claim requiring all of a large file could be absent on every small record.
 
+The [minimum collection theorem](observations.md) instead fixes the total and counts the tests themselves. It shows exactly which full-record baselines can be omitted from a shortest list.
+
 ## Extension to untested records
 
 Use the increasing model with only nonempty positive grounds. Let $\mathcal B$ be the tested records, including $\varnothing$ and $I$, with one count table $f$ for one release profile. Assume it has an explanation. For any $B\subseteq I$ put
@@ -147,6 +149,8 @@ Give each of the eight records count two and the full record count four. Each in
 **A stronger necessary test.** One can contract blocks before testing antichains. Partition the interior records into blocks, each connected by inclusion or comparison edges within the block. Require that the order inherited between blocks, after transitive closure, is acyclic. Keep the requested comparisons between blocks. If the contracted problem has a fractional counterexample, so does the original.
 
 To see this, copy each block's count to all its members, request zero on internal comparisons and copy the losses on external comparisons. A fractional solution copies row by row. In any integer solution equal counts along an inclusion force equal sets. The same holds on an internal comparison because its loss is zero. Connectivity forces a single set on the whole block. Such a solution would descend to the contracted problem. In particular, the antichain test is necessary after **every** such contraction.
+
+For the general ordered case, a [finite criterion and a decomposition along shared records](ordered.md) reduce the question for all totals to a bounded test. The decomposition uses the pattern counts recoverable on the overlap.
 
 ## Mathematical antecedents
 
