@@ -45,6 +45,29 @@ $$
 
 when the denominator is positive. The likelihood concerns receipt of the report. Treating it as proof of its content requires ruling out receipt when the content is false. A report expected equally in every state leaves belief unchanged. An impossible report leaves this rule undefined. One [revision](https://plato.stanford.edu/entries/logic-belief-revision/) alternative fixes a plausibility preorder on all histories and takes the most plausible among those compatible with the new observation, allowing previously discarded histories to return.
 
+## When do two reports count twice?
+
+Two scouts say the gate is clear. Should the convoy leave? Suppose the gate is clear on one day in three. Each scout says “clear” on four out of five clear days and one out of five blocked days. The convoy leaves if the chance of a clear gate reaches three quarters.
+
+After one positive report the chance is $2/3$. After two it depends on how the reports were produced. Write $q$ for the chance that both say “clear” on a clear day, and $r$ for the chance that both say it on a blocked day. Clear and blocked days start in the ratio one to two. [Bayes' rule](https://plato.stanford.edu/entries/bayes-theorem/) therefore gives
+
+$$
+\Pr(\text{clear}\mid\text{both say clear})=\frac{q}{q+2r}.
+$$
+
+The decision turns on a single inequality, $q\ge 6r$.
+
+| How the reports arise | $q$ | $r$ | Chance the gate is clear | Leave? |
+|---|---|---|---|---|
+| The scouts make independent errors given the state of the gate | $16/25$ | $1/25$ | $8/9$ | Yes |
+| The second scout copies the first | $4/5$ | $1/5$ | $2/3$ | No |
+
+**How much copying changes the decision?** Suppose the second scout copies with probability $p$ and otherwise takes an independent reading. The choice to copy is independent of the gate and of what either scout would have seen on a separate watch. Then $q=(16+4p)/25$ and $r=(1+4p)/25$. Substitution gives $p\le 1/2$ as the exact condition for leaving. Each scout's individual reliability stays the same throughout.
+
+**What if we know only the two individual error rates given each state?** On clear days the two positive reports must overlap on at least $3/5$ of days. On blocked days they can overlap on at most $1/5$. Thus the chance after two positive reports can be as low as $3/5$. This happens if the scouts' mistakes never coincide on clear days and always coincide on blocked days. Conversely, if mistakes never coincide on blocked days, two positive reports guarantee a clear gate. Mixing these accounts gives every intermediate value. The individual rates alone leave the decision open.
+
+The [executable example in Law](https://github.com/elazarg/law/blob/main/experiments/confidence/README.md#a-second-note-counts-only-as-far-as-it-is-separate) checks the independent and copied cases. The calculation here also covers other patterns of dependence. The probability describes the evidence. The [standard for a decision](adjudication.md#what-is-proved) supplies the cutoff. Neither fact establishes who has authority to order departure.
+
 ## What the group knows
 
 Fix a finite nonempty group $G$. Let $E=\bigcup_{p\in G}E_p$. Three conditions at $s$ ask whether $P$ contains the following sets.
