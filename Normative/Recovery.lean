@@ -65,6 +65,32 @@ theorem Explains.bounds [DecidableEq C] {A : P → Finset C} (hA : Explains f A)
   rw [← hA.2, ← hA.2]
   exact le_card_sdiff _ _
 
+omit [OrderBot P] in
+/-- Number two disjoint groups separately. If the first is absent at y
+and the second fits there, exactly the first group is lost from x. -/
+theorem realize_split {g : P → ℕ} (g_le : ∀ p, g p ≤ f p)
+    (steps : ∀ p q : P, p ≤ q → g p ≤ g q ∧ f p - g p ≤ f q - g q) :
+    ∃ A : P → Finset (ℕ ⊕ ℕ), Explains f A ∧
+      ∀ x y, g y = 0 → f x - f y ≤ g x → (A x \ A y).card = g x := by
+  let h := fun p => f p - g p
+  let A := fun p => (range (g p)).disjSum (range (h p))
+  refine ⟨A, ⟨?_, ?_⟩, ?_⟩
+  · intro p q hpq
+    exact disjSum_mono (range_mono (steps p q hpq).1) (range_mono (steps p q hpq).2)
+  · intro p
+    simp only [A, card_disjSum, card_range]
+    exact Nat.add_sub_of_le (g_le p)
+  · intro x y gy lo
+    have hh : h x ≤ h y := by
+      simp only [h, gy, Nat.sub_zero]
+      omega
+    have loss : A x \ A y = (range (g x)).disjSum (∅ : Finset ℕ) := by
+      ext (i | i)
+      · simp [A, gy]
+      · simp [A]
+        exact fun hi => hi.trans_le hh
+    rw [loss, card_disjSum, card_range, card_empty, Nat.add_zero]
+
 /-- Every loss between the counting bound and the least path charge occurs.
 The two summands label two disjoint groups of claims, each numbered by
 order of appearance. Restricting the labels to those used at a greatest
@@ -85,26 +111,11 @@ theorem sharp_bounds (hf : Monotone f) (x y : P) (t : ℕ) :
     have inc := hf hpq
     dsimp [h, g]
     omega
-  let A := fun p => (range (g p)).disjSum (range (h p))
-  refine ⟨A, ⟨?_, ?_⟩, ?_⟩
-  · intro p q hpq
-    obtain ⟨hg, hh⟩ := steps p q hpq
-    exact disjSum_mono (range_mono hg) (range_mono hh)
-  · intro p
-    simp only [A, card_disjSum, card_range]
-    exact Nat.add_sub_of_le (g_le p)
-  · have gx : g x = t := min_eq_left hhi
-    have gy : g y = 0 := Nat.eq_zero_of_le_zero
-      ((min_le_right _ _).trans (Path.refl (f := f) y).bound)
-    have hh : h x ≤ h y := by
-      simp only [h, gx, gy, Nat.sub_zero]
-      omega
-    have loss : A x \ A y = (range t).disjSum (∅ : Finset ℕ) := by
-      ext (i | i)
-      · simp [A, gx, gy]
-      · simp [A]
-        exact fun hi => hi.trans_le hh
-    rw [loss, card_disjSum, card_range, card_empty, Nat.add_zero]
+  obtain ⟨A, hA, loss⟩ := realize_split g_le steps
+  have gx : g x = t := min_eq_left hhi
+  have gy : g y = 0 := Nat.eq_zero_of_le_zero
+    ((min_le_right _ _).trans (Path.refl (f := f) y).bound)
+  exact ⟨A, hA, (loss x y gy (gx.symm ▸ hlo)).trans gx⟩
 
 /-- The zero-cost comparisons are precisely the inclusions forced by the counts. -/
 theorem forced_subset_iff (hf : Monotone f) (x y : P) :

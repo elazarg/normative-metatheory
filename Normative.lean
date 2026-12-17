@@ -24,6 +24,7 @@ public import Normative.Trade
 public import Normative.TestDesign
 public import Normative.Rounding
 public import Normative.Recovery
+public import Normative.LossEnvelope
 public import Normative.Identity
 public import Normative.Policy
 public import Normative.Channel

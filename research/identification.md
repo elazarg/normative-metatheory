@@ -78,6 +78,34 @@ For **different targets**, all upper bounds need not be compatible. Take the emp
 
 For a symmetric measure, the largest possible size of $A(B)\mathbin{\triangle}A(B')$ is $2d(B,B')-f(B)+f(B')$. This is also the least path length when each comparable step is charged the absolute change in count. On every path the drops minus the rises telescope to $f(B)-f(B')$.
 
+### Partial losses into one target
+
+Suppose an investigator knows only intervals $l(P)\le g(P)\le u(P)$ for the losses into $Y$. Use nonnegative integers, with $[0,f(P)]$ for an unmeasured loss. Even individually sharp intervals can conflict. If $P\subseteq Q$, a claim lost from $P$ must also be lost from $Q$. For instance, let $P,Q,Y$ have counts $1,2,2$, with $Y$ incomparable with both and three claims in all. Loss one from $P$ and loss zero from $Q$ are separately possible and jointly impossible.
+
+**Interval test.** One explanation meets all the intervals iff for every $P,Q$,
+
+$$
+f(P)-f(Y)\le u(P),\qquad
+l(P)\le d(P,Y),\qquad
+l(P)\le d(P,Q)+u(Q).
+$$
+
+Every failure is witnessed by at most two supplied intervals, with the order and counts fixed. Necessity follows from the individual bounds and the fact that a claim lost from $P$ to $Y$ is lost either from $P$ to $Q$ or from $Q$ to $Y$.
+
+**The greatest feasible losses.** Propagate the caps along shortest paths. Put
+
+$$
+G(P)=\min\left(d(P,Y),\ \min_Q\lbrace d(P,Q)+u(Q)\rbrace\right).
+$$
+
+The preceding argument bounds every feasible loss by $G(P)$. The tests give $l(P)\le G(P)$ and taking $Q=P$ gives $G(P)\le u(P)$. Each term in the minimum is at least $f(P)-f(Y)$ by the counting bound on distance and the first test. Also $G(Y)=0$ and $G(P)\le f(P)$.
+
+The triangle inequality gives $G(P)\le d(P,Q)+G(Q)$. Apply this in both directions to $P\subseteq Q$. The upward step is free and the reverse step costs $f(Q)-f(P)$, so **both** $G$ and $f-G$ are increasing. Number the two groups separately by initial segments. At $Y$ the first group is empty and the second holds $f(Y)$ names, enough to contain the second group at every record. The loss from each $P$ is exactly $G(P)$.
+
+[Lean checks the split](../Normative/Recovery.lean) in `Recovery.realize_split` and the [simultaneous maximum and interval test](../Normative/LossEnvelope.lean) in `realize_lossEnvelope` and `loss_intervals_iff`. The latter proofs need a preorder with a least element and increasing counts. They allow infinitely many records.
+
+**Consequence for [rounding](ordered.md).** On any finite order, if every requested comparison touches one common record, fractional feasibility suffices for integral data. Reverse losses where necessary by the identity below, then set both endpoints to the requested value. All three inequalities hold for fractional weights since the counting and path arguments add nonnegative masses. The construction uses only integers. This argument also works for integral intervals. It places no restriction on the graph of immediate inclusions.
+
 ## A joint test for any collection of losses
 
 Continue with one release profile, finite tested records $\mathcal B$ including $\varnothing,I$, increasing counts $f$ with $f(\varnothing)=0$, and $n=f(I)$ unit claims. Write $\ell(P,Y)=|A(P)\setminus A(Y)|$. We are given proposed values for some entries of $\ell$. A small set of records meeting all the comparisons can reduce the size of the test considerably.
