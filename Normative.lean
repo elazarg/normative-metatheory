@@ -34,6 +34,9 @@ public import Normative.AlignmentEvidence
 public import Normative.Objectives
 public import Normative.ReportChoice
 public import Normative.ClaimChoice
+public import Normative.Reservations
+public import Normative.BudgetInterval
+public import Normative.Profiles
 public import Normative.Examples
 
 /-! Normative systems and their representations. Each module can also be
