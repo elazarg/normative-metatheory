@@ -12,6 +12,7 @@ public import Normative.PracticeImpact
 public import Normative.Authority
 public import Normative.Recognition
 public import Normative.Reconstruction
+public import Normative.RecognitionTest
 public import Normative.Power
 public import Normative.Evidence
 public import Normative.Hearing
