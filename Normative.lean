@@ -16,8 +16,17 @@ public import Normative.Withdrawals
 public import Normative.Recovery
 public import Normative.Identity
 public import Normative.Policy
+public import Normative.Channel
+public import Normative.Causality
+public import Normative.Responsibility
+public import Normative.Dispatch
+public import Normative.Temporal
+public import Normative.Hyperproperty
+public import Normative.Alignment
+public import Normative.AlignmentEvidence
+public import Normative.Objectives
 public import Normative.Examples
 
 /-! Normative systems and their representations. Each module can also be
-imported separately. The mathematical account is in the four chapters in
-`theory/`. -/
+imported separately. The four chapters and the case studies in `theory/`
+give the mathematical account. -/
