@@ -1,47 +1,46 @@
 # Normative metatheory
 
-**How can a referee make the wrong call and still decide the game?**
+Laws, moral codes and conventions guide conduct. They can also give people the power to change what others may or must do. A promise can create a duty, a creditor can release a debtor, and a court can settle a dispute even when its ruling is mistaken.
 
-Imagine a league where the referee's decision is final. The ball stays inside the line. From the referee's angle it looks out. The referee calls it out, and play restarts.
+This project studies mathematical accounts of such **normative systems**. Two theories may describe the same rules in different terms. They may also agree on every decision we have observed and disagree about the effect of a single amendment. A **metatheory** compares the assumptions of these theories and the conclusions they entail.
 
-Three questions have different answers. Did the ball go out? Was the call reasonable given what the referee saw? Did the call settle what happens next? A theory that gives us only the final score loses the distinction.
+## Preference, permission and power
 
-This project compares ways of describing **normative systems**. These include laws, moral codes, conventions and the rules of a game. *Normative* means that we ask what someone may, must or has the power to do. *Metatheory* means that we study what different accounts assume, where they agree, and what evidence could tell them apart.
+Suppose a club requires teams to submit their rosters by Friday. It encourages submission by Thursday to give the organizers time to prepare. The secretary has authority to register a roster even after the deadline.
 
-[Start with examples](theory/README.md) · [Explore the research](research/README.md) · [Browse references](REFERENCES.md) · [Check the proofs](Normative/README.md) · [Join the discussion](https://github.com/elazarg/normative-metatheory/discussions)
+Filing on Thursday meets both standards. Filing on Friday meets only the binding one. The club therefore has a reason to prefer Thursday, although it permits either day. A team that files on Saturday breaks the rule. If the secretary registers the roster, the players are nevertheless eligible to play.
 
-## One example you can test
+The example separates three judgments. **Preference** compares the merits of the alternatives. **Permission** determines which of them the team may choose. **Power** concerns the effect of the secretary's act. The distinctions matter even when every team files on Thursday.
 
-A club requires teams to file their roster by Friday. It encourages teams to file by Thursday. The secretary has authority to register late rosters.
+## Two rules for deriving permissions
 
-| Filing day | Meets the deadline? | Meets the earlier target? | Can the secretary register it? |
-|---|---|---|---|
-| Thursday | Yes | Yes | Yes |
-| Friday | Yes | No | Yes |
-| Saturday | No | No | Yes |
+Consider two ways of deriving permissions from the club's standards. The first requires compliance with every binding standard. The second requires the best available option. Suppose Thursday ranks above Friday and both rank above Saturday.
 
-Thursday is better than Friday. Both are permitted. Filing on Saturday breaks the rule, yet the filing can still take effect.
+| Days available to the team | Compliance with the deadline | Best available option |
+|---|---|---|
+| Friday | Friday | Friday |
+| Thursday and Friday | Thursday or Friday | Thursday |
+| Saturday | No permitted option | Saturday |
 
-Now change the club's rule. Teams must file on the **best day available**. When only Friday is available, filing then is permitted. Offer Thursday as well, and Friday ceases to be permitted. A single extra option separates the two theories.
+The first rule judges a filing against a fixed deadline. Adding Thursday to the available days cannot make a Friday filing late. The second rule compares Friday with its alternatives, so adding Thursday changes the verdict.
 
-[Chapter 1](theory/systems.md#what-do-the-rules-predict-together) proves exactly when a ranking and a set of permissions can come from one collection of standards under the first rule. It also shows how little we can infer about authority when we are free to invent the grants of power after seeing the results.
+The deadline illustrates **independence of the menu**. Holding the team and the situation fixed, an act that meets the deadline remains permissible on every menu that contains it. An act that misses the deadline remains impermissible even when it is the only option.
 
-## What would you like to know?
+A second restriction arises when the same standards also determine the ranking. Suppose one act ranks at least as high as another exactly when it meets every standard the other meets. If the second act meets all the binding standards, the first must meet them too. Permission therefore extends to every act ranked at least as high as a permissible one, including acts tied with it.
 
-| Question | Where to look |
-|---|---|
-| What might distinguish law from morality or a convention? | [Sources, practices and powers](theory/systems.md#what-could-make-a-system-law) |
-| Can the same person be judge and witness? | [Who fills each role](research/participation.md) and [what information the judge may use](research/adjudication.md#when-the-judge-saw-the-event) |
-| When does a second witness add evidence? | [Two scouts, one report and the effect of copying](research/belief.md#when-do-two-reports-count-twice) |
-| When does a ruling create an obligation? | [The record, the decision and its effects](theory/cases.md) |
-| Do two promises require two deliveries? | [What performance can reveal](theory/recovery.md) |
-| What can a summary safely leave out? | [What a representation preserves](theory/realization.md) |
-| Can a reader recognize the subject from anonymous mathematics? | [The blind reading experiment](experiment/README.md) |
+[Chapter 1](theory/systems.md#joint-representation-of-rankings-permissions-and-recognition) proves a converse. If we are free to choose the standards, these two conditions suffice to represent the entire pattern of rankings and permissions. [Chapter 4](theory/realization.md#existence-and-uniqueness-from-partial-observations) studies the more demanding case in which the standards and their meanings are specified in advance.
 
-## How to read the results
+## The research
 
-The [four chapters](theory/README.md) make one connected argument. The [research notes](research/README.md) explore alternative assumptions and [open problems](research/README.md#questions-within-scope). The [Lean library](Normative/README.md) checks selected proofs by computer. You can read the examples and chapters without installing anything.
+The [introduction](theory/README.md) develops a single example through the four chapters. Each chapter states its assumptions and gives the mathematical arguments. The [Lean library](Normative/README.md) contains computer-checked proofs of selected results.
 
-The project grew out of work on [a language for expressing rules](https://github.com/elazarg/law). The mathematics stands on its own. Each result is conditional on the stated assumptions. Choosing a just rule, finding out what happened, or interpreting an actual dispute requires further judgment.
+1. [Systems and their origins](theory/systems.md). A common description of standards, conduct and institutional change allows several accounts of law, morality and convention to be compared on the same terms.
+2. [Evidence, rulings and discharge](theory/cases.md). The facts of a case, the findings warranted by the record and the obligations that follow from a ruling can all differ.
+3. [The identity of claims](theory/recovery.md). The amounts due under different records can place sharp bounds on how many of the same obligations persist across them.
+4. [The adequacy of a representation](theory/realization.md). A summary may preserve the facts needed for a decision while losing the information needed to determine the effects of an act.
 
-**A useful contribution can be a small case.** [What would distinguish a law from a club rule?](https://github.com/elazarg/normative-metatheory/discussions/1) Describe two accounts that agree until you change one fact. You can also [ask a question](https://github.com/elazarg/normative-metatheory/discussions) or [report an error](https://github.com/elazarg/normative-metatheory/issues/new/choose). [How to contribute](CONTRIBUTING.md)
+The [research notes](research/README.md) examine alternative assumptions and [open problems](research/README.md#open-problems). The [reading list](REFERENCES.md) connects the models to work in philosophy, law and mathematics. A separate [experiment with anonymous definitions](experiment/README.md) examines how much of the intended interpretation readers could infer from the mathematics alone.
+
+The project grew out of work on [a language for expressing rules](https://github.com/elazarg/law). The models here are independent of that language. The conclusions concern the consequences of specified assumptions. Applying them to a particular dispute requires a separate account of which rules apply, how to interpret them and which facts are established.
+
+[Discussions](https://github.com/elazarg/normative-metatheory/discussions) · [Contributing](CONTRIBUTING.md) · [Corrections](https://github.com/elazarg/normative-metatheory/issues/new/choose)

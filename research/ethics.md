@@ -1,4 +1,4 @@
-# What does a moral code evaluate?
+# Objects of moral assessment
 
 An act, an intention, a consequence, a policy, a relationship and a character can each be the object of assessment. A moral theory may rank one and derive guidance for another. All sets in the examples are finite. Take comparison menus to be nonempty.
 
@@ -29,7 +29,7 @@ $$
 W(d)=\sum_s p_s u(s,\sigma_d(s))-k_d .
 $$
 
-Conduct may include the effects of imperfect uptake. Read a selected code’s prescriptions separately from its predicted conduct. Under perfect deterministic uptake, zero costs and prescriptions equal to conduct, **the best code attains the actwise optimum iff some available policy chooses an optimal act everywhere**. Subtract its welfare from $\sum_s p_s\max_x u(s,x)$. Each gap is nonnegative and every weight positive. When every policy on a view is available, existence is exactly [uniform followability](plans.md#can-a-subject-follow-the-rules) for the sets of optimal acts. Hidden circumstances alone can separate rule and act evaluations.
+Conduct may include the effects of imperfect uptake. Read a selected code’s prescriptions separately from its predicted conduct. Under perfect deterministic uptake, zero costs and prescriptions equal to conduct, **the best code attains the actwise optimum iff some available policy chooses an optimal act everywhere**. Subtract its welfare from $\sum_s p_s\max_x u(s,x)$. Each gap is nonnegative and every weight positive. When every policy on a view is available, existence is exactly [uniform followability](plans.md#feasibility-of-compliance-under-limited-information) for the sets of optimal acts. Hidden circumstances alone can separate rule and act evaluations.
 
 ## Intention, character and exemplars
 

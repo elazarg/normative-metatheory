@@ -1,8 +1,8 @@
 # Memory, retrieval and capacity for a decision
 
-Fix a person, a time, a task and available assistance. The question here is what performances are possible under those conditions. A person's actual choice, their [power to bind someone](roles.md), and a legal determination of capacity are separate observations. The distinction draws on [decision-making capacity](https://plato.stanford.edu/entries/decision-capacity/) and the [distinction between mental and legal capacity](https://documents.un.org/api/symbol/access?l=en&s=CRPD%2FC%2FGC%2F1&t=pdf#page=3). The examples are mathematical models of particular abilities.
+A person's ability to perform a task can depend on the time and assistance available. We hold those conditions fixed when describing the range of possible performances. A person's actual choice, their [power to bind someone](roles.md), and a legal determination of capacity are separate observations. The distinction draws on [decision-making capacity](https://plato.stanford.edu/entries/decision-capacity/) and the [distinction between mental and legal capacity](https://documents.un.org/api/symbol/access?l=en&s=CRPD%2FC%2FGC%2F1&t=pdf#page=3). The examples are mathematical models of particular abilities.
 
-## Where did information go?
+## Observation, retention and retrieval
 
 Let $h$ be the sequence of local signals and acts so far. Include clock readings only when experienced. In a deterministic model let $m(h)$ be an internal store, $c$ a cue and $u(h,c)=r(m(h),c)$ the accessible information. The store evolves by $m(hz)=\delta(m(h),z)$ on an additional input $z$, including the act of retrieval if it changes the store. The same equations describe a searchable archive. In a case with changing personnel a record may persist across a change of individual.
 
@@ -10,9 +10,9 @@ Let $h$ be the sequence of local signals and acts so far. Include clock readings
 - For a fact $b(h)$, retention means $b$ factors through $m$. Access under a fixed cue means it factors through $u(\cdot,c)$. The second implies the first. A store holding two bits with a cue exposing only the first separates them.
 - With a set of cues, access to a fact by **one** suitable cue and access after a sequence of queries differ. Reading either bit once cannot settle parity. Reading both suffices if the first read preserves the second bit and the first answer is remembered.
 
-Sending information to a later self is the [communication problem](communication.md#exactly-how-much-must-be-communicated) with memory as the message. A dated document or another witness can supply side information. If retrieval takes time or changes the available evidence, use an [inquiry policy](inquiry.md).
+Sending information to a later self is the [communication problem](communication.md#the-minimum-number-of-messages) with memory as the message. A dated document or another witness can supply side information. If retrieval takes time or changes the available evidence, use an [inquiry policy](inquiry.md).
 
-## How much memory is enough?
+## Minimum memory for a task
 
 Fix an input alphabet and a required answer $a(h)$ at every finite history. It may itself be the vector of answers to all currently possible queries. Include an unavailable answer if the task calls for one. Define
 
@@ -21,7 +21,7 @@ h\equiv k\quad\Longleftrightarrow\quad
 a(hw)=a(kw)\text{ for every finite continuation }w,
 $$
 
-including the empty continuation. **The least number of states of a deterministic store with a fixed update and readout is the number of equivalence classes.** Equal stored states stay equal after every continuation and must give equal answers. Conversely store the class of $h$ and send it to the class of $hz$ on input $z$. This is well defined by applying the test to continuations beginning with $z$. The empty continuation gives the readout. This is the [Myhill–Nerode argument](https://web.stanford.edu/class/archive/cs/cs103/cs103.1256/guide_to_myhill_nerode) for the [smallest sufficient summary](interfaces.md#what-may-stay-hidden).
+including the empty continuation. **The least number of states of a deterministic store with a fixed update and readout is the number of equivalence classes.** Equal stored states stay equal after every continuation and must give equal answers. Conversely store the class of $h$ and send it to the class of $hz$ on input $z$. This is well defined by applying the test to continuations beginning with $z$. The empty continuation gives the readout. This is the [Myhill–Nerode argument](https://web.stanford.edu/class/archive/cs/cs103/cs103.1256/guide_to_myhill_nerode) for the [smallest sufficient summary](interfaces.md#sufficient-information-for-a-family-of-observations).
 
 For example, before an inquiry asks which incident happened first, all files might display just “pending”. They cannot share a state if the same later query would require different answers. A static summary of the current display misses this lower bound.
 

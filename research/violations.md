@@ -1,4 +1,4 @@
-# Which standards generate a preference?
+# Preferences induced by standards
 
 Fix a situation and an agent. Write $X$ for the acts, $P_n\subseteq X$ for the conduct satisfying standard $n$, and $V$ for the standards in force. The [frame](kinds.md#normative-systems-generated-from-force) distinguishes value from guidance. Here we study the bridge
 
@@ -77,17 +77,17 @@ Now the contents $P_n$ are supplied independently of the desired ranking. Call $
 
 The first clause preserves every required comparison. The second prevents every unwanted one. Both follow in reverse by expanding the subset definition. In particular, if $V$ is free, test just the family of **all** upper standards. It contains every possible witness and never destroys a required comparison.
 
-**Shared force across agents and situations.** Suppose admissible force is described by [bounds and implications](information.md), including inertia for fixed $T$. For every $s$ delete from the upper bound every $(s,n)$ failing upperness for *any* agent there. If the tightened theory is consistent, take its greatest force. A solution exists exactly when that force passes all separation tests. Every solution survives the tightening, and every separator it uses survives in the greatest model. This and the [inverse test for full compliance](information.md#can-these-standards-generate-the-observed-guidance) are instances of the [joint force theorem](force.md#the-joint-test), which also allows simultaneous observations of recognized events.
+**Shared force across agents and situations.** Suppose admissible force is described by [bounds and implications](information.md), including inertia for fixed $T$. For every $s$ delete from the upper bound every $(s,n)$ failing upperness for *any* agent there. If the tightened theory is consistent, take its greatest force. A solution exists exactly when that force passes all separation tests. Every solution survives the tightening, and every separator it uses survives in the greatest model. This and the [inverse test for full compliance](information.md#reconstructing-guidance-from-a-fixed-stock-of-standards) are instances of the [joint force theorem](force.md#the-joint-test), which also allows simultaneous observations of recognized events.
 
 For example, a stock with just one nontrivial standard cannot induce a strict chain of three acts. More generally a finite chain of $h$ acts requires at least $h-1$ standards, since each strict step adds a new violation. Nested initial segments of the chain attain the bound for a linear order.
 
-## What guidance forgets
+## Limits of inference from permissible choices
 
 If $C=C^*$, menus of two recover exactly the strict part of $R$. Tying two acts and leaving them incomparable can therefore give the same guidance. With only $C$ observed and fixed standards, the separation test must succeed for **some** preorder with that strict part. Choosing just its reflexive closure can miss a solution. For instance, a stock permitting every act under every standard produces universal indifference and cannot produce incomparability.
 
 With value retained, define $x$ to be better but optional relative to $y$ on $\mathcal X$ when $xRy$, $\neg yRx$ and $\lbrace x,y\rbrace\subseteq C(\mathcal X)$. This is impossible under maximality and also under $C^0$ with the same violation ranking. One model designates a mandatory subset of $N$. Evaluate by violations of all live standards, but require compliance only with the mandatory ones. With one aspirational standard satisfied only by $x$ and no mandatory standard, both acts are permitted and $x$ is strictly better.
 
-## When is value determined by what the agent knows?
+## Rankings based on the information available to the actor
 
 For fixed $a$, collect the ordered pairs separated by some live standard,
 

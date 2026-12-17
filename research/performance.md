@@ -1,4 +1,4 @@
-# Which commitment did the performance discharge?
+# Performance and the discharge of claims
 
 Fix a situation $s$ and a reading $r$. Let $D\subseteq N$ be a finite set of claim tokens among the standards. Each $c\in D$ carries terms
 
@@ -6,11 +6,11 @@ $$
 \tau(c)=(a_c,b_c,z_c,w_c,\delta_c)
 $$
 
-requiring debtor $a_c$ to deliver $w_c\ge 1$ integer units of kind $z_c$ to creditor $b_c$ by date $\delta_c$. The [directed duty](roles.md#who-stands-in-what-relation) and the claim describe the same token from opposite sides. Two tokens may have identical terms.
+requiring debtor $a_c$ to deliver $w_c\ge 1$ integer units of kind $z_c$ to creditor $b_c$ by date $\delta_c$. The [directed duty](roles.md#duties-claims-and-liberties) and the claim describe the same token from opposite sides. Two tokens may have identical terms.
 
 Write $F=V(s)\cap D$ for the live claims and $\widehat F(B)$ for the claims supported by an admitted record $B$. An edit of the record can change support alone. A [release](institutions.md#exact-updates) can change force alone. Using a finding to bring a supported claim into force requires a separate rule of change.
 
-## Which claims can be covered?
+## Allocation of performance to claims
 
 Let $J$ be finitely many identified delivery units. Put $(u,c)\in E\subseteq J\times F$ when unit $u$ matches the parties and kind of $c$ and arrives by $\delta_c$. Other timing or substitution policies change $E$. An allocation $M\subseteq E$ credits units to claims. Define the outstanding quantity
 
@@ -41,9 +41,9 @@ At most one demand unit in $H$ can be covered per eligible delivery unit, so the
 
 Choosing $M$ before the reading is known can require [one allocation that works across readings](readings.md#one-reading-or-several). Submitting a common $P$ for later assessment can allow different $M$ as eligibility varies.
 
-## What can be recovered from withdrawals?
+## Identification by withdrawal
 
-Take a finite set $I$ of statement tokens. For each claim let $G_c\subseteq I$ be its alternative, individually sufficient grounds. At a retained record $B\subseteq I$ use the [positive support](support.md#what-do-withdrawals-reveal) rule
+Take a finite set $I$ of statement tokens. For each claim let $G_c\subseteq I$ be its alternative, individually sufficient grounds. At a retained record $B\subseteq I$ use the [positive support](support.md#recovery-of-grounds-by-withdrawal) rule
 
 $$
 \widehat F(B)=\lbrace c\in D\mid B\cap G_c\ne\varnothing\rbrace .
@@ -69,7 +69,7 @@ With variable demands, two identical one-unit claims and a single two-unit claim
 
 **Joint grounds break recovery.** Let the statements be $i,j$. One unit claim per statement gives the same counts at all four records as one unit claim supported by either statement and a second requiring both. Exactly one statement retained supports one claim in both models. Determining which claim survived requires more information.
 
-## When does timing matter?
+## Timing and the funding of obligations
 
 For one account and a fixed sequence $x$ of integer outflows, receipts count negatively. Forbid borrowing. Write $n_x$ for net outflow and $p_x$ for the largest prefix sum, including the empty prefix. Feasibility with starting balance $b\ge 0$ means $p_x\le b$. At a handoff, concatenation gives
 
@@ -81,7 +81,7 @@ $$
 
 **Simultaneous transfers.** With several accounts, one batch policy tests each sender against opening funds. For proposed nonnegative transfers $x_{ab}$, set $y_{ab}=x_{ab}$ if $\sum_b x_{ab}\le b_a$ and zero out that sender's transfers otherwise. Closing balances $`b'_a=b_a-\sum_b y_{ab}+\sum_b y_{ba}`$ are nonnegative and conserve the total by cancellation. A recipient starting empty cannot pass on a unit received in the same batch. Two successive batches can allow it.
 
-## Does default leave a duty in force?
+## The effect of default on a duty
 
 Suppose the live claims share a deadline. Take the final allocation $M$ and a stipulated set $Q\subseteq F$ excused from default. At a recognized deadline event $s\xrightarrow e t$, record the defaults
 
@@ -89,7 +89,7 @@ $$
 \Delta(M)=(F\setminus Q)\setminus Z(M).
 $$
 
-Hold $F,Q$ fixed. For a nonempty family $\mathcal M$ of possible final allocations, [coverage](support.md#when-is-absence-established) establishes default of $c\in F\setminus Q$ exactly when $\min_{M\in\mathcal M}h_c(M)>0$. With one unit allocated exclusively to either of two unexcused unit claims, some default is certain yet neither claim is certain to be in default.
+Hold $F,Q$ fixed. For a nonempty family $\mathcal M$ of possible final allocations, [coverage](support.md#establishing-absence-from-an-incomplete-record) establishes default of $c\in F\setminus Q$ exactly when $\min_{M\in\mathcal M}h_c(M)>0$. With one unit allocated exclusively to either of two unexcused unit claims, some default is certain yet neither claim is certain to be in default.
 
 In two remedy models all original claims expire at that event, including any excused but unsatisfied claims. For each default $c$ fix fresh, distinct compensation and cure tokens $d_c,f_c$ due later. Set
 

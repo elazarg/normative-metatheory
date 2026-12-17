@@ -1,4 +1,4 @@
-# When can a representation be substituted?
+# Substitution of representations
 
 A rule author publishes a summary. A second author will use it to decide, allocate, review or act. The relevant question is **which uses preserve their answers for every allowed input**. We can ask this even when neither representation takes standards in force as primitive.
 
@@ -14,8 +14,8 @@ Two statements $i,j$ describe the same delivery. Both name the same parties, ite
 The following conclusions use different parts of the same table.
 
 - **Guidance.** Projecting all claims to a single instruction “deliver” gives the same answer in all four cases. On a menu distinguishing one unit from two, compliant choices can differ under exclusive credit.
-- **Evidence.** Allow either single withdrawal as a hypothetical edit, even if it removes $i$. Under $r_1$ with both statements, [withdrawing](support.md#what-do-withdrawals-reveal) either leaves the claim supported. Under $r_2$ removing $j$ eliminates support for $c$. An evidentiary edit alone does not release an actual claim.
-- **Performance.** If one unit can be credited to every matching claim, one always suffices. Under [exclusive credit](performance.md#which-claims-can-be-covered) two are needed in the bottom right case.
+- **Evidence.** Allow either single withdrawal as a hypothetical edit, even if it removes $i$. Under $r_1$ with both statements, [withdrawing](support.md#recovery-of-grounds-by-withdrawal) either leaves the claim supported. Under $r_2$ removing $j$ eliminates support for $c$. An evidentiary edit alone does not release an actual claim.
+- **Performance.** If one unit can be credited to every matching claim, one always suffices. Under [exclusive credit](performance.md#allocation-of-performance-to-claims) two are needed in the bottom right case.
 - **Shared uncertainty.** Suppose further information leaves just the top right and bottom left cases. One unit now suffices for certain. Reporting possible readings and possible records separately admits the bottom right case again. The answer changes even though both summaries are individually exact.
 - **Control.** In those two remaining cases the unit has to go to $c$ and $d$ respectively. No [advance assignment](readings.md#one-reading-or-several) works in both. A policy assigning it to $c$ if $j$ is admitted and to $d$ otherwise works if the actor can observe admission in time.
 - **Weight.** Instead assign equal weight to the two remaining cases, or equal weight to the opposite two. Both distributions give each reading and each record probability $1/2$. The chance that a unit suffices is respectively $1$ and $1/2$.
@@ -27,12 +27,12 @@ The [case model](../theory/cases.md) derives this table for live claims when pos
 A **scenario** $\omega$ fixes the inputs that must agree across the questions being compared. For the table use $\omega=(s,r,B)$, a situation, a reading and a complete record $B\in\mathcal B(s,r)$. Keep other shared choices when needed. For example, a common allocation can matter across two creditors. Let $\Omega$ be the background domain of admissible scenarios and $L\subseteq\Omega$ the alternatives still open in a particular inquiry. In the table the domain has four members and the last inquiry has two.
 
 1. A component supplies a relation $Y_\omega$ of [joint answers](readings.md#one-reading-or-several). A deterministic function is the singleton case. Distinguish inapplicability, unresolved questions, and a lack of compatible scenarios. The last is reported separately before testing any guarantee.
-2. To compose with a second component accepting $y$ and returning $z$, retain $(\omega,y,z)$ exactly when $y\in Y_\omega$ and $z\in Z_{\omega,y}$. Use the [same witness](kinds.md#what-is-a-theory) for every shared choice. Hiding a coordinate before matching can admit incompatible witnesses. The [recombination test](interfaces.md#when-can-two-accounts-be-developed-independently) characterizes exact reconstruction from two projections.
+2. To compose with a second component accepting $y$ and returning $z$, retain $(\omega,y,z)$ exactly when $y\in Y_\omega$ and $z\in Z_{\omega,y}$. Use the [same witness](kinds.md#theories-as-classes-of-models) for every shared choice. Hiding a coordinate before matching can admit incompatible witnesses. The [recombination test](interfaces.md#conditions-for-independent-descriptions) characterizes exact reconstruction from two projections.
 3. A question fixes what counts as success, who controls each choice and what they observe. For a proposed act $x$, let $G_x\subseteq\Omega$ be the scenarios where it succeeds. For instance success can require at least one authorized outcome and compliance in **all** of them. A deterministic account, an official's discretion and uncertainty about facts can yield the same set of answers with different guarantees.
 
-Fix a family of allowed questions and changes before comparing representations. Two representations on common inputs are **interchangeable for those uses** when every listed use gives the same answer on both. A summary suffices exactly when each answer [factors through it](interfaces.md#what-may-stay-hidden). Adding uses can only refine the distinctions required. To go beyond this definition we need tests stated in terms of the structures supplied.
+Fix a family of allowed questions and changes before comparing representations. Two representations on common inputs are **interchangeable for those uses** when every listed use gives the same answer on both. A summary suffices exactly when each answer [factors through it](interfaces.md#sufficient-information-for-a-family-of-observations). Adding uses can only refine the distinctions required. To go beyond this definition we need tests stated in terms of the structures supplied.
 
-## Which correlations does a decision require?
+## Joint information needed for a decision
 
 Suppose a component reveals $p[L]$ for each of a nonempty family $\mathcal P$ of observations $p:\Omega\to Z_p$. In the table use the two coordinate projections. The largest set consistent with these reports is
 
@@ -47,15 +47,15 @@ This is the [closure from a relation](constructions.md#1-dependence-on-a-view). 
 
 | Question | Exact condition |
 |---|---|
-| Is success guaranteed, $L\subseteq G$? | $\widehat G=G$ |
-| Is success possible, $L\cap G\ne\varnothing$? | $\widehat{\Omega\setminus G}=\Omega\setminus G$ |
-| What is the probability of success under any joint distribution? | $\mathbf 1_G=\sum_{p\in\mathcal P} f_p\circ p$ for some real functions, with finitely many nonzero terms |
+| Guaranteed success, $L\subseteq G$ | $\widehat G=G$ |
+| Possible success, $L\cap G\ne\varnothing$ | $\widehat{\Omega\setminus G}=\Omega\setminus G$ |
+| Probability of success for an arbitrary joint distribution | $\mathbf 1_G=\sum_{p\in\mathcal P} f_p\circ p$ for some real functions, with finitely many nonzero terms |
 
-Call a set closed if it equals its reconstruction. If $G$ is closed, $L\subseteq G$ implies $\widehat L\subseteq G$ by monotonicity. Otherwise $G$ and $\widehat G$ have identical reports and opposite guarantees. The empty set is closed. Apply the first result to failure for the second, and the [marginal probability theorem](readings.md#which-probability-tables-suffice) for the third.
+Call a set closed if it equals its reconstruction. If $G$ is closed, $L\subseteq G$ implies $\widehat L\subseteq G$ by monotonicity. Otherwise $G$ and $\widehat G$ have identical reports and opposite guarantees. The empty set is closed. Apply the first result to failure for the second, and the [marginal probability theorem](readings.md#reconstruction-from-marginal-probabilities) for the third.
 
 Equivalently, every failure of a guarantee must be detectable by **one** reported observation whose value never occurs on success. In the delivery table the single failure of one-unit sufficiency requires seeing both coordinates. Each value separately also occurs on success. Yet possibility of sufficiency is determined because the failure set is a singleton and is closed.
 
-### When do all three tests agree?
+### Agreement of the three tests on a full product
 
 Take a full finite product of nonempty sets and report each coordinate separately. The following are equivalent.
 
@@ -67,9 +67,9 @@ Indeed the first condition makes success and failure products of their coordinat
 
 **Why the domain matters.** On just $00,01,10$, the event $00$ has indicator $1-x_1-x_2$, so its probability is determined. The alternatives $\lbrace01,10\rbrace$ and the full domain have identical coordinate sets but disagree on whether $00$ is possible.
 
-## What changes when an actor sees a signal?
+## Decisions conditional on a signal
 
-Fix a nonempty set of acts $X$ and a view $v:\Omega\to V$. Success of the [policy](plans.md#can-a-subject-follow-the-rules) $\pi:V\to X$ in a scenario means $\omega\in G_{\pi(v(\omega))}$. Even if both set questions are settled by the reports for every constant act, the policy questions can fail.
+Fix a nonempty set of acts $X$ and a view $v:\Omega\to V$. Success of the [policy](plans.md#feasibility-of-compliance-under-limited-information) $\pi:V\to X$ in a scenario means $\omega\in G_{\pi(v(\omega))}$. Even if both set questions are settled by the reports for every constant act, the policy questions can fail.
 
 Let $(t,b)$ range over two bits. The correct desk is $t$ and an applicant sees sign $b$. The two coordinate reports suffice for every fixed desk. On $\lbrace00,11\rbrace$ following the sign guarantees success. On the full product no policy does, although the reported sets are identical.
 
@@ -77,7 +77,7 @@ Let $(t,b)$ range over two bits. The correct desk is $t$ and an applicant sees s
 
 This condition can be checked by applying the constant-act test to the original maps restricted to each view class. The reporter needs to preserve which signal goes with which facts. It need not reveal those facts to the actor.
 
-## What changes after an operation?
+## Preservation under operations
 
 Three operations on the same data can answer different questions.
 
@@ -96,6 +96,6 @@ p(m)=p(m')\quad\Longrightarrow\quad p(\delta m)=p(\delta m')
 \qquad\text{for every allowed }\delta .
 $$
 
-Necessity follows by using the same update on equal summaries. Conversely define each update by any representative and induct on the number of operations. This is [stability](interfaces.md#what-crosses-time) for deterministic operations. Preserving answers after each isolated edit can still lose their joint effect. In one file either of two items suffices for a claim, in another the claim is unconditional. Every single deletion from the full file gives the same answer in both. Deleting both distinguishes them.
+Necessity follows by using the same update on equal summaries. Conversely define each update by any representative and induct on the number of operations. This is [stability](interfaces.md#information-retained-between-events) for deterministic operations. Preserving answers after each isolated edit can still lose their joint effect. In one file either of two items suffices for a claim, in another the claim is unconditional. Every single deletion from the full file gives the same answer in both. Deleting both distinguishes them.
 
-The three comparisons call for different identities. [Grounds](support.md) identify what can be challenged, [claims](performance.md) identify what can be discharged, and [instruments](documents.md) identify what can be changed. The [withdrawal budget theorem](performance.md#what-can-be-recovered-from-withdrawals) states how much identity can be recovered when a reviewer can challenge only a bounded number of statements.
+The three comparisons call for different identities. [Grounds](support.md) identify what can be challenged, [claims](performance.md) identify what can be discharged, and [instruments](documents.md) identify what can be changed. The [withdrawal budget theorem](performance.md#identification-by-withdrawal) states how much identity can be recovered when a reviewer can challenge only a bounded number of statements.

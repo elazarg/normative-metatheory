@@ -21,7 +21,7 @@ Each condition follows by checking for a disqualifying rival. Conversely put $xE
 
 Both conditions matter. The [successive elimination example](models.md#priority-and-combination) fails contraction. Keeping every act on menus of size at most two and none on larger menus satisfies contraction but fails expansion on three acts. For infinite menus, choosing everything exactly on finite menus also passes every finite expansion test.
 
-### How many rivals are really needed?
+### Minimal sets of rivals
 
 For finite $X$ assume just condition 1. For each $x$ let $\mathcal D_x$ be the inclusion-minimal sets $D\subseteq X\setminus\lbrace x\rbrace$ such that $x\notin C(D\cup\lbrace x\rbrace)$. Then
 
@@ -117,7 +117,7 @@ For any class with two distinct maps, $\mathcal A[v]\subseteq\mathcal A[w]$ iff 
 
 For the original proposal with observable value, require $R(s,a)=\bar R(v_a(s))$ and $C(s,a,\mathcal X)=M_{\operatorname{strict}(R(s,a))}(\mathcal X)$. This entails the projected test. The converse for a **given** $R$ fails. At two equally observed situations let the same pair of acts be tied in one and incomparable in the other. Maximal guidance agrees on every menu while the rankings fail to factor. Under greatest choice, by contrast, guidance on pairs recovers the actual preorder whenever that bridge holds.
 
-The [finite counts](information.md#how-many-different-maps) are an application of the canonical representatives.
+The [finite counts](information.md#counting-distinct-maps) are an application of the canonical representatives.
 
 ## One decision under several possible codes
 

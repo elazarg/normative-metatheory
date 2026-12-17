@@ -1,6 +1,6 @@
 # Grounds, commands and practical authority
 
-Three distinct questions concern the same directive. Which facts support its validity? Why do people obey? Should they let it replace their own deliberation? These models give separate answers.
+The facts that give a directive legal validity may differ from the considerations that lead people to obey it. Fear of a sanction, for example, can explain obedience while leaving open the moral force of the directive. The models below distinguish the grounds of validity, the causes of obedience and the role of authority in practical reasoning.
 
 ## Grounds as minimal sufficient facts
 
@@ -46,7 +46,7 @@ The first condition models dependence on the subject’s reasons. The second ask
 
 An accurate adviser can pass this test without excluding any reason. A directive excluding everything can favor the worse act in every state. Neither preemption nor better information by itself confers [institutional authority](law.md).
 
-## Does valid law bind this person morally?
+## Legal validity and moral obligation
 
 Fix a person $a$ and situation. Write $L_a$ for the valid legal directives addressed to $a$. Distinguish a moral duty **because of** the directive, $B_a\subseteq L_a$, from an independent moral duty of the same content, $M_a^0$. With a common vocabulary of duty tokens, one additive model gives total moral duties $M_a=M_a^0\cup B_a$.
 

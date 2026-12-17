@@ -17,7 +17,7 @@ The sender's information $z$ can include [belief and memory](belief.md). The sen
 
 For an assertion with content $P\subseteq S$ at the time of sending, truth is $s\in P$. One model of sincerity requires the sender's belief possibilities to lie in $P$. A message can be sincere and false. Fidelity of delivery concerns whether $y$ recovers $m$. Successful understanding concerns whether the recipient recovers the intended $P$, which may depend on context. Acceptance concerns the recipient's subsequent beliefs. Perfect transmission entails none of truth, sincerity or acceptance. An incidental trace needs no attribution of intent.
 
-## Exactly how much must be communicated?
+## The minimum number of messages
 
 Fix finite sets of histories and possible answers. At history $s$ the sender has $z(s)$, the recipient has $r(s)$ and acceptable answers are $A(s)$. The sender sends one noiseless message $c(z)$ without knowing anything else. For a given $c$, some decoder succeeds everywhere iff for every realized pair $(m,i)$,
 

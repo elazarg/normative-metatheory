@@ -1,6 +1,6 @@
-# What can the record establish?
+# Evidential support and warranted findings
 
-A statement can oppose a claim, fail to support it, or be missing from the file. The three can have different consequences. [Truth, warranted findings and institutional effect](adjudication.md#what-is-proved) are further questions.
+A statement can oppose a claim, fail to support it, or be missing from the file. The three can have different consequences. [Truth, warranted findings and institutional effect](adjudication.md#standards-of-proof-and-findings-of-fact) are further questions.
 
 ## From items to opposing grounds
 
@@ -17,7 +17,9 @@ Neither side, either side alone and both sides are four possible answers. In a d
 
 Varying the grounds gives exactly the [monotone tests](authority.md#grounds-as-minimal-sufficient-facts) of $B$ for each sign. Reducing each family of $L_h$ to its minimal members loses no raw answer on any record. A test requiring the **absence** of an item can instead use the signed conditions there. The monotonicity results below require positive item tests, even for a ground whose conclusion is negative.
 
-## Does a named reason represent a single ground?
+<a name="does-a-named-reason-represent-a-single-ground"></a>
+
+## Representation of a reason by a single ground
 
 Suppose an account reports, at each of finitely many points $s$, an admitted record $B_s\subseteq I$ and a bit $a_s$ saying a particular named reason applies. Keep fixed which items may be inspected. Requiring the same reason to have one conjunctive ground on every record is stronger than asking whether its conclusion admits some family of grounds.
 
@@ -27,7 +29,7 @@ Suppose an account reports, at each of finitely many points $s$, an admitted rec
 
 On two singleton records and their union, a reason that always applies could be unconditional or could use either item. Include the empty record with a negative answer. The family still works, but a single ground is now impossible. An affirmative answer on a singleton followed by a negative one on the union refutes both descriptions. Read the test relative to the chosen evidence vocabulary. Adding a new item meaning “no objection” changes what can be represented.
 
-## When can priorities ignore the identity of grounds?
+## Priority between conclusions and priority between grounds
 
 One can keep all signs $S_q(B)=P_q(B)$ or select only the signs of maximal active grounds. With a strict partial priority order $\prec$, the second choice gives
 
@@ -60,7 +62,7 @@ S_q(B) & \text{if exactly one sign survives},\\
 
 With only positive grounds, this warrants $+$ exactly when $+\in P_q(B)$. With both signs available, priority can defeat a supported sign. Silence and unresolved conflict both warrant $?$ under this policy. The [case model](../theory/cases.md) takes $D_q(B)$ as the judge's guidance. Whether issuing $x$ actually settles the issue depends on the recognized successors of $e_x$.
 
-## When is absence established?
+## Establishing absence from an incomplete record
 
 Write $\mathcal B=\mathcal B(s,r)\subseteq 2^I$ for the possible complete admitted records at fixed $(s,r)$. If the situation and reading already fix admission, use the singleton family. If either is unsettled, retain all compatible triples $(s,r,B)$. For each question specify the records on which its answer $f_q$ is defined. Extend it by a distinct tag $\mathsf{out}$ elsewhere. Answers can record raw support, selected signs, or decisions. The joint observation for questions $Q$ at fixed $(s,r)$ is
 
@@ -80,7 +82,7 @@ For example, suppose the possible records are $\lbrace i\rbrace$ and $\lbrace j\
 
 Priority can destroy even the bounds. Let items $a,b,c$ separately support $+,-,+$ in increasing priority. Among records between $\lbrace a\rbrace$ and $\lbrace a,b,c\rbrace$ the two endpoints select $+$ but $\lbrace a,b\rbrace$ selects $-$.
 
-## What do withdrawals reveal?
+## Recovery of grounds by withdrawal
 
 Fix $B$ and one sign. Allow every edit $B\mapsto B\setminus W$ for $W\subseteq B$, keeping the question in scope and the grounds fixed. These are changes to a record for comparison. An actual retraction can require authorization and cause an [institutional update](institutions.md#exact-updates).
 
@@ -99,4 +101,4 @@ Indeed the sign is absent after an edit precisely when every sufficient ground i
 
 If either of two statements supports a claim, withdrawing one changes the active grounds while preserving support. Withdrawing both removes it. In the [case model](../theory/cases.md), observing the warranted finding after each edit gives the same recovery when only positive grounds exist. Observing an issued ruling alone supplies no such guarantee. Edits invalidating the record or changing coverage require separate tests.
 
-**Which claim survives?** For [claims supported by individual statements](performance.md#what-can-be-recovered-from-withdrawals), the minimal grounds of claim $c$ are the singletons of its supporting statements. Asking whether **any** claim survives recovers only the union of these statements. Counting the units needed under exclusive credit can recover their grouping into claims, up to renaming, for unit claims with full eligibility and arbitrary withdrawals. Allowing joint grounds can defeat this stronger recovery while the theorem for a single sign still holds.
+**Identification of surviving claims.** For [claims supported by individual statements](performance.md#identification-by-withdrawal), the minimal grounds of claim $c$ are the singletons of its supporting statements. Asking whether **any** claim survives recovers only the union of these statements. Counting the units needed under exclusive credit can recover their grouping into claims, up to renaming, for unit claims with full eligibility and arbitrary withdrawals. Allowing joint grounds can defeat this stronger recovery while the theorem for a single sign still holds.

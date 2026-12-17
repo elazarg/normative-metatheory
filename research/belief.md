@@ -2,7 +2,7 @@
 
 Take $S$ to be possible histories at a given stage, including which messages were sent and received. A proposition $P\subseteq S$ can concern a past event, a present obligation, or another person's beliefs. For an issue $q$ about facts $w$ take $P=w^{-1}(q)$.
 
-## What does a view establish?
+## Knowledge and belief given a view
 
 For person $p$ let $E_p(s)=\lbrace t\mid u_p(t)=u_p(s)\rbrace$ be the possibilities compatible with their [available information](adjudication.md#when-the-judge-saw-the-event). Choose nonempty subjective possibilities $B_p(s)\subseteq S$. For any relation $R$ write
 
@@ -17,7 +17,9 @@ In a partition model $[E_p]P$ means the information settles $P$ in the affirmati
 
 Thus mistaken belief and incomplete use of available information call for different relaxations. These are [possible-world models](https://plato.stanford.edu/entries/logic-epistemic/). A restricted repertoire of questions can model failure even to consider an issue.
 
-## When does restricting the file change knowledge?
+<a name="when-does-restricting-the-file-change-knowledge"></a>
+
+## Knowledge under restrictions on the record
 
 There are two ways to restrict attention to $F\subseteq S$. We can inspect answers already given at points of $F$, or recompute the answers with only $F$ possible. For a view class $I$ meeting $F$ and acceptable acts $L(s)$ the safe acts in these two readings are
 
@@ -31,7 +33,7 @@ $$
 
 **All propositions.** Knowledge of all propositions at retained points survives recomputation iff $F$ is a union of view classes. This keeps each retained person's possibilities intact. Conversely after recomputation $F$ itself is certain. If an original class straddled the boundary, this was false at its retained points. For a group require the condition for each member. It then suffices for nested questions by induction, restricting each factual proposition to $F$.
 
-For example, keep only histories where a clerk checks a signature. A clerk remembering the check can satisfy the condition. An auditor who saw only an identical receipt after either choice can now appear to know the clerk checked. To study an unannounced policy, evaluate the auditor's knowledge before filtering histories by the clerk's choice. A public announcement can instead justify recomputation. This is the distinction between the [trace calculation](interfaces.md#when-do-complete-histories-suffice) with a fixed terminal observation and a change in that observation.
+For example, keep only histories where a clerk checks a signature. A clerk remembering the check can satisfy the condition. An auditor who saw only an identical receipt after either choice can now appear to know the clerk checked. To study an unannounced policy, evaluate the auditor's knowledge before filtering histories by the clerk's choice. A public announcement can instead justify recomputation. This is the distinction between the [trace calculation](interfaces.md#complete-histories-and-available-strategies) with a fixed terminal observation and a change in that observation.
 
 ## Degrees and revision
 
@@ -45,9 +47,11 @@ $$
 
 when the denominator is positive. The likelihood concerns receipt of the report. Treating it as proof of its content requires ruling out receipt when the content is false. A report expected equally in every state leaves belief unchanged. An impossible report leaves this rule undefined. One [revision](https://plato.stanford.edu/entries/logic-belief-revision/) alternative fixes a plausibility preorder on all histories and takes the most plausible among those compatible with the new observation, allowing previously discarded histories to return.
 
-## When do two reports count twice?
+<a name="when-do-two-reports-count-twice"></a>
 
-Two scouts say the gate is clear. Should the convoy leave? Suppose the gate is clear on one day in three. Each scout says “clear” on four out of five clear days and one out of five blocked days. The convoy leaves if the chance of a clear gate reaches three quarters.
+## Dependence between reports
+
+A convoy is waiting for passage through a gate. Two scouts report that the gate is clear. Suppose it is clear on one day in three. Each scout says “clear” on four out of five clear days and one out of five blocked days. The convoy may leave if and only if the chance of a clear gate reaches three quarters.
 
 After one positive report the chance is $2/3$. After two it depends on how the reports were produced. Write $q$ for the chance that both say “clear” on a clear day, and $r$ for the chance that both say it on a blocked day. Clear and blocked days start in the ratio one to two. [Bayes' rule](https://plato.stanford.edu/entries/bayes-theorem/) therefore gives
 
@@ -55,20 +59,20 @@ $$
 \Pr(\text{clear}\mid\text{both say clear})=\frac{q}{q+2r}.
 $$
 
-The decision turns on a single inequality, $q\ge 6r$.
+The threshold is met if and only if $q\ge 6r$.
 
-| How the reports arise | $q$ | $r$ | Chance the gate is clear | Leave? |
+| How the reports arise | $q$ | $r$ | Chance the gate is clear | Departure permitted |
 |---|---|---|---|---|
 | The scouts make independent errors given the state of the gate | $16/25$ | $1/25$ | $8/9$ | Yes |
 | The second scout copies the first | $4/5$ | $1/5$ | $2/3$ | No |
 
-**How much copying changes the decision?** Suppose the second scout copies with probability $p$ and otherwise takes an independent reading. The choice to copy is independent of the gate and of what either scout would have seen on a separate watch. Then $q=(16+4p)/25$ and $r=(1+4p)/25$. Substitution gives $p\le 1/2$ as the exact condition for leaving. Each scout's individual reliability stays the same throughout.
+**Partial dependence through copying.** Suppose the second scout copies with probability $p$ and otherwise takes an independent reading. The choice to copy is independent of the gate and of what either scout would have seen on a separate watch. Then $q=(16+4p)/25$ and $r=(1+4p)/25$. Substitution gives $p\le 1/2$ as the exact condition for permission to leave. Each scout's individual reliability stays the same throughout.
 
-**What if we know only the two individual error rates given each state?** On clear days the two positive reports must overlap on at least $3/5$ of days. On blocked days they can overlap on at most $1/5$. Thus the chance after two positive reports can be as low as $3/5$. This happens if the scouts' mistakes never coincide on clear days and always coincide on blocked days. Conversely, if mistakes never coincide on blocked days, two positive reports guarantee a clear gate. Mixing these accounts gives every intermediate value. The individual rates alone leave the decision open.
+**Bounds from individual error rates.** On clear days the two positive reports must overlap on at least $3/5$ of days. On blocked days they can overlap on at most $1/5$. Thus the chance after two positive reports can be as low as $3/5$. This happens if the scouts' mistakes never coincide on clear days and always coincide on blocked days. Conversely, if mistakes never coincide on blocked days, two positive reports guarantee a clear gate. Mixing these accounts gives every intermediate value. The individual rates alone leave the decision open.
 
-The [executable example in Law](https://github.com/elazarg/law/blob/main/experiments/confidence/README.md#a-second-note-counts-only-as-far-as-it-is-separate) checks the independent and copied cases. The calculation here also covers other patterns of dependence. The probability describes the evidence. The [standard for a decision](adjudication.md#what-is-proved) supplies the cutoff. Neither fact establishes who has authority to order departure.
+The [executable example in Law](https://github.com/elazarg/law/blob/main/experiments/confidence/README.md#a-second-note-counts-only-as-far-as-it-is-separate) checks the independent and copied cases. The calculation here also covers other patterns of dependence. The probability describes the evidence. The [standard for a decision](adjudication.md#standards-of-proof-and-findings-of-fact) supplies the cutoff. Neither fact establishes who has authority to order departure.
 
-## What the group knows
+## Individual, distributed and common knowledge
 
 Fix a finite nonempty group $G$. Let $E=\bigcup_{p\in G}E_p$. Three conditions at $s$ ask whether $P$ contains the following sets.
 

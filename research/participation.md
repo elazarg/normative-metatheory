@@ -1,10 +1,10 @@
 # One person, several roles
 
-In one incident the referee can both observe and decide. An assistant can observe another incident and report it to the same referee. The office is stable while the relationship between observer and decision maker changes. There are three questions here. Who took part? Which combinations of roles were allowed? [Which information could the decision use?](adjudication.md#when-the-judge-saw-the-event)
+A referee may see an incident and decide how to rule on it. On another occasion an assistant may observe the incident and report it to the same referee. The office remains the same while the relation between observer and decision maker changes. A model of participation distinguishes the roles people actually occupy from the combinations of roles the rules allow. A further rule governs [the use of personal observations in deciding the case](adjudication.md#when-the-judge-saw-the-event).
 
 ## Participation in a matter
 
-A **role** describes a function such as observing, reporting, deciding or reviewing. An [office](roles.md#who-acts-for-whom) can carry several functions. A **slot** $j$ is one occurrence of a role, indexed by matter, stage and, if needed, seat. Give two observers two slots. A person who merely observes needs no office. For a finite set $J$ of slots write
+A **role** describes a function such as observing, reporting, deciding or reviewing. An [office](roles.md#offices-and-representation) can carry several functions. A **slot** $j$ is one occurrence of a role, indexed by matter, stage and, if needed, seat. Give two observers two slots. A person who merely observes needs no office. For a finite set $J$ of slots write
 
 $$
 f:J\to H,\qquad
@@ -29,11 +29,11 @@ To require a decision, add $D\ne\varnothing$. With one judge the first two tests
 
 A continuing ban on holding two offices requires $h_s(o)\cap h_s(o')=\varnothing$ at every $s$. With simultaneous authorized participation it implies separate performers. Separation in each matter still permits a dual officeholder to perform different roles in different matters. Across dates, disjoint offices at each instant still allow one person to move from deciding to reviewing the same matter.
 
-## Which identities have to differ?
+## Separation of persons, offices and parties
 
-A slot can carry several maps. Compare the person $f(j)$, office $o_j$, [represented party](roles.md#who-acts-for-whom) $b_{s_j}(o_j)$, or [source instrument](documents.md) $\delta(\lambda(c_j))$ when a copy $c_j$ is used. For any common map $p$ on slots, equality of $p(j),p(k)$ is an equivalence relation. Requiring different persons, different principals and different sources imposes three separate tests.
+A slot can carry several maps. Compare the person $f(j)$, office $o_j$, [represented party](roles.md#offices-and-representation) $b_{s_j}(o_j)$, or [source instrument](documents.md) $\delta(\lambda(c_j))$ when a copy $c_j$ is used. For any common map $p$ on slots, equality of $p(j),p(k)$ is an equivalence relation. Requiring different persons, different principals and different sources imposes three separate tests.
 
-**When does one separation imply another?** Across all pairs, $p(j)\ne p(k)$ implies $q(j)\ne q(k)$ iff $p=g\circ q$ for some $g$ on the image of $q$. Take the contrapositive and define $g$ by representatives. For example, if each person acts for a single principal throughout, different principals imply different people. The reverse fails for two employees of the same principal. If one person represents two parties, even the first implication can fail. Different copies of one instrument likewise fail to establish different sources.
+**Implications between separation requirements.** Across all pairs, $p(j)\ne p(k)$ implies $q(j)\ne q(k)$ iff $p=g\circ q$ for some $g$ on the image of $q$. Take the contrapositive and define $g$ by representatives. For example, if each person acts for a single principal throughout, different principals imply different people. The reverse fails for two employees of the same principal. If one person represents two parties, even the first implication can fail. Different copies of one instrument likewise fail to establish different sources.
 
 **Relations between participants.** For a relation $B\subseteq H^2$, the pairs to examine in roles $r,t$ are
 

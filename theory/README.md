@@ -1,55 +1,70 @@
-# A first reading
+# An introduction to normative systems
 
-You can follow the central argument by asking four questions about a club. The examples use invented rules. Each link leads to the precise assumptions and proofs.
+A letter signed by a club secretary promises a bus for a visiting team. The minutes of a meeting also mention the promise. The team later asks a panel to enforce it. The panel has to decide whether the club owes the team a bus, and the club needs to know what will satisfy the decision.
 
-## 1. Which rule is the club using?
+The two documents could record a single promise. They could also express separate commitments with identical terms. The difference matters throughout the case. It affects the interpretation of the evidence, the consequences of the ruling and the information a register of obligations must retain.
 
-A team may file its roster on Thursday or Friday. Thursday is better because it gives the organizer more time. Does that mean the team **must** file on Thursday if it can? It depends on whether the club requires the best available option or simply sets a deadline.
+## 1. Standards and the source of a duty
 
-One way to tell is to offer Friday alone, then offer both days. If Friday is allowed alone but forbidden alongside Thursday, the club is doing more than checking a fixed deadline.
+Suppose the secretary signed the letter on Monday and the committee entered its approval in the minutes on Wednesday. Under one set of club rules the secretary can bind the club by signing. Under another, a commitment takes effect only upon approval by the committee.
 
-[Systems and their origins](systems.md) asks who or what makes a rule apply. Imagine replacing a committee vote with a longstanding practice. Even if every team files on the same day, the two accounts may disagree about who can move the deadline.
+By Thursday both accounts give the same answer. The club owes the team a bus. On Tuesday they disagree. They also disagree about what the club would owe if the committee had withheld its approval. A register that records only Thursday's obligations gives us no basis for choosing between these accounts.
 
-## 2. What did the decision settle?
+A standard is **in force** at a given time if it then applies as part of the system. The secretary's authority to make a commitment and the club's resulting duty are both standards in this sense. One determines the effect of signing. The other governs the provision of transport.
 
-A club promises to supply a visiting team with a bus. The organizer loses the signed letter. A panel accepts a copy and orders the club to provide the bus.
+[Chapter 1](systems.md) formalizes the distinction between the source of a standard and the conduct it requires. It also considers systems in which standards arise through common practice.
 
-Was there a promise? What does the copy support? What should the panel decide? What does its decision change? The answers can come apart. Under one procedure an order merely records a finding. Under another it creates a duty even if the panel made a mistake.
+## 2. Evidence and the effects of a ruling
 
-[From an admitted record to discharge](cases.md) follows a claim through those stages. *Discharge* means that the duty has been fulfilled or otherwise brought to an end.
+Suppose the secretary lacked authority and the committee declined to approve the booking. An early draft of the minutes mistakenly records approval. It is the only copy before the panel. Under a procedure that accepts an apparently authentic copy in the absence of contrary evidence, the panel may be warranted in finding that the club undertook to supply the bus.
 
-## 3. Is it the same duty?
+The finding is false under either account above. Its effect depends on a further rule.
 
-Two files each mention a bus. Perhaps they are copies of one booking. Perhaps each records a separate booking. Looking at either file alone, the club needs one bus.
+- A **declaratory** ruling records the panel's finding and leaves the prior duties unchanged. In this case the club still has no duty to provide the bus.
+- A **constitutive** ruling can itself impose the duty. In this case the club must provide the bus from the time the order takes effect.
 
-Try combining the files. If each booking requires its own bus and both remain in effect, one bus versus two distinguishes the accounts. If the same bus may count twice, that test no longer works. Another test is to cancel the first booking and see what remains.
+The same document can therefore support a warranted finding about the past and help bring about a new obligation for the future. [Chapter 2](cases.md) describes the evidence available to a decision maker, the rule for reaching a finding and the effect of issuing it.
 
-[What conduct reveals about claims](recovery.md) asks how much we can learn about individual obligations from totals and from the effects of releasing someone from a duty.
+## 3. The identity of an obligation
 
-## 4. What information can we safely omit?
+Suppose now that the secretary signed the letter and the committee approved the booking. We have an accurate record of each act. Only the claims recorded in these two documents are in dispute. Assume that each document alone establishes one claim and that adding evidence preserves every established claim. Each claim requires one bus, and a bus can be credited to only one claim.
 
-A visitor needs a ticket. One of three desks is closed. A slip names an open desk. The visitor can always buy a ticket, even though the slip alone cannot tell them which desk is closed.
+| Documents admitted | Two records of one claim | Two distinct claims |
+|---|---|---|
+| Letter alone | 1 bus | 1 bus |
+| Minutes alone | 1 bus | 1 bus |
+| Both together | 1 bus | 2 buses |
 
-A summary can be adequate for choosing an action and inadequate for answering a factual question. Before comparing two descriptions, decide what someone will use them for.
+The last row distinguishes the accounts because the earlier claims persist and credit is exclusive. If a single bus could satisfy two claims, the last row could read 1 in both columns. The inference about identity depends as much on the rule for crediting performance as it does on the documents.
 
-[What a representation preserves](realization.md) gives tests for recovering facts, making decisions and preserving the effects of actions.
+A second kind of evidence comes from **release**. A release ends a claim by an authorized act. Suppose the team can release the club from the promise in the letter. If the duty recorded in the minutes survives that release, the two duties are distinct. This test requires independent information about the scope of the release.
 
-## The notation in the first chapter
+[Chapter 3](recovery.md) develops these arguments for many claims. In some cases the available records determine exactly which claims persist. In others the best possible answer is a range.
 
-| Symbol | Read it as |
+## 4. The adequacy of a register
+
+Consider a register with a single entry, “One bus due.” This is enough to tell the club how many buses to hire. Now suppose the entry could refer to either of two claims and the team can release only the first. After the team exercises that power, the amount due could be zero or one. The clerk cannot update the register from its previous entry and the notice of release alone.
+
+This example gives a general test for a summary. If two situations have the same description, every answer the summary is meant to supply must agree in those situations. If it must also support updates, we have to compare what happens after the relevant events. [Chapter 4](realization.md) extends the test to events with several possible outcomes and to decisions made with incomplete information.
+
+## Notation and terminology
+
+The first chapter uses a **frame** to specify the situations, the actors, the acts they can perform and the possible events. Different systems can be compared on the same frame.
+
+| Symbol | Meaning |
 |---|---|
 | $s,t$ | A situation before an event and a possible situation afterward |
-| $a$ and $X_a$ | An actor and the acts available to that actor in principle |
-| $V(s)$ | The standards currently in force, including grants of authority |
-| $xRy$ | Doing $x$ is at least as good as doing $y$ |
-| $C(s,a,M)$ | The acts permitted when the options actually offered are the menu $M$ |
+| $a$ and $X_a$ | An actor and the set of acts available to that actor in principle |
+| $V(s)$ | The standards in force, including grants of authority |
+| $xRy$ | Act $x$ is at least as good as act $y$ at the situation under discussion |
+| $C(s,a,\mathcal X)$ | The acts permitted to $a$ among the options in the menu $\mathcal X$ |
 | $U(s,e)$ | The possible results of event $e$ |
-| $T(s,e)$ | The results at which that event counts under the rules |
+| $T(s,e)$ | The results at which the system recognizes the event |
 
-A **preorder** allows every act to compare at least as well as itself. If $x$ is at least as good as $y$ and $y$ is at least as good as $z$, then $x$ is at least as good as $z$. Two acts may be tied, or the rule may give no comparison either way.
+A **preorder** is a comparison that is reflexive and transitive. Every act ranks at least as high as itself. If $x$ ranks at least as high as $y$ and $y$ at least as high as $z$, then $x$ ranks at least as high as $z$. Two distinct acts can be tied, meaning that each ranks at least as high as the other. They can also be incomparable, meaning that neither comparison holds.
 
-A **system** records the answers. A **kind** says how to obtain the answers from the standards and the facts it may use. A **scheme** in this project is one particular kind. It compares the rules each act violates, checks the mandatory rules for permission, and checks grants of authority to decide which events count.
+A **system** records which standards are in force, how acts compare, which choices are permitted and which events count. A **kind** specifies rules for generating these observations from the standards and the facts those rules may use. The **scheme** studied in chapters 1 and 4 is one particular kind. It compares acts by their violations, requires compliance with mandatory standards and recognizes an event when a grant of authority covers it.
 
-The word **observable** means a question we have chosen to compare. In a particular investigation some of those answers may be hidden. **Identification** asks whether all explanations that fit the available answers agree about the hidden one.
+An **observation** is a feature selected for comparison. In a particular investigation some observations may be unavailable. A feature is **identified** by the available information if every explanation consistent with that information gives it the same value. We first establish that at least one such explanation exists.
 
-[Begin chapter 1](systems.md) · [Find a source](../REFERENCES.md) · [Return to the project](../README.md)
+[Chapter 1](systems.md) · [References](../REFERENCES.md) · [Project home](../README.md)

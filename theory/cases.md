@@ -1,12 +1,12 @@
-# 2. From an admitted record to discharge
-
-A panel can issue a binding decision on weak evidence. To see how, keep three questions separate. What happened? What did the evidence support? What changed when the panel spoke?
+# 2. Evidence, rulings and discharge
 
 [Reading guide](README.md) · [Proof guide](../Normative/README.md) · [Previous chapter](systems.md) · [Next chapter](recovery.md)
 
-Two statements promise the same delivery. They might repeat one undertaking or create two claims. If the record proves a claim, was it already live? If one delivery occurs, which obligations end? We compare accounts by holding fixed the facts, identities and actual acts while varying one rule at a time.
+A ruling has two places in the history of a claim. It expresses a judgment about the claim as it stood before the hearing. It can also change what the parties owe one another afterward. Even if we know exactly what the panel decided, we need a rule for the effect of the decision before we can infer the resulting obligations.
 
-## What is held fixed?
+We model a single hearing. The evidence admitted at the hearing determines which findings are warranted under the chosen standard of proof. The official may issue a different finding. If the system recognizes the ruling, a separate rule determines its effect. Finally, a rule for crediting performance determines which duties end when a party delivers what was promised.
+
+## Interpretation, records and claims
 
 Let $\Gamma\subseteq\mathcal R\times\mathcal K$ give the readings $r$ compatible with each [system](systems.md) $k$. A reading gives an instrument's answers on the cases it addresses. A system may impose additional requirements across instruments or cases. Tests of wording or purpose restrict the readings, and tests of institutional or moral fit restrict the systems. Retain the pairs passing both before forgetting either coordinate. Agreement on the instruction to deliver today may coexist with disagreement on who can release it tomorrow.
 
@@ -27,11 +27,11 @@ $$
 
 The first set records positive support. The second gives warranted actions. Truth is evaluated on $F(\omega)$. An opposing ground can defeat a supported claim, and a warranted answer may be false.
 
-**Why keep grounds?** Compare silence with two opposing grounds with neither prioritized that both require the same item. Warrant is $?$ on every record in both systems. With identical rules for value, recognition and actual effects, all four observations can agree even after any withdrawal. Yet the raw signs differ when the item is present.
+**Silence and conflict.** Suppose first that there are no grounds for either finding. Now suppose that the same item activates two opposing grounds and neither has priority. Both systems warrant $?$ on every record, including the record obtained by removing that item. The other observations can also agree if value, recognition and the effects of rulings follow the same rules. Yet when the item is present, only the second system contains a conflict.
 
 Given the warranted answer, **one more bit per issue and record suffices to recover raw signs** under this policy. Record whether both signs were active. If so, the raw pair is known. Otherwise, any nonempty finite active family has a maximal member, so the answer recovers its unique sign, and $?$ implies silence. The example proves the bit can be necessary. It does not recover the individual grounds. The scope assumption matters. If out-of-scope issues carry no raw assessment and $?$ can also mean lack of jurisdiction, that answer can hide three states, namely lack of jurisdiction, silence and unresolved conflict. Recovering scope and raw signs then takes two extra bits in the worst case. Record scope and whether both signs were active in scope.
 
-## What the ruling changes
+## Effects of a ruling
 
 Let $e_x$ be issuance of the actual answer vector $x\in\mathcal X$, possibly unwarranted. Give each claim and answer pair a distinct token $n_{c,x_c}$ outside $D$. Let $O$ be exactly the set of these tokens for this docket, $O_x=\lbrace n_{c,x_c}\mid c\in D\rbrace$, and $A(x)=\lbrace c\in D\mid x_c=+\rbrace$. For each recognized successor $t\in T(\omega,e_x)$ put
 
@@ -50,7 +50,7 @@ The second replaces the entire docket, including removing any earlier claim left
 
 Thus a ruling can settle a finding and still be unwarranted. Finality would further require the settlement to survive every recognized review path.
 
-## What performance changes
+## Performance and discharge
 
 Let $J$ be a finite set of delivery units and $M\subseteq J\times F(t)$ the actual credits. Each credited unit must match the specified parties, type and timing. Exclusive credit lets each unit count toward at most one claim. Shared credit permits more than one. Write
 
@@ -63,7 +63,9 @@ Full compliance requires an allowed allocation and $Z(M)=F(t)$. A recognized per
 
 **One realization as a kind.** Take a tree with a hearing, possible releases as in the [next chapter](recovery.md), then one delivery before the deadline. Fix the initial stock, recognition of rulings, the record and the matching facts. Use one debtor for the docket. Recognize deliveries exactly when their credits are allowed. Inertia handles unrecognized occurrences. With one of the two effects chosen for rulings, these conditions fix force along the tree. For the judge require warrant and for the debtor full compliance. Treat releases by the designated holders and all remaining acts as permissible. In each role rank passing acts above failing acts, tie within each class and intersect the menu with the passing acts.
 
-## Which answers can be combined?
+<a name="which-answers-can-be-combined"></a>
+
+## Joint possibilities and feasible decisions
 
 Suppose only positive grounds are available. A warranted, recognized constitutive ruling gives $F(t)=\widehat F(B)$. Compare the following two readings with this rule. Every supported claim requires one unit.
 
@@ -83,7 +85,7 @@ $$
 
 Necessity follows because a policy chooses once per view. For sufficiency choose one response from each intersection. That quantifier order distinguishes having enough resources from knowing how to use them.
 
-The [next chapter](recovery.md) reverses the question. Assume performance requirements are observable. Which claims and powers can explain them?
+The [next chapter](recovery.md) takes the required amount of performance as an observation and studies the claims and powers of release that could have produced it.
 
 ---
 

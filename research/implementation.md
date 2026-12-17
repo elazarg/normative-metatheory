@@ -8,7 +8,7 @@ Fix an input $x$ including the relevant prior state and request. An ideal is a r
 
 | Function | One specification of its output |
 |---|---|
-| Constitute an office, appoint, delegate | Insert an office in $O$, a pair $(o,i)$ in the occupancy relation, or a scoped edge in the [delegation graph](roles.md#who-acts-for-whom), respectively. |
+| Constitute an office, appoint, delegate | Insert an office in $O$, a pair $(o,i)$ in the occupancy relation, or a scoped edge in the [delegation graph](roles.md#offices-and-representation), respectively. |
 | Propose, consent, enact | Store a proposed assignment $w$. Add a consenting party to its set $A_w$. Apply $w$ to force when the required set is contained in $A_w$ and the issuer has competence. |
 | Initiate, represent, contest | Open a pending issue, credit a move to a [principal](roles.md), or add an alternative answer to the pending set. None settles the issue. |
 | Investigate, testify, advocate | Refine a view $i$ to $(i,z)$ by a new observation, [report the observation](adjudication.md#when-the-judge-saw-the-event), or select from available submissions maximizing the represented party’s score for the induced decision. |
@@ -20,7 +20,7 @@ Fix an input $x$ including the relevant prior state and request. An ideal is a r
 
 These are examples of relations on coordinates, with untouched coordinates preserved. Use separate coordinates for institutional positions and physical outcomes. Setting a duty to perform, judging that it was breached and making performance occur can all succeed or fail separately. An office can bundle functions by composition or require a tuple of outputs satisfying all the corresponding relations.
 
-## What can go wrong?
+## Failures of institutional performance
 
 On required inputs let $K(x)$ be nonempty. Let $F(x)\subseteq Y\cup\lbrace\bot\rbrace$ be the observed possibilities of an implementation, using $\bot$ for failure to return a result. A reasoned refusal can be a regular output in $Y$.
 
@@ -32,7 +32,7 @@ All three give equality. An implementation can be evaluated against several idea
 
 **Composition.** For successive functions put $(L\circ K)(x)=\bigcup_{y\in K(x)}L(y)$ and propagate failure. If each stage is safe and guarantees completion on every input reachable under the ideals, their composite does too. The first output exists and is admissible, so the second exists and is admissible in the union. The converse fails. Two unintended bit flips implement the identity end to end. Observing the intermediate record exposes both errors. Keeping the shared state in $y$ matters if the second stage depends on the first performer’s identity.
 
-## Can an independent reviewer repair the result?
+## Correction by an independent reviewer
 
 Suppose the correct final outcomes are $K(x)$, and after the first stage the reviewer sees only $i\in I(x)$. Every required input yields at least one observation. The reviewer can replace the result by any member of $A(i)$, which may encode limited remedial powers. The largest safe response at each realized record is
 
@@ -42,12 +42,12 @@ $$
 
 By the [dependence test](constructions.md#1-dependence-on-a-view) for acceptable responses, safe guaranteed review exists iff all these sets are nonempty. Extra information or wider powers can only improve feasibility. If the correct result is unique and replacement unrestricted, the test reduces to constancy of that result across inputs sharing a record.
 
-Take a binary entitlement $x$. A recording officer issues a [document](documents.md#does-the-entry-report-or-create-the-position) with bit $r$, possibly wrong. A second officer can replace it and direct performance.
+Take a binary entitlement $x$. A recording officer issues a [document](documents.md#declaratory-and-constitutive-entries) with bit $r$, possibly wrong. A second officer can replace it and direct performance.
 
 - If the entitlement is fixed upstream, $K(x)=\lbrace x\rbrace$. When either origin can yield the same $r$, no reviewer seeing only $r$ can guarantee correction. Seeing the original determination suffices if both replacements are available.
 - If entry creates the entitlement and the task is to execute it, the input now includes $r$ and the target is $\lbrace r\rbrace$. The same record suffices. Measuring fidelity to the upstream determination would reinstate the first test.
 
-## Can the roles be combined?
+## Assignment of review roles
 
 For simultaneous slots $j$ requiring distinct people, compute the response set $B_{jp}(i)$ above using candidate $p$'s own observations and powers for task $j$. For a slot with no review requirement keep the whole eligible pool. If each task depends only on its own occupant, put
 

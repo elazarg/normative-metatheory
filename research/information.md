@@ -54,7 +54,7 @@ Fixed constraint guidance is in this fragment. Equate the membership of each ava
 
 ## Changing what can be observed
 
-Let $E_v$ denote equality of observations under $v:S\to I$. For a set-valued response, [dependence on a view](kinds.md#what-can-determine-force) is the previous calculus with edges $(s,n)\to(t,n)$ whenever $sE_vt$.
+Let $E_v$ denote equality of observations under $v:S\to I$. For a set-valued response, [dependence on a view](kinds.md#dependence-of-force-on-specified-inputs) is the previous calculus with edges $(s,n)\to(t,n)$ whenever $sE_vt$.
 
 Consequently a response $D(v(s))$ with $L(s)\subseteq D(v(s))\subseteq H(s)$ exists iff $sE_vt$ implies $L(s)\subseteq H(t)$. In fact its complete range at a realized $i$ is
 
@@ -74,7 +74,7 @@ $$
 
 where $r(s)$ is the strict part of $R(s)$. Exchange the two universal quantifiers for the equality. Strict defeat in the intersection entails strict defeat somewhere, proving the inclusion. Two opposite rankings of two acts give an empty left side and both acts on the right. The [combined choice theorem](models.md#one-decision-under-several-possible-codes) gives the exact equality test and the greatest safe maximal rule when one exists.
 
-## Can these standards generate the observed guidance?
+## Reconstructing guidance from a fixed stock of standards
 
 Fix the [individual constraint bridge](../theory/systems.md#from-force-to-guidance) and a force theory $\mathcal B(L,H,R)$, for example one combining mandatory sources, a moral limit and authorizations. Use the force theory after including inertial equalities if recognition is fixed. This test prescribes full compliance and leaves value free. Given $C$, first check the [constraint test](models.md#canonical-representatives) at every $(s,a)$. Write $Q(s,a)=C(s,a,X_a)$ for the recovered sets.
 
@@ -90,7 +90,7 @@ This is the [joint force theorem](force.md#the-joint-test) with one type of fact
 
 For instance, two standards can separately ban $x$ and $y$. If authorizing the first forces the second, guidance permitting $y$ while barring $x$ cannot be obtained from those two alone. The tightened bound excludes the second directly and the first by reachability.
 
-## How many different maps?
+## Counting distinct maps
 
 Let $p_j$ count partial orders on $j$ labeled elements, $p_0=1$, and let $S(n,j)$ count partitions of $n$ labeled acts into $j$ nonempty blocks. On a finite act set the [canonical representatives of guidance](models.md#canonical-representatives) give
 
@@ -111,7 +111,7 @@ For $\mathcal H$ select the permitted subset and order it. For $\mathcal G$, mut
 | 3 | 8 | 29 | 19 | 32 | 13 |
 | 4 | 16 | 355 | 219 | 318 | 75 |
 
-**How much of the observable class is covered?** For $n\ge 1$ each row of a normalized [exclusion relation](models.md#one-relation-on-acts) is either entirely filled or loopless with the other $n-1$ entries free. Thus $(1+2^{n-1})^n$ maps are pairwise. On three acts this is 125 out of $2^{12}=4096$ unrestricted maps, since there are twelve available act–menu pairs.
+**Coverage of the class of observable rules.** For $n\ge 1$ each row of a normalized [exclusion relation](models.md#one-relation-on-acts) is either entirely filled or loopless with the other $n-1$ entries free. Thus $(1+2^{n-1})^n$ maps are pairwise. On three acts this is 125 out of $2^{12}=4096$ unrestricted maps, since there are twelve available act–menu pairs.
 
 The [classification theorem](models.md#classification-theorem) gives the other two counts on three acts.
 

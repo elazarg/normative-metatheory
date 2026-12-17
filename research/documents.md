@@ -1,4 +1,4 @@
-# What can a document do?
+# Documents and their institutional effects
 
 Separate an **instrument** $d\in D$, a **version** $v\in L$, a **copy** $c\in C_0$, and an **event** $e\in E$ such as issuing, filing, serving or relying on it. Use maps
 
@@ -17,7 +17,7 @@ Let $s$ include a history. A single version can have several of these functions.
 | Function | Mathematical contribution |
 |---|---|
 | Expression | A [reading](readings.md#interpretation-across-documents-and-systems) $r$ supplies a meaning $\iota_r(s,v)$, for example a proposition, standard, assignment or plan. |
-| Attestation | A provenance claim $(i,v)$ is correct iff a matching execution event by $i$ occurs in the history. An attester asserts that proposition. Crediting it to a principal uses [agency](roles.md#who-acts-for-whom). |
+| Attestation | A provenance claim $(i,v)$ is correct iff a matching execution event by $i$ occurs in the history. An attester asserts that proposition. Crediting it to a principal uses [agency](roles.md#offices-and-representation). |
 | Evidence | Admit $(c,q)$ to the record for issue $q$. The [fact finder](adjudication.md) tests what follows from the record. |
 | Notice | Delivery adds $v$ to the recipient’s inbox. Receipt, access, and learning $q$ are distinct observations. |
 | Constitutive instrument | An effective issue or filing implements the [assignment](institutions.md#exact-updates) carried by $v$ on specified positions. Execution can be required from a set of parties jointly. |
@@ -26,9 +26,9 @@ Let $s$ include a history. A single version can have several of these functions.
 
 For example, on views $v_a$ and facts $w:S\to\Omega$, learning $q$ along $s\to t$ requires that the set of facts compatible with $v_a(s)$ meet $\Omega\setminus q$ and that the set compatible with $v_a(t)$ lie inside $q$. A duplicate delivery may teach nothing. Authentic execution and false assertions coexist whenever the signer states $q$ at a history with $w(s)\notin q$. An authentic but unauthorized act also need have no institutional effect.
 
-**Which identity matters?** A role whose result on copies is $f:C_0\to Y$ can use just the text iff $f$ is constant on fibers of $\tau\circ\lambda$. Apply the [dependence test](constructions.md#1-dependence-on-a-view) at fixed context to each observation. Two separately issued promises with identical words can create two releasable claims, while two copies of one promise create one. Index duties by issuing occurrence to count these. Identifying them by text would make a release of just one unrepresentable.
+**Identity of instruments and copies.** A role whose result on copies is $f:C_0\to Y$ can use just the text iff $f$ is constant on fibers of $\tau\circ\lambda$. Apply the [dependence test](constructions.md#1-dependence-on-a-view) at fixed context to each observation. Two separately issued promises with identical words can create two releasable claims, while two copies of one promise create one. Index duties by issuing occurrence to count these. Identifying them by text would make a release of just one unrepresentable.
 
-## Which meaning does the instrument carry?
+## The interpretation of an instrument
 
 Fix version $v$ and a finite sample $Q$ of questions, each with given facts, admitted record and positive weight. In this deterministic example each candidate $r$ induces $h_v(r)\in\prod_{q\in Q}Y_q$, the answers obtained by applying its meaning to that sample. For a finite nonempty menu of readings take $A_{\mathcal R}$ to be the minimizers of a chosen score.
 
@@ -38,9 +38,9 @@ Fix version $v$ and a finite sample $Q$ of questions, each with given facts, adm
 
 These are finite comparisons motivated by [theories of legal interpretation](https://plato.stanford.edu/entries/legal-interpretation/). For several instruments intersect their sets of acceptable readings in the common domain $\mathcal R$. Combine with [system fit](law.md#interpretation-as-selection-among-entire-systems) through the [same relation](readings.md#interpretation-across-documents-and-systems) $\Gamma$.
 
-**When does priority matter?** For any two scores, choosing the best by the first and breaking ties by the second agrees with the reverse order on a given menu iff the two sets of minimizers intersect. If they intersect, both orders select exactly the intersection. Otherwise the selections lie in disjoint sets. Thus the orders agree on every menu iff no pair of readings is ranked strictly in opposite ways. Necessity uses the pair. For sufficiency, among the first score’s minimizers take one best on the second. Any strictly better second score would have to be strictly worse on the first. Ties on one criterion can still make the criteria used alone disagree.
+**The order of priority.** For any two scores, choosing the best by the first and breaking ties by the second agrees with the reverse order on a given menu iff the two sets of minimizers intersect. If they intersect, both orders select exactly the intersection. Otherwise the selections lie in disjoint sets. Thus the orders agree on every menu iff no pair of readings is ranked strictly in opposite ways. Necessity uses the pair. For sufficiency, among the first score’s minimizers take one best on the second. Any strictly better second score would have to be strictly worse on the first. Ties on one criterion can still make the criteria used alone disagree.
 
-## Does the entry report or create the position?
+## Declaratory and constitutive entries
 
 Fix possible upstream determinations $x\in X$ and a recording process with possible entries $z\in K(x)\subseteq X$. Observe the pair (entry, position). Two theories give
 

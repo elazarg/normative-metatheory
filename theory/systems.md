@@ -1,14 +1,18 @@
 # 1. Systems and their origins
 
-A club permits Friday filing. Would offering Thursday change that answer? This chapter separates the standards that apply, the ranking of acts, what is permitted, and who can change the rules.
-
 [Reading guide](README.md) · [Proof guide](../Normative/README.md) · [Next chapter](cases.md)
+
+A secretary signs a letter promising transport to a visiting team. Whether the signature binds the club depends on the secretary's authority. If the signature binds the club, the duty to provide transport may survive the secretary's departure from office.
+
+Two standards are at work here. One confers a power and the other imposes a duty. The power must be in force when the secretary acts. Once the duty has arisen, its duration depends on the rules governing discharge and release. We therefore need a way to record both the standards that apply at a given time and the events through which they can change.
 
 ## A frame and four observations
 
-Fix situations $s,t\in S$, actors $a$, acts $X_a$ for each actor, and possible occurrences $s\xrightarrow e t$, written $t\in U(s,e)$. A situation can be a whole history. A label can specify who did what, in which office and to whom. Let $N$ consist of identified standards. Two standards can have the same content.
+A **frame** specifies a set $S$ of situations, a set of actors and a set $X_a$ of acts for each actor $a$. It also specifies the possible occurrences. We write $s\xrightarrow e t$ when an event labelled $e$ can take the system from situation $s$ to situation $t$. Equivalently, $t$ belongs to the set $U(s,e)$ of possible successors. A situation may include a whole history. An event label may record who did what, in which office and to whom.
 
-A system $k$ on this frame gives four observations. Suppress $k$ when it is fixed.
+Let $N$ be a set of standards. Distinct standards may have the same content. A contract and a standing rule of the club may each require the same delivery. Releasing the club from the contract could leave the standing rule in force.
+
+A **system** $k$ on this frame specifies four observations. We omit the index $k$ when only one system is under consideration.
 
 | Observation | Type | Meaning |
 |---|---|---|
@@ -23,15 +27,21 @@ $$
 t\notin T(s,e)\quad\Longrightarrow\quad V(t)=V(s).
 $$
 
-Recognition is a bit on each triple of source, label and successor. Two occurrences with that same triple must agree on recognition. If an accepted and a rejected filing leave identical balances, the [representation test](realization.md#acts-that-count) may require a finer successor or label. A recognized act may preserve force. The effect on a particular edge is the pair of additions and removals. If time alone changes force, include passage of time among the occurrences.
+Inertia is a one-way implication. An event that changes the standards in force must be recognized. A recognized event may leave them unchanged. For example, a clerk might register a release of a debt that has already been paid. The effect of an occurrence on force consists of the standards added, $V(t)\setminus V(s)$, and those removed, $V(s)\setminus V(t)$.
 
-This is a common description for comparisons. Inertia connects force to recognition. The description alone allows the same stock to accompany different rankings and permissions. A theory stated only in terms of permissible choices restricts $C$ and can leave many extensions to the other observations. A theory can also distinguish reasons that even the four observations forget.
+Recognition is recorded for the triple $(s,e,t)$. To distinguish an accepted filing from a rejected one when both leave the same balance, the description of the event or its result must preserve that distinction. [Chapter 4](realization.md#preservation-of-recognition) gives the precise condition. When the passage of time alone can change force, we include it among the possible events.
+
+The four observations give different theories a common vocabulary. So far only inertia connects recognition to force. A theory may prescribe the permissible acts and leave their ranking open. Another may derive both from the same standards. Two theories can even agree on all four observations and give different reasons for a judgment.
 
 ## Theories and kinds
 
-A **theory** specifies a class of models. On fixed data, specialization is inclusion, combination is intersection, compatibility is nonempty intersection. When models differ, state what is shared. For example, a moral limit on law is a class of pairs $(\ell,m)$ with $V_\ell(s)\subseteq V_m(s)$ on common standards. Hiding $m$ means retaining every $\ell$ with at least one admissible witness. Unrestricted moral force makes this particular bound vacuous by taking $V_m(s)=N$.
+A **theory** specifies a class of models. On a common frame one theory specializes another when every model of the first is a model of the second. Imposing both theories amounts to taking the intersection of their classes. They are compatible precisely when this intersection is nonempty.
 
-In general, if $p$ retains the observations of interest, the models in a class $H$ permit exactly the observations $p(H)$. Theories with equal images have the same implications for these observations. To decide membership in $H$ from an observed case requires more. All models giving that observation must agree on membership. If two theories share a hidden witness, combine them before hiding it. Two separate witnesses need not be the same one.
+Some theories concern several systems at once. For example, a moral limit on law might require a legal system $\ell$ and a moral system $m$ to satisfy $V_\ell(s)\subseteq V_m(s)$ for every $s$, using a common set of standards. If the moral system is hidden, a legal system qualifies whenever there exists a suitable moral system. Without independent restrictions on moral force this condition admits every legal system. We can take $V_m(s)=N$ throughout.
+
+More generally, let $p$ retain the observations of interest. A class $H$ permits precisely the observations in its image $p(H)$. Theories with the same image have the same implications for these observations. To infer from an observation that a particular model belongs to $H$, every model giving that observation must belong to $H$.
+
+The order of the operations matters. If two requirements refer to the same hidden moral system, we must impose both before hiding it. Otherwise the first requirement might hold for one moral system and the second for a different one.
 
 A **kind generated from standards** fixes three things.
 
@@ -39,11 +49,15 @@ A **kind generated from standards** fixes three things.
 2. A rule $\gamma(d(s),V(s))$ giving value and guidance for every actor from the allowed situation data $d$ and live force.
 3. A rule $\rho(b(s,e,t),V(s))$ giving the recognition bit of each possible occurrence from its stated input $b$ and the incoming force.
 
-An instance chooses $V\in\mathcal F$ satisfying inertia with this gate. Hence at fixed inputs and rules $V$ determines the whole system. Across a proposed family this reduction works exactly when equal inputs to each rule require equal outputs. Necessity is substitution. For sufficiency define the rule by the common output at each realized input, and take the family's observed force maps for $\mathcal F$. Choosing the inputs independently of the answers gives the test its content.
+A member of this kind has a force map $V\in\mathcal F$ satisfying inertia for the recognition rule $\rho$. At fixed inputs and rules, $V$ therefore determines the whole system.
 
-## Conduct now
+Conversely, a family on a common frame admits such rules precisely when equal inputs to each rule always give equal outputs, even across different members of the family. Necessity follows by substitution. For sufficiency take the family's force maps as $\mathcal F$ and define each rule by the common output at every realized input. Extend the rules arbitrarily elsewhere. To make this a substantive restriction, specify the inputs independently of the answers.
 
-A code may itself be a preorder depending on an actor's information $v_a(s)$. In that case one rule permits the maximal options, those with no strictly better rival on the menu. Another requires an option at least as good as every rival. For two incomparable candidates the former admits both and the latter admits neither. Even the first rule on all menus cannot distinguish a tie from incomparability on a universe of just those two acts.
+## Choice from a menu
+
+A code can take the form of a preorder on acts. The ranking may depend on the situation only through the information $v_a(s)$ available to the actor. Even a completely specified ranking leaves a choice of decision rule.
+
+A **greatest** act ranks at least as high as every act on the menu. A **maximal** act has no strictly better rival on that menu. If the menu contains just two incomparable acts, both are maximal and neither is greatest. If the two acts are tied, both are greatest as well as maximal. On a universe of just these two acts, observing maximal choices on every menu will therefore never distinguish a tie from incomparability.
 
 ## From force to guidance
 
@@ -54,11 +68,17 @@ W(x)=\lbrace n\in V(s)\mid x\notin P_n(s,a)\rbrace,\qquad
 xRy\iff W(x)\subseteq W(y).
 $$
 
-Full compliance requires $W(x)=\varnothing$. Maximal choice requires no strictly smaller violation set on the menu. **They agree whenever compliance is possible.** An empty set strictly improves on every nonempty one. If only a designated subset of standards is mandatory, reducing violations of the others can make an option better while both remain permissible.
+Under **full compliance** an act is permitted precisely when $W(x)=\varnothing$. The maximal acts are those for which no rival on the menu has a strictly smaller set of violations under inclusion. Whenever the menu contains a fully compliant act, these rules agree. The empty set is a proper subset of every nonempty violation set.
 
-Write $L(x)=V(s)\setminus W(x)$ for the standards satisfied. Then $W(x)\subseteq W(y)$ iff $L(y)\subseteq L(x)$. These two descriptions give exactly the same comparison. Indeed **any preorder** is represented this way if standards can be chosen freely. Introduce a live standard for each $z$ satisfied by precisely the $x$ with $xRz$. Transitivity gives the required inclusion. If $x$ fails to be at least as good as $y$, the standard indexed by $y$ witnesses failure of inclusion by reflexivity.
+Now suppose only some of the standards are mandatory. An act may violate a recommendation and still satisfy every requirement. Reducing those violations can improve on an already permissible act. The distinction between a deadline and an earlier recommended date in the [filing example](../README.md#preference-permission-and-power) has this form.
 
-## What do the rules predict together?
+Write $L(x)=V(s)\setminus W(x)$ for the standards satisfied. Then $W(x)\subseteq W(y)$ if and only if $L(y)\subseteq L(x)$. Describing the same ranking in terms of satisfaction reverses the inclusion.
+
+**Representation of a preorder.** Every preorder has a representation by violations if the standards may be chosen freely. For each act $z$ introduce a standard satisfied by exactly the acts $x$ with $xRz$. If $xRy$, transitivity ensures that $x$ satisfies every standard satisfied by $y$. Conversely, $y$ satisfies the standard indexed by $y$ by reflexivity. An act $x$ that satisfies all the standards satisfied by $y$ must therefore satisfy this one, so $xRy$.
+
+<a name="what-do-the-rules-predict-together"></a>
+
+## Joint representation of rankings, permissions and recognition
 
 Consider one **scheme** for generating a system. All live standards enter the violation ranking. Only mandatory live standards constrain permission. Each possible occurrence has a set of eligible grants and counts iff at least one is live at its source. The scheme can also require that one standard being live at a specified situation implies another is live at a specified situation.
 
@@ -79,11 +99,11 @@ Add one permanently live grant with no conduct requirements. Make it eligible pr
 
 Suppose filing on Thursday ranks strictly above filing on Friday. Permitting Friday while barring Thursday in the same situation refutes this scheme. Permitting Friday when it is the sole option but barring it when Thursday is offered also refutes it, even though choosing maximal acts can produce exactly that pattern.
 
-The proof writes the observations into the contents and eligibility lists. It therefore gives no evidence that a real grant authorized any particular filing. The [fixed-stock test](realization.md#does-a-partial-description-admit-a-system) takes these inputs independently and asks whether a common force map can account for the observations. For example, if contents and mandatory status stay the same across an unrecognized step, inertia forces the same permissions on the same menu.
+The proof writes the observations into the contents and eligibility lists. It therefore gives no evidence that a real grant authorized any particular filing. The [fixed-stock test](realization.md#existence-and-uniqueness-from-partial-observations) takes these inputs independently and asks whether a common force map can account for the observations. For example, if contents and mandatory status stay the same across an unrecognized step, inertia forces the same permissions on the same menu.
 
 ## Sources and memory
 
-**Which inputs suffice?** Given a view $u:S\to I$, write $\mathrm{Dep}(u)$ for force maps of the form $f\circ u$. This is constancy on each class of equal inputs. If social facts $u$ suffice for legal force and moral force $V_m$ is a fixed upper bound, the greatest possible force under just these two requirements is
+**Restrictions on the sources of force.** Given a view $u:S\to I$, write $\mathrm{Dep}(u)$ for force maps of the form $f\circ u$. This is constancy on each class of equal inputs. If social facts $u$ suffice for legal force and moral force $V_m$ is a fixed upper bound, the greatest possible force under just these two requirements is
 
 $$
 V_{\max}(s)=\bigcap_{t:\ u(t)=u(s)}V_m(t).
@@ -91,7 +111,7 @@ $$
 
 Every candidate lies below the intersection since it has one value across the class. The intersection itself is constant there and respects the bound. For example, if two situations agree socially but only one admits a duty morally, the legal system cannot impose it even there.
 
-**What must persist?** On a forest of finite histories, fix root inputs $u(s_0)$ and event inputs $b=(u(t),\text{event facts})$. Consider three increasingly permissive restrictions.
+**Memory across successive events.** On a forest of finite histories, fix root inputs $u(s_0)$ and event inputs $b=(u(t),\text{event facts})$. Consider three increasingly permissive restrictions.
 
 | Restriction | Form of force |
 |---|---|
@@ -101,7 +121,9 @@ Every candidate lies below the intersection since it has one value across the cl
 
 The middle condition asks for a common update. It holds iff equal root inputs give equal initial force and equal pairs of event input and incoming force always give equal successor force. Define the maps on realized inputs to prove sufficiency. The first condition implies the second by reading only target facts. The second implies the third by induction. With constant facts, one repeated event and one standard, the successive bits $010$ require memory. The bits $001$ require more memory than the current bit supplies.
 
-## What could make a system law?
+<a name="what-could-make-a-system-law"></a>
+
+## Law, morality and convention
 
 The frame matters. If an office and a club have identical structure up to renaming, no invariant definition separates them. Here are three specifications. They can be compared without assuming that every moral code, convention or legal system has the indicated form.
 
@@ -117,7 +139,7 @@ Use the violation preorder throughout. For the third account permit the maximal 
 
 A change in the loss minimizer at fixed practice, information and payoffs can change moral force alone. A public switch between equilibria at fixed losses can change conventional force alone. But these distinctions can cut across the labels. A promise can create a moral obligation lasting until release. Customary law can depend on current practice and public application. Acceptance as law within a stipulated community offers another test, leaving the community's legal status as an input.
 
-### Which legal origins survive when morality is hidden?
+### Legal origins under the moral impact account
 
 Consider a [moral impact account](../research/law.md#law-and-morality-as-a-pair) on a tree of finite histories. Fix a set $D$ of duties. A duty in $D$ enters legal force when a designated, legally recognized institutional event newly brings it into moral force. Carry it forward exactly while it remains morally live. There are no other origins for these legal duties. The account implies the moral bound on $D$.
 
@@ -125,7 +147,7 @@ Hiding unrestricted morality leaves **exactly two conditions** on otherwise admi
 
 If the impact requirement covers every standard including grants, it conflicts with an institution that needs a live grant for any change and must have an effective enactment. No first grant could arise. Restricting it to duties leaves room for founding powers.
 
-### When can grants act jointly?
+### Joint effects of founding grants
 
 Fix the same transmission relations and recognition outcomes across changes of founding basis. Let $A_L(w)$ be the duties in force after the same sequence $w$ from basis $L$. Then
 
@@ -135,7 +157,7 @@ $$
 
 Every step is a direct image or the identity, and intersection with the duty stock also distributes over unions. A duty needing two founding grants together refutes this model even with arbitrarily many silent standards. It can arise immediately if one grant enables recognition while the other transmits the duty. One fixed gate can give different recognition outcomes on different incoming stocks.
 
-**What survives when recognition varies?** Suppose an act in jurisdiction counts exactly when some live grant authorizes it. Keep jurisdiction facts and transmission relations fixed. If every act of $w$ counts from each of $L,L'$, then each also counts from their union and the equality still holds. At every step the combined stock is the union of the two stocks, so it contains an authorizing grant and the next direct image again preserves that union. Thus a duty unique to the combined basis can refute independent transmission even when grants can lapse. The [full test](../research/force.md#when-authorized-histories-differ) also uses which acts would count next.
+**Variation in recognition.** Suppose an act in jurisdiction counts exactly when some live grant authorizes it. Keep jurisdiction facts and transmission relations fixed. If every act of $w$ counts from each of $L,L'$, then each also counts from their union and the equality still holds. At every step the combined stock is the union of the two stocks, so it contains an authorizing grant and the next direct image again preserves that union. Thus a duty unique to the combined basis can refute independent transmission even when grants can lapse. The [full test](../research/force.md#when-authorized-histories-differ) also uses which acts would count next.
 
 ## Power and outcome
 

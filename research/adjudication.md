@@ -14,23 +14,23 @@ Fix one issue and a judging slot $j$ filled by person $p$. Write $u_p(s)$ for th
 | Judge must rely on the record from others | $B$ |
 | An observer supplies an admitted report $y$ | $(B,y)$, including the possibility of a report by the judge if permitted |
 
-In the last row the judge receives $y$. Include it in their available information if needed. A policy respects the restriction on use if it gives the same response at equal $v_j$, holding the issue and menu fixed. A constant verdict could pass this behavioral test for several different reasons. The [retrieval model](capacity.md) separates stored from accessible information. Testing actual reliance requires a [causal or deliberative account](causes.md#why-does-an-official-decide-that-way).
+In the last row the judge receives $y$. Include it in their available information if needed. A policy respects the restriction on use if it gives the same response at equal $v_j$, holding the issue and menu fixed. A constant verdict could pass this behavioral test for several different reasons. The [retrieval model](capacity.md) separates stored from accessible information. Testing actual reliance requires a [causal or deliberative account](causes.md#causal-explanations-of-official-decisions).
 
 A referee who sees an incident and rules on it exemplifies the first arrangement. An assistant who saw it can instead advise the referee, who retains the decision. See [IFAB Law 5](https://www.theifab.com/laws/latest/the-referee/) and [Law 6](https://www.theifab.com/laws/latest/the-other-match-officials/). No act of testifying to oneself is needed. The distinction also explains why a restriction on testifying as presiding judge and a disqualification for personal knowledge of disputed facts are different kinds of rule. Compare [US Federal Rule of Evidence 605](https://www.law.cornell.edu/rules/fre/rule_605) and [28 USC §455(b)(1)](https://www.law.cornell.edu/uscode/text/28/455).
 
-**When can a separate witness replace direct observation?** Hold the other record $B$ and the underlying signal $z$ fixed across arrangements. Suppose the witness sends $y=g(B,z)$. A given direct decision policy $d(B,z)$ can be reproduced from the report iff on realized inputs
+**Substitution of testimony for direct observation.** Hold the other record $B$ and the underlying signal $z$ fixed across arrangements. Suppose the witness sends $y=g(B,z)$. A given direct decision policy $d(B,z)$ can be reproduced from the report iff on realized inputs
 
 $$
 g(B,z)=g(B,z')\quad\Longrightarrow\quad d(B,z)=d(B,z').
 $$
 
-Necessity follows because the judge receives identical inputs. For sufficiency choose any representative for each record and report. The proof also works for a set of warranted answers. The [communication model](communication.md#exactly-how-much-must-be-communicated) gives the minimum message size when the witness lacks the judge’s other record. With at least two possible answers, **every** direct policy survives iff $g(B,\cdot)$ is injective on the signals possible at each $B$. If two merge, a policy distinguishing them witnesses failure. A yes/no report of whether a ball crossed a line can suffice for that question while losing which player last touched it.
+Necessity follows because the judge receives identical inputs. For sufficiency choose any representative for each record and report. The proof also works for a set of warranted answers. The [communication model](communication.md#the-minimum-number-of-messages) gives the minimum message size when the witness lacks the judge’s other record. With at least two possible answers, **every** direct policy survives iff $g(B,\cdot)$ is injective on the signals possible at each $B$. If two merge, a policy distinguishing them witnesses failure. A yes/no report of whether a ball crossed a line can suffice for that question while losing which player last touched it.
 
 The converse matters too. Adding a person's own deterministic report to $(B,z)$ gives exactly the same information, even if making that report changes what is formally on record. If the judge and assistant saw different things, compare their actual views by the [dependence test](constructions.md#1-dependence-on-a-view). Either can contain information the other lacks.
 
 Finally, a rule against overlap can exclude an assignment, make the act impermissible, or deny it institutional effect. For example, on a prohibited assignment one can remove the ruling from [guidance or recognition](institutions.md#permission-and-power) separately. These choices determine whether a disqualified judge can nevertheless settle the issue.
 
-## What is proved?
+## Standards of proof and findings of fact
 
 For a fixed judge $a$ acting in this one capacity, write $v_a(s)=v_j(s)=i$ for the decision view. Below, “record” includes direct observation when the arrangement permits it.
 
@@ -55,13 +55,13 @@ A **standard of proof** assigns each record a set of warranted findings. On a fi
 
 For the second take a probability distribution $\mu_i$ on finite $K(i)$ and $1/2<\tau\le1$. Let $D_q(i)$ denote the resulting set. The hypothesis that this standard fully governs findings is $C_\ell(s,a,\mathcal X)=D_q(v_a(s))$ for the designated issue. It makes a prediction about permission only. A finding is the answer label $x$ of an issued event. Its settlement can be represented by the corresponding answer token in force.
 
-**Burden of persuasion.** In a binary dispute the rule for awarding relief can be a separate map on findings. Awarding only on $+$ puts the risk of an open finding on the applicant. Awarding unless the finding is $-$ puts it on the opponent. On a given set of possible findings these rules differ exactly when $?$ is possible. Hiding the finding can therefore identify denial for failure of proof with denial based on proof of the contrary. An answer outside the issue's scope is a [different status](support.md#when-is-absence-established).
+**Burden of persuasion.** In a binary dispute the rule for awarding relief can be a separate map on findings. Awarding only on $+$ puts the risk of an open finding on the applicant. Awarding unless the finding is $-$ puts it on the opponent. On a given set of possible findings these rules differ exactly when $?$ is possible. Hiding the finding can therefore identify denial for failure of proof with denial based on proof of the contrary. An answer outside the issue's scope is a [different status](support.md#establishing-absence-from-an-incomplete-record).
 
 Call an affirmative finding **false** if $w(s)\notin q$ and **unwarranted** if $+\notin D_q(i)$. Reverse truth for denial. Leaving open asserts neither proposition. At threshold $3/4$, a record giving $q$ probability $4/5$ can warrant a false affirmation. A true affirmation can be unwarranted at $1/5$. Either can settle a matter if the institutional system gives the event that power.
 
 **Distinctions.** On finite supports with positive mass at every possible fact, threshold one equals certainty on all issues. Conversely a zero-mass possible fact separates them by taking its complement. For $\tau<1$, an affirmative threshold finding is guaranteed true on every represented situation exactly when the selected issues with mass at least $\tau$ all contain $K(i)$. If every subset is an issue, this amounts to $\min_{\omega\in K(i)}\mu_i(\omega)>1-\tau$. Omit the least likely fact to see necessity. Any proper subset omits at least that much mass.
 
-**Accuracy versus resolution.** A judge constrained to the record can always answer correctly without leaving the issue open iff every $K(i)$ lies on one side of $q$. If it straddles $q$, every categorical answer is false somewhere with that record. Otherwise answer on the common side. This is the [dependence test](constructions.md#1-dependence-on-a-view). Changing a proof threshold alone cannot repair missing distinctions. A further [investigation](inquiry.md#what-can-a-search-establish) can change the available record.
+**Accuracy versus resolution.** A judge constrained to the record can always answer correctly without leaving the issue open iff every $K(i)$ lies on one side of $q$. If it straddles $q$, every categorical answer is false somewhere with that record. Otherwise answer on the common side. This is the [dependence test](constructions.md#1-dependence-on-a-view). Changing a proof threshold alone cannot repair missing distinctions. A further [investigation](inquiry.md#information-obtainable-by-inquiry) can change the available record.
 
 ## Precedent as a constraint on later guidance
 

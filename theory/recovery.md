@@ -1,10 +1,10 @@
-# 3. What conduct reveals about claims
-
-Think of two promises to supply a bus. If we cancel one and still need a bus, what have we learned? The answer depends on which promises a cancellation can reach and whether one bus can discharge two duties.
+# 3. The identity of claims
 
 [Reading guide](README.md) · [Proof guide](../Normative/README.md) · [Previous chapter](cases.md) · [Next chapter](realization.md)
 
-Two records each give rise to one obligation. Do they give rise to the **same** obligation? An amount alone rarely settles identity. We first show what can be learned by observing releases. We then bound the remaining ambiguity by comparing records.
+Suppose two records each establish a right to one bus. The club can use either record to determine how many buses to hire. To decide whether a release given under one record also ends the duty recorded in the other, the club may need to know whether the two claims are identical.
+
+This chapter treats the amount of performance required as an observation. We first vary the releases available to the parties and then vary the evidence admitted at the hearing. These comparisons can identify features of the underlying claims even when they leave room for disagreement about the identity of individual claims.
 
 ## Observations and assumptions
 
@@ -20,7 +20,7 @@ $$
 
 This observes a part of guidance. Offer the debtor a menu of all allocations of at most $b$ units and ask whether any permissible action exists. Full compliance and exclusive credit give the displayed threshold. Varying the record compares possible hearings. A release changes actual force after the hearing.
 
-## What releases identify
+## Identification by release
 
 **Proposition.** Two accounts give identical observations iff, at each tested record, their total demands agree separately for each release profile.
 
@@ -34,7 +34,9 @@ Recover $f_\varnothing(B)$ first and subtract the contributions of proper subset
 
 For example, suppose $c$ alone was live before a hearing but the judge affirms only $d$, another one-unit claim. A declaratory ruling keeps $c$ and a constitutive ruling awards $d$. Both record the same answer and require one unit. A release available only for $c$ separates them. If the profiles agree, no such test can distinguish these rulings.
 
-## What withdrawals identify
+<a name="what-withdrawals-identify"></a>
+
+## Identification by withdrawal of evidence
 
 Suppose claim $c$ has nonempty alternative grounds $G_c\subseteq I$. Each item in $G_c$ suffices on its own, so $c\in F(B)$ iff $G_c\cap B\ne\varnothing$. Allow every record. Now the observations determine **the total demand for each pair of grounds and release profile**. For $m(A,L)$ the demand of claims with $(G_c,\lambda(c))=(A,L)$,
 
@@ -44,9 +46,9 @@ $$
 
 A claim disappears exactly when $Q$ removes every supporting item. Apply the same subset inversion again. Conversely these coefficients give the entire table $n$. With unit claims they recover the multiset of ground sets paired with release profiles. This determines that part of the description up to renaming the claims.
 
-Separate comparisons can miss the pairing. Let statements $i,j$ each support a different one-unit claim and let $e$ release just one. Swap which claim $e$ releases. With both statements admitted all release tests agree. With no releases all withdrawal tests agree. Admit only $i$ and then exercise $e$. The required amounts differ. The [size bound for joint tests](../research/identification.md#how-large-must-a-joint-test-be) shows how much of this experiment suffices when total demand is bounded.
+Separate comparisons can miss the pairing. Let statements $i,j$ each support a different one-unit claim and let $e$ release just one. Swap which claim $e$ releases. With both statements admitted all release tests agree. With no releases all withdrawal tests agree. Admit only $i$ and then exercise $e$. The required amounts differ. The [size bound for joint tests](../research/identification.md#bounds-on-the-size-of-joint-tests) shows how much of this experiment suffices when total demand is bounded.
 
-## How many claims can change?
+## Bounds on changes in claim identity
 
 Now allow grounds that require several items together. Fix one release profile and take unit claims. The counts $f=f_L$ are known on a finite family of records $\mathcal B$ ordered by inclusion, containing $\varnothing$ and $I$. Assume $f(\varnothing)=0$ and restrict attention to the $f(I)$ claims present at $I$. Each persists when items are added. We seek explanations by sets $A(B)$ of these claims satisfying
 
@@ -82,7 +84,7 @@ Truncating at $t$ preserves these inequalities. Thus $g$ and $h$ are increasing 
 
 **Example.** Five unit claims are live on the full record $\lbrace i,j,k\rbrace$. The records $\lbrace i\rbrace$ and $\lbrace j\rbrace$ each yield two claims. With only these counts and zero on the empty record, the two pairs could be disjoint. Now observe three claims on $\lbrace i,j\rbrace$. The path up to this record and back down costs one, so at least one claim must be shared. Exactly one can be shared, by taking pairs $\lbrace a,b\rbrace$ and $\lbrace b,c\rbrace$ within the triple $\lbrace a,b,c\rbrace$. Both can be shared by using the first pair twice.
 
-## When is identity determined?
+## Uniqueness up to a renaming of claims
 
 Identify comparable records with equal count, including all identifications forced by transitivity. Order the resulting classes by the comparisons inherited from the records, taking transitive closure. This is a partial order since count strictly increases on each step between distinct classes.
 

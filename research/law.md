@@ -1,10 +1,12 @@
-# Which systems count as law?
+# Criteria for a legal system
 
-An answer has to specify what facts can distinguish an office from a club. If their frames and maps agree up to renaming, every isomorphism-invariant test gives the same answer. Calling one standpoint $\ell$ cannot break that symmetry. The [family of normative systems](kinds.md#normative-systems-generated-from-force) includes several candidates for law. This note first studies one institution with authorized officials. [Commands](authority.md#a-command-model) and [plans](plans.md#adoption-and-revision) give alternatives with different inputs. They can admit several legal systems, or none.
+A club and a public authority can issue the same directions, appoint officials in the same way and decide every application alike. If the two descriptions differ only in the names of their elements, every test invariant under renaming will give the same result. A criterion for distinguishing the institutions must therefore identify an additional fact that matters, such as the extent to which their authority depends on voluntary membership.
+
+The [family of normative systems](kinds.md#normative-systems-generated-from-force) includes several candidate accounts of law. We begin with an institution whose officials exercise delegated powers. Accounts based on [commands](authority.md#a-command-model) or [plans](plans.md#adoption-and-revision) use different inputs. Each account can admit several legal systems, or none.
 
 ## A public institution
 
-Fix a nonempty population $A_0$, offices $O$ with [occupants](roles.md#who-acts-for-whom) $h_s(o)$, and an externally specified jurisdiction $J_o(s,M)\subseteq A_0$ for each $o\in O$ and possible voluntary membership list $M\subseteq A_0$. Require $\bigcup_{o\in O}J_o(s,M)=A_0$ for every $s,M$. This candidate test of public authority excludes a club that loses jurisdiction over anyone who resigns. It is a substantive choice. Without data on jurisdiction that distinction is unavailable.
+Fix a nonempty population $A_0$, offices $O$ with [occupants](roles.md#offices-and-representation) $h_s(o)$, and an externally specified jurisdiction $J_o(s,M)\subseteq A_0$ for each $o\in O$ and possible voluntary membership list $M\subseteq A_0$. Require $\bigcup_{o\in O}J_o(s,M)=A_0$ for every $s,M$. This candidate test of public authority excludes a club that loses jurisdiction over anyone who resigns. It is a substantive choice. Without data on jurisdiction that distinction is unavailable.
 
 Choose two disjoint classes of official events, enactments and rulings. Each lists an issuer $i$, office $o$, subjects and a set $D_e\subseteq N$ of alternative grants of competence. Count an event as within jurisdiction when $i\in h_s(o)$ and its subjects belong to $J_o(s,M)$ for the current membership list. Here is one deliberately strong institutional model $\mathsf{Inst}$.
 
@@ -12,9 +14,9 @@ Choose two disjoint classes of official events, enactments and rulings. Each lis
 2. Some effective enactment changes force, and some ruling is effective. Every effective ruling [settles its issue](institutions.md#finality-and-fallibility). An incorrect ruling can still settle it.
 3. Rank by [violations](violations.md) of the live standards and take maximal guidance. This fixes $R_\ell,C_\ell$ given $V_\ell$. The same institutional comparison can instead use full compliance throughout.
 
-All clauses, including [inertia](kinds.md#one-frame-four-observations), hold simultaneously. A frame giving an unauthorized edge a forced change of law has no model under these assumptions. This matters when combining accounts. A private filing that directly creates a duty to answer, as in the [standing model](roles.md#who-stands-in-what-relation), is incompatible with clause 1 if the filing is outside both classes of official event. To admit such powers one can apply clause 1 to official acts alone and give filings their own recognition condition.
+All clauses, including [inertia](kinds.md#one-frame-four-observations), hold simultaneously. A frame giving an unauthorized edge a forced change of law has no model under these assumptions. This matters when combining accounts. A private filing that directly creates a duty to answer, as in the [standing model](roles.md#duties-claims-and-liberties), is incompatible with clause 1 if the filing is outside both classes of official event. To admit such powers one can apply clause 1 to official acts alone and give filings their own recognition condition.
 
-### What this excludes
+### Limits of the institutional account
 
 Without compulsory coverage, an effective ruling and an enactment changing force, this particular test fails. If legal custom changes force just because practice or acceptance changes, such a change on an unofficial edge violates clause 1 and inertia. A static custom or one adopted by an authorized act need not conflict. The social test below fixes the founding basis. It gives later drift in official acceptance no independent power.
 
@@ -68,11 +70,11 @@ Here $H_e[F]=\lbrace n'\mid\exists n\in F,\ (n,n')\in H_e\rbrace$. Only listed p
 
 For any **fixed** recognition relation, do this recursion using membership of the edge in that relation. Its graph contains the seeds and is closed, including the backward implications on unrecognized edges where the sets are equal. Conversely every pair it produces is reachable by forward steps, by induction on depth. Thus it equals the closure. Now the gate at a parent uses only that parent's already determined force. Induction proves existence and uniqueness with the gate restored. Clause 3 determines value and guidance. Clause 2 can still reject this unique candidate, for example when no ruling is effective. For the inverse problem, the [joint force theorem](force.md) shows when facts about rulings, rankings and permission constrain the very same seeds.
 
-**When can histories be merged?** On a graph with initial vertices from which every vertex is reachable, fix each initial force. If every edge must implement the displayed update exactly, a solution exists iff all finite paths from initial vertices to a common endpoint compute the same final force. Include paths of length zero. Every solution agrees with path evaluation by induction. Conversely use the common value at each vertex and extend a path by one edge to verify its equation. Thus the solution is unique when it exists. This is the [dependence test](constructions.md#1-dependence-on-a-view) with endpoint as view.
+**Consistency at a merger of histories.** On a graph with initial vertices from which every vertex is reachable, fix each initial force. If every edge must implement the displayed update exactly, a solution exists iff all finite paths from initial vertices to a common endpoint compute the same final force. Include paths of length zero. Every solution agrees with path evaluation by induction. Conversely use the common value at each vertex and extend a path by one edge to verify its equation. Thus the solution is unique when it exists. This is the [dependence test](constructions.md#1-dependence-on-a-view) with endpoint as view.
 
-Such an exact solution also solves the simultaneous closure equation with those initial seeds. Its graph is closed and each pair traces back along some finite path. The converse can fail. Let two recognized paths from the root introduce different duties at a shared endpoint, with no outgoing edges there. The least closure contains both duties by union, though neither path computes that union. Keep the histories separate if their [future effects](interfaces.md#how-much-state-does-a-code-need) must be distinguished.
+Such an exact solution also solves the simultaneous closure equation with those initial seeds. Its graph is closed and each pair traces back along some finite path. The converse can fail. Let two recognized paths from the root introduce different duties at a shared endpoint, with no outgoing edges there. The least closure contains both duties by union, though neither path computes that union. Keep the histories separate if their [future effects](interfaces.md#minimum-state-space-for-a-code) must be distinguished.
 
-### Can a legislature bind its successors?
+### Legislative power and entrenchment
 
 [Hart, chapter VII](https://bpb-us-e1.wpmucdn.com/blogs.cornell.edu/dist/5/5699/files/2015/06/HartHLATheConceptofLawCh7-216f8oy.pdf#page=13) contrasts continuing legislative omnipotence with self-embracing power, including the power to limit future competence. To model one aspect of this distinction, fix a legislature, a finite list of duties $D$ and a set $E$ of legislative acts, all available and recognized, with deterministic effects. Write $A(w)$ for the duties after the sequence $w$. Define the outcomes attainable by one further act
 
@@ -89,13 +91,13 @@ The [condition from a permanent basis](force.md#basis-and-persistence), $A(v)\su
 
 Thus a temporary founding standard can encode ordinary dependence on history even when legislative power never shrinks. The full institution above also allows lapsed grants and final rulings. Its gate need not recognize every attempted act, so the permanent basis argument cannot simply be applied to it.
 
-### Why unrestricted generation can fail
+### Failure of unrestricted generation
 
 On a general graph the same equations are simultaneous constraints. Even the generation part can have **no solution**. Take one in-jurisdiction edge $t\to s$ requiring grant $b$, with $H_e=\varnothing$ and sole seed $(s,b)$. If ignored, the edge carries $b$ backward to $t$, enabling itself. If recognized it leaves $t$ without $b$, disabling itself.
 
 **Initial seeds alone do not repair merging histories.** Add a root $r$ with sole seed $(r,g)$ in place of $(s,b)$. Two edges out of $r$ require $g$. The one to $s$ carries just $(g,b)$ and the one to $t$ transmits nothing. Both must be recognized. This recreates exactly the contradiction at $t\to s$. If merging is essential, retain the simultaneous test or specify how incoming histories are reconciled. Unfolding the graph into histories keeps the two copies of $s$ distinct.
 
-**Why restrict the basis?** The [seed theorem](constructions.md#3-generation-from-a-basis) at fixed $T$ reduces free generation to closure and restricted generation to $F=\mathrm{cl}_T(F\cap B_0)$ with $F\cap B_0\ne\varnothing$ for nonempty seeds. An isolated circle of authorizations can pass closure and fail generation. The restricted version captures a distinction suggested by [Kelsen’s basic norm](https://plato.stanford.edu/entries/lawphil-theory/).
+**Restrictions on the founding basis.** The [seed theorem](constructions.md#3-generation-from-a-basis) at fixed $T$ reduces free generation to closure and restricted generation to $F=\mathrm{cl}_T(F\cap B_0)$ with $F\cap B_0\ne\varnothing$ for nonempty seeds. An isolated circle of authorizations can pass closure and fail generation. The restricted version captures a distinction suggested by [Kelsen’s basic norm](https://plato.stanford.edu/entries/lawphil-theory/).
 
 ### Social recognition on histories
 
@@ -133,7 +135,7 @@ With both $n$ and $h$ live the two violation sets are incomparable. The social b
 
 ## Law and morality as a pair
 
-Fix the standards $D\subseteq N$ under comparison, for example substantive duties. Let $`\mathsf{Bound}_D`$ be the pair theory $`V_\ell(s)\cap D\subseteq V_m(s)`$ everywhere. It allows moral obligations without legal force. The [sources test](kinds.md#sources-and-moral-limits) studies the case $D=N$ at fixed $m$. [Obligation to obey](authority.md#does-valid-law-bind-this-person-morally) asks a further question about the grounds of those moral duties.
+Fix the standards $D\subseteq N$ under comparison, for example substantive duties. Let $`\mathsf{Bound}_D`$ be the pair theory $`V_\ell(s)\cap D\subseteq V_m(s)`$ everywhere. It allows moral obligations without legal force. The [sources test](kinds.md#sources-and-moral-limits) studies the case $D=N$ at fixed $m$. [Obligation to obey](authority.md#legal-validity-and-moral-obligation) asks a further question about the grounds of those moral duties.
 
 **Moral impact.** Designate institutional event labels $J$. We model the creation of new obligations. Start with pairs $(t,n)$ with $n\in D$ such that for some $s,e$,
 
@@ -150,7 +152,7 @@ Moral recognition of a new obligation already follows from moral inertia. Legal 
 
 **Restricted projection.** With the [fixed duty code](kinds.md#three-kinds-on-the-same-frame), no moral addition ever occurs. Impact then requires exactly $V_\ell(s)\cap D=\varnothing$ everywhere, relative to the other legal requirements. The same holds for the loss-minimizing kind when the whole table is constant. In the three-state example a change of losses can instead support the addition of $n$. Take candidate codes $\varnothing,\lbrace n\rbrace$ with total losses $(0,1)$ at 0 and $(1,0)$ thereafter. This forces $n$ into moral force at 1 and recognizes that change. Thus the unrestricted projection does real work.
 
-**Can impact and institutional law coexist?** On that tree, if $D=N$, the answer is no. Impact leaves the root empty. Without a live grant no event can be recognized under the public institution test. Inertia then leaves every child empty. Induction rules out every effective ruling. This obstruction disappears if the impact thesis is about substantive duties alone. In the three-state example take $D=\lbrace n\rbrace$, designate the enactment, and give the moral system just $n$ from situation 1 onward with $T_m=U$. The founding power $g$ is outside the comparison. Both accounts now hold.
+**Compatibility of moral impact and institutional authority.** On that tree, moral impact and the public institution test are incompatible if $D=N$. Impact leaves the root empty. Without a live grant no event can be recognized under the public institution test. Inertia then leaves every child empty. Induction rules out every effective ruling. This obstruction disappears if the impact thesis is about substantive duties alone. In the three-state example take $D=\lbrace n\rbrace$, designate the enactment, and give the moral system just $n$ from situation 1 onward with $T_m=U$. The founding power $g$ is outside the comparison. Both accounts now hold.
 
 ### Impact seen through permissions
 
@@ -177,6 +179,6 @@ $$
 
 Let $A_{\mathcal K}$ consist of those whose $W$ is minimal by inclusion. This is [maximal choice](models.md#five-classes) on a menu of whole systems. No new choice operator is needed. The restriction comes from the fixed observations, the comparison and requiring one interpretation across cases. The use of symmetric difference is one explicit measure of justification. [Interpretivism](https://plato.stanford.edu/entries/law-interpretivist/) does not prescribe it.
 
-A [document test](documents.md#which-meaning-does-the-instrument-carry) may independently select readings $A_{\mathcal R}$. Keep each $\ell\in A_{\mathcal K}$ with its witnesses $r\in A_{\mathcal R}$ satisfying the [shared interpretation relation](readings.md#interpretation-across-documents-and-systems) $(r,\ell)\in\Gamma$. Restricting the fitting family to compatible systems **before** minimizing gives a different rule. If the unique best system is incompatible, the first rule leaves no pair while the second can select a runner-up.
+A [document test](documents.md#the-interpretation-of-an-instrument) may independently select readings $A_{\mathcal R}$. Keep each $\ell\in A_{\mathcal K}$ with its witnesses $r\in A_{\mathcal R}$ satisfying the [shared interpretation relation](readings.md#interpretation-across-documents-and-systems) $(r,\ell)\in\Gamma$. Restricting the fitting family to compatible systems **before** minimizing gives a different rule. If the unique best system is incompatible, the first rule leaves no pair while the second can select a runner-up.
 
 In a finite nonempty fitting family a system minimizing $W$ exists. If one candidate matches moral force exactly, precisely the exact matches survive. Otherwise an interpretation can be selected despite exceeding the moral bound. In the three-state example, take empty moral force and the two generated candidates. Both exceed the bound, and the candidate without $h$ alone survives. Conversely a candidate satisfying the bound can lose to an exact match. Hiding an unrestricted $m$ leaves the fitting family unchanged, since each candidate can be paired with its own moral copy.

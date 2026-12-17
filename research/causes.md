@@ -2,7 +2,7 @@
 
 A forecast concerns what happens among cases with a given record. A causal theory also compares changes to the process generating those cases. Here are three models with that structure. Each can be matched to normative data by sharing situations, people and acts.
 
-## Why does an official decide that way?
+## Causal explanations of official decisions
 
 Take finite background states $u$ with probabilities $\mu(u)$, a record $I=g(u)$ and a disposition $Y=f(I,u)$. A predictive account observes the joint law of $I,Y$. An [intervention](https://plato.stanford.edu/entries/causation-mani/) fixing $I=i$ replaces the first equation and retains the background law. For observed $i$,
 
@@ -17,7 +17,7 @@ These coincide whenever the potential response $f(i,u)$ is independent of the ev
 
 **Separation.** Take a fair bit $u$ and $I=u$. Compare $f(i,u)=i$ with $f(i,u)=u$. The record predicts every decision perfectly in both. Replacing the record changes behavior only in the first. Keep identical rulings available and identical [precedent and guidance](adjudication.md) in both. A question about the causal influence of doctrinal materials, of interest in [legal realism](https://plato.stanford.edu/entries/lawphil-naturalism/), is therefore independent of the accuracy of the forecast and of the normative assessment. The counterfactual requires specifying a way to vary the record while leaving the response mechanism intact.
 
-## How does a convention persist?
+## Persistence of conventions
 
 For a finite group take binary actions, nonempty sets $N_a$ of observed peers excluding $a$, and thresholds $0<t_a\le1$. In a model of conditional imitation, agents simultaneously update the set $B$ of practitioners by
 
@@ -29,7 +29,7 @@ A self-sustaining practice is a fixed point. Both full and empty practice persis
 
 **Exact link to incentives.** Give each person payoff zero for abstention and the observed peer fraction minus $t_a$ for adoption. Then $F$ is simultaneous best response with ties favoring adoption. When no feasible fraction equals its threshold, fixed points are precisely [strict equilibria](comparison.md#the-strict-equilibrium-test). With ties, every fixed point is still an equilibrium, possibly non-strict as in full practice at thresholds one. With peer approval required too, intersect $F(B)$ with those whose observed approval fraction meets a second threshold. This is the behavioral part of a [practice and attitude model](practice.md#practice-and-attitude-as-one-construction). It still leaves open whether anyone treats the practice as a standard.
 
-## Whose interests does an institution serve?
+## The distribution of institutional benefits
 
 Fix group label $G$, case type $Z$ and a binary benefit $Y$ with both groups represented at each type. Let $r_g(z)=\Pr(Y=1\mid G=g,Z=z)$ and $p_g(z)=\Pr(Z=z\mid G=g)$. The difference in mean benefits between groups 1 and 0 equals
 

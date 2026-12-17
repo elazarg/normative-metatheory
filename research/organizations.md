@@ -4,7 +4,7 @@ An organization may hold [positions](roles.md), produce collective acts, or coor
 
 ## Filling the offices
 
-An office specifies a continuing function. A task may require several simultaneous performances, including two performances of the same function. Use a finite set $J$ of slots for these and a finite set $H_j$ of eligible people for each slot, drawn from the [current occupants](roles.md#who-acts-for-whom). An allocation assigns $f(j)\in H_j$ to each slot. A person can fill several slots. For required overlap, previous participation or disqualification, use the [general assignment test](participation.md#exact-reduction-for-restrictions-on-who-is-the-same-person). To separate conflicting functions impose $f(j)\ne f(k)$ on specified pairs. With a common pool of $r$ people this is exactly graph coloring with $r$ colors. Renaming people as colors gives the inverse correspondence.
+An office specifies a continuing function. A task may require several simultaneous performances, including two performances of the same function. Use a finite set $J$ of slots for these and a finite set $H_j$ of eligible people for each slot, drawn from the [current occupants](roles.md#offices-and-representation). An allocation assigns $f(j)\in H_j$ to each slot. A person can fill several slots. For required overlap, previous participation or disqualification, use the [general assignment test](participation.md#exact-reduction-for-restrictions-on-who-is-the-same-person). To separate conflicting functions impose $f(j)\ne f(k)$ on specified pairs. With a common pool of $r$ people this is exactly graph coloring with $r$ colors. Renaming people as colors gives the inverse correspondence.
 
 When **all** slots must be independent, [Hall’s theorem](https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/30.%20Matchings%20and%20Hall%27s%20Theorem/Matching%20and%20Hall%27s%20Theorem.pdf#page=1) gives the exact test
 
@@ -26,11 +26,11 @@ $$
 
 A veto is control of the complement. For a binary decision requiring $r$ of $n$ independent yes votes, $1\le r\le n$, the minimum controlling and vetoing sizes are $r$ and $n-r+1$. Set all outsiders against the coalition to prove necessity. Unanimity gives each participant a veto and, for $n>1$, none unilateral passage. If one person casts several votes, calculate control on the underlying people’s actions composed with their assignment to slots. Counting slots can overstate independence.
 
-**Can the result speak for one consistent party?** Let the admissible reports be a set $P\subseteq\lbrace0,1\rbrace^d$. For a fixed odd electorate, coordinatewise majority always returns an admissible report iff $P$ is closed under that operation. Take $P=\lbrace000,100,010,111\rbrace$. The reports $100,010,111$ yield $110$. If only the third coordinate is the act, majority on it gives zero. Majority on the first two followed by the unique admissible completion gives one. Thus the choice of what to aggregate matters even to an observer who sees only one bit. See [judgment aggregation](https://plato.stanford.edu/entries/social-choice/).
+**Consistency of a collective decision.** Let the admissible reports be a set $P\subseteq\lbrace0,1\rbrace^d$. For a fixed odd electorate, coordinatewise majority always returns an admissible report iff $P$ is closed under that operation. Take $P=\lbrace000,100,010,111\rbrace$. The reports $100,010,111$ yield $110$. If only the third coordinate is the act, majority on it gives zero. Majority on the first two followed by the unique admissible completion gives one. Thus the choice of what to aggregate matters even to an observer who sees only one bit. See [judgment aggregation](https://plato.stanford.edu/entries/social-choice/).
 
-## When is the organization one actor?
+## Representation of an organization as one actor
 
-Internal states $s\in S$ include personnel, documents and deliberations. Retain public states $p:S\twoheadrightarrow Z$ and external event labels $e$. Let $U(s,e)$ be possible next internal states, allowing internal work within a step. Write $p[B]$ for direct image. Does a single organizational transition relation $K$ predict **exactly** the public possibilities from every internal realization?
+Internal states $s\in S$ include personnel, documents and deliberations. Retain public states $p:S\twoheadrightarrow Z$ and external event labels $e$. Let $U(s,e)$ be possible next internal states, allowing internal work within a step. Write $p[B]$ for direct image. A single transition relation $K$ on public states predicts exactly the possibilities from every internal realization under the following condition.
 
 $$
 K(p(s),e)=p[U(s,e)]\quad\text{exists iff}\quad

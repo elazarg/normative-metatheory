@@ -45,11 +45,11 @@ These examples fix all other entries. To leave effects outside a topic open, pro
 
 **Exact reduction with fixed transitions.** On each recognized edge $s\to t$ and token $n$, a write forces or forbids $(t,n)$. On unrecognized edges apply preservation to every token. Preservation gives implications in both directions between $(s,n)$ and $(t,n)$. Hence simultaneous updates on $V$ reduce to the [compatibility and implication tests](information.md), after checking any required nonempty successor sets. On a single source value a redundant write and preservation can coincide. Across all input sets the empty and full inputs recover every coordinate of $w$.
 
-### Which date does an amendment affect?
+### The temporal scope of amendments
 
 Separate the date of the act being assessed from the date at which the rules are consulted. Give $s$ a date $d(s)$ and take standards in force to be pairs $(n,u)$, with $u$ the date of conduct governed. Write $V_s(u)=\lbrace n\mid(n,u)\in V(s)\rbrace$. For an amendment at date $d$ on $s\to t$, a prospective-only model requires $V_s(u)=V_t(u)$ whenever $u<d$. Changing an earlier entry gives a model of retroactive effect. Neither operation rewrites the history of the act.
 
-For fixed dates and an observation set $J$ of conduct dates, two versions agree on the observed stocks iff their symmetric difference contains no pair dated in $J$. Thus two amendments can agree on all future conduct and differ on a later review of past conduct. Even that difference need not reopen an issue if [finality](institutions.md#finality-and-fallibility) preserves its settlement token. Changing the evidence of a past act is a [separate operation](composition.md#what-changes-after-an-operation).
+For fixed dates and an observation set $J$ of conduct dates, two versions agree on the observed stocks iff their symmetric difference contains no pair dated in $J$. Thus two amendments can agree on all future conduct and differ on a later review of past conduct. Even that difference need not reopen an issue if [finality](institutions.md#finality-and-fallibility) preserves its settlement token. Changing the evidence of a past act is a [separate operation](composition.md#preservation-under-operations).
 
 ## Permission and power
 
