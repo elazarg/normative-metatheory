@@ -6,6 +6,18 @@ Our starting point is a **normative system** on a frame of situations, actors, a
 
 A **ruling** is an official act announcing an answer. The evidence available to the official can warrant the answer. A separate rule determines whether issuing it settles the matter or changes an obligation. An unwarranted ruling can have both effects.
 
+## What connects the four observations?
+
+Suppose a code requires filing by Friday and encourages filing by Thursday. Filing on Thursday is better than filing on Friday. Both are permissible. A Saturday filing breaches the deadline, yet the office may have power to register it.
+
+| Level | What it specifies | In the filing example |
+|---|---|---|
+| [System](Normative/System.lean) | Records force, value, guidance and recognition. An unrecognized occurrence preserves force. | Records the standards and grants in force, the ranking, the permitted days and whether each filing counts. |
+| [Kind](theory/systems.md#theories-and-kinds) | Fixes admissible stocks and common rules for conduct and recognition at specified inputs. | A code could require compliance with binding standards or insist on the best available day. |
+| [Scheme](Normative/Scheme.lean) | One particular kind. Compare by inclusion of violations, require compliance with mandatory standards and recognize an occurrence when a live grant authorizes it. | The deadline binds, the earlier target affects value, and a grant determines registration. |
+
+**Every preorder** admits a description by violations. Pair the ranking with permissions and the scheme makes a testable prediction. If Friday is permitted and Thursday ranks at least as high, Thursday must be permitted whenever offered in that situation. [Chapter 1](theory/systems.md#what-do-the-rules-predict-together) gives the exact test when we can choose the standards. [Chapter 4](theory/realization.md#does-a-partial-description-admit-a-system) asks what we can recover when their meanings are fixed in advance.
+
 ## Current account
 
 Read these four chapters in order. They contain the definitions, assumptions and proofs needed for the main argument.
@@ -31,6 +43,7 @@ Use `import Normative` for the [whole library](Normative.lean) or import a singl
 | Question | Where to start |
 |---|---|
 | When does force determine a system? | [System](Normative/System.lean) gives the bijection with admissible force maps in `Kind.force_bijective`. The converse test `Kind.generated_iff` asks whether a whole family admits common rules at given inputs. |
+| What does the scheme predict if we choose its standards freely? | [Scheme](Normative/Scheme.lean) proves the exact restriction on conduct in `Scheme.free_iff`. The construction `Scheme.realize_constant` realizes every compatible profile and every pattern of recognition with constant force. |
 | Do partial observations describe a normative system? | [Explanation](Normative/Explanation.lean) proves the [representation and identification tests](theory/realization.md#does-a-partial-description-admit-a-system) in `Scheme.exists_iff` and `Scheme.unique_iff`. The tests include unobserved recognition. |
 | What can a code express? | [Guidance](Normative/Guidance.lean) characterizes pairwise choice and represents every preorder by violations. [Origins](Normative/Origins.lean) treats social inputs, hidden acceptance and moral impact. [Authority](Normative/Authority.lean) proves the union law when each founding stock separately authorizes every step. |
 | How does evidence become an obligation? | [Evidence](Normative/Evidence.lean) recovers the raw signs from warrant and one conflict bit. [Hearing](Normative/Hearing.lean) separates permission, settlement and the live duties. `Hearing.positive_iff` connects awards on a finite family of records to the monotone explanations used in chapter 3. |

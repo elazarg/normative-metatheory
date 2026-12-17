@@ -4,6 +4,7 @@ public import Normative.Observation
 public import Normative.Guidance
 public import Normative.Dynamics
 public import Normative.System
+public import Normative.Scheme
 public import Normative.Explanation
 public import Normative.Origins
 public import Normative.Authority

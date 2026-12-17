@@ -21,7 +21,7 @@ $$
 
 Recognition is a bit on each triple of source, label and successor. Two occurrences with that same triple must agree on recognition. If an accepted and a rejected filing leave identical balances, the [representation test](realization.md#acts-that-count) may require a finer successor or label. A recognized act may preserve force. The effect on a particular edge is the pair of additions and removals. If time alone changes force, include passage of time among the occurrences.
 
-This is a common description for comparisons. A theory stated only in terms of conduct restricts $C$ and can leave many extensions to the other observations. A theory can also distinguish reasons that even the four observations forget.
+This is a common description for comparisons. Inertia connects force to recognition. The description alone allows the same stock to accompany different rankings and permissions. A theory stated only in terms of permissible choices restricts $C$ and can leave many extensions to the other observations. A theory can also distinguish reasons that even the four observations forget.
 
 ## Theories and kinds
 
@@ -52,7 +52,30 @@ $$
 
 Full compliance requires $W(x)=\varnothing$. Maximal choice requires no strictly smaller violation set on the menu. **They agree whenever compliance is possible.** An empty set strictly improves on every nonempty one. If only a designated subset of standards is mandatory, reducing violations of the others can make an option better while both remain permissible.
 
-Conversely any preorder is represented this way if standards can be chosen freely. Introduce a live standard for each $z$ satisfied by precisely the $x$ with $xRz$. Transitivity gives the required inclusion. If $x$ fails to be at least as good as $y$, the standard indexed by $y$ witnesses failure of inclusion by reflexivity. The [fixed-stock question](../research/violations.md#a-fixed-stock-of-standards) is more restrictive.
+Write $L(x)=V(s)\setminus W(x)$ for the standards satisfied. Then $W(x)\subseteq W(y)$ iff $L(y)\subseteq L(x)$. These two descriptions give exactly the same comparison. Indeed **any preorder** is represented this way if standards can be chosen freely. Introduce a live standard for each $z$ satisfied by precisely the $x$ with $xRz$. Transitivity gives the required inclusion. If $x$ fails to be at least as good as $y$, the standard indexed by $y$ witnesses failure of inclusion by reflexivity.
+
+## What do the rules predict together?
+
+Consider one **scheme** for generating a system. All live standards enter the violation ranking. Only mandatory live standards constrain permission. Each possible occurrence has a set of eligible grants and counts iff at least one is live at its source. The scheme can also require that one standard being live at a specified situation implies another is live at a specified situation.
+
+**Representation with freely chosen standards.** Fix the situations, actors, acts and possible occurrences. Observe $R,C,T$ everywhere and hide force. We may choose the standards and implications freely. Contents and mandatory status may vary with the situation, and eligibility for grants may vary with the occurrence. Such a scheme realizes the observations iff at each $s,a$ there is a set $Q\subseteq X_a$ with
+
+$$
+C(s,a,\mathcal X)=\mathcal X\cap Q\quad\text{for every menu},\qquad
+xRy,\ y\in Q\ \Longrightarrow\ x\in Q.
+$$
+
+Thus permission of an offered act is independent of the other offers and passes to every act at least as good. We can read $Q$ from the singleton menus. **Every pattern of recognition on the frame is possible**, even with force constant throughout.
+
+**Proof.** For necessity take the acts that satisfy every mandatory live standard. If $xRy$, then $x$ satisfies everything $y$ satisfies.
+
+For sufficiency keep one standard per pair $(a,z)$ in force everywhere. It is silent for other actors. At $s$ let actor $a$ violate it by doing $x$ exactly when $zRx$. Thus the indices of violations are the $z$ at least as good as $x$. Inclusion gives the desired ranking by transitivity in one direction and the index $z=x$ in the other. Make the standard mandatory exactly when $z\notin Q$. An act in $Q$ violates no mandatory standard by the displayed implication. An act outside $Q$ violates its own mandatory standard. The [local construction](../research/violations.md#a-ranking-and-a-permission-threshold) even gives a smallest stock for all permission thresholds at a fixed ranking.
+
+Add one permanently live grant with no conduct requirements. Make it eligible precisely on the occurrences marked by $T$. This realizes recognition and constant force satisfies inertia. $\square$
+
+Suppose filing on Thursday ranks strictly above filing on Friday. Permitting Friday while barring Thursday in the same situation refutes this scheme. Permitting Friday when it is the sole option but barring it when Thursday is offered also refutes it, even though choosing maximal acts can produce exactly that pattern.
+
+The proof writes the observations into the contents and eligibility lists. It therefore gives no evidence that a real grant authorized any particular filing. The [fixed-stock test](realization.md#does-a-partial-description-admit-a-system) takes these inputs independently and asks whether a common force map can account for the observations. For example, if contents and mandatory status stay the same across an unrecognized step, inertia forces the same permissions on the same menu.
 
 ## Sources and memory
 

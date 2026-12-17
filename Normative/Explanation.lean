@@ -1,10 +1,10 @@
 module
 
-public import Normative.System
+public import Normative.Scheme
 
-/-! When can one stock of standards explain partial observations of all
-four kinds? Recognition may itself be unobserved. The only restriction on
-the effect of a recognized step here is the supplied stock implications. -/
+/-! With a fixed scheme, when do partial observations admit an explanation?
+Recognition may itself be hidden. On recognized steps the only restrictions
+on changes of force are the supplied implications. -/
 
 @[expose] public section
 
@@ -21,15 +21,6 @@ inductive Test (S E N : Type*) (X : A → Type*) where
   | notAtLeast (a : A) (x y : X a)
   | counts (e : E) (t : S)
 
-/-- Fix the meaning and mandatory status of every candidate standard,
-the grants that would authorize each step, and any stock implications. -/
-structure Scheme (S E N : Type*) (X : A → Type*) where
-  frame : Frame S E
-  meets : S → ∀ a, N → Set (X a)
-  mandatory : S → Set N
-  grants : S → E → S → Set N
-  requires : S → N → S → N → Prop := fun _ _ _ _ ↦ False
-
 variable {S E N : Type*} {X : A → Type*}
 
 /-- Read a test from the system itself. Singleton menus suffice to
@@ -44,18 +35,6 @@ def System.observed (k : System S E N X) (s : S) : Set (Test S E N X) :=
 namespace Scheme
 
 variable (c : Scheme S E N X)
-
-def closed (V : S → Set N) : Prop :=
-  ∀ s n t m, c.requires s n t m → n ∈ V s → m ∈ V t
-
-def kind : Kind S N X S (Set N) where
-  stocks := {V | c.closed V}
-  respond := fun (s, F) a ↦
-    (Ranking.violations F (c.meets s a),
-     Guidance.compliance (F ∩ c.mandatory s) (c.meets s a))
-  gate := fun (G, F) ↦ (F ∩ G).Nonempty
-
-def models := c.kind.models c.frame id c.grants
 
 /-- A single live standard witnesses each positive test. -/
 def witnesses (s : S) (n : N) : Test S E N X → Prop

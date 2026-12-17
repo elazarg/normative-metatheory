@@ -8,6 +8,7 @@ Each row holds the other hypotheses fixed. An unrestricted moral witness may var
 
 | Thesis | Hidden | What remains |
 |---|---|---|
+| [Violation ranking, mandatory compliance and authorization by a live grant](../theory/systems.md#what-do-the-rules-predict-together) | Force, with freely chosen contents, mandatory status and eligible grants | Each menu is restricted to a common upper set for its actor and situation. Every marking of the possible occurrences can be realized, even with constant force. |
 | [Moral bound](law.md#law-and-morality-as-a-pair) | Unrestricted morality | Every legal candidate survives. Make every token morally live. |
 | [Moral impact on a history tree](law.md#law-and-morality-as-a-pair) | Unrestricted morality | Duties in scope start absent and can be added only at designated events. Fixing an unchanging moral code instead leaves all those duties absent. |
 | [Same impact model under full compliance](law.md#impact-seen-through-permissions) | Morality, force, value and recognition | With fixed contents and all standards in scope, permissions start universal and cannot shrink off designated edges. Each permission set must be realizable from the stock. |

@@ -16,13 +16,17 @@ variable {S E N A I J : Type*}
 /-- The two observations at a decision, for every actor. -/
 abbrev Conduct (X : A → Type*) := ∀ a, Ranking (X a) × Guidance (X a)
 
+/-- A common description of force, value, guidance and recognition.
+Rejection preserves force. The link from force to conduct is left open
+so that two theories can give different answers on the same stock. -/
 @[ext] structure System (S E N : Type*) (X : A → Type*) extends Dynamics S E where
   force : S → Set N
   conduct : S → Conduct X
   inertia : toDynamics.Inertial force
 
-/-- A kind fixes the allowed force maps and two common rules. The arguments
-of each rule are its permitted input and the incoming stock. -/
+/-- A kind fixes the allowed force maps and two common rules. Each rule
+can inspect only its specified input and the incoming stock. For a concrete
+choice of both rules see `Scheme.kind` in `Normative.Scheme`. -/
 structure Kind (S N : Type*) (X : A → Type*) (I J : Type*) where
   stocks : Set (S → Set N)
   respond : I × Set N → Conduct X

@@ -36,6 +36,15 @@ def compliance (F : Set N) (P : N → Set X) : Guidance X where
   choose M := {x | x ∈ M ∧ violated F P x = ∅}
   subset _ _ h := h.1
 
+theorem mem_compliance_iff {F : Set N} {P : N → Set X} {x : X} {M : Set X} :
+    x ∈ (compliance F P).choose M ↔ x ∈ M ∧ ∀ n ∈ F, x ∈ P n := by
+  simp [compliance, violated, Set.eq_empty_iff_forall_notMem]
+
+/-- Permission is independent of the other offers and passes to every
+act at least as good. The permissible set may be empty. -/
+def ByUpperSet (C : Guidance X) (R : Ranking X) : Prop :=
+  ∃ Q : Set X, (∀ ⦃x y⦄, R.ge x y → y ∈ Q → x ∈ Q) ∧ ∀ M, C.choose M = M ∩ Q
+
 /-- Removing alternatives preserves permission for an act left on the menu. -/
 def Contracts (C : Guidance X) : Prop :=
   ∀ {M L : Set X} {x : X}, M ⊆ L → x ∈ M → x ∈ C.choose L → x ∈ C.choose M
@@ -95,17 +104,24 @@ def violations (F : Set N) (P : N → Set X) : Ranking X where
   refl _ := Set.Subset.rfl
   trans := Set.Subset.trans
 
+/-- Reversing inclusion of the satisfied sets gives exactly the same order. -/
+theorem violations_ge_iff (F : Set N) (P : N → Set X) (x y : X) :
+    (violations F P).ge x y ↔ {n ∈ F | y ∈ P n} ⊆ {n ∈ F | x ∈ P n} := by
+  constructor
+  · rintro h n ⟨hn, hy⟩
+    exact ⟨hn, Classical.byContradiction fun hx ↦ (h (a := n) ⟨hn, hx⟩).2 hy⟩
+  · rintro h n ⟨hn, hx⟩
+    exact ⟨hn, fun hy ↦ hx (h (a := n) ⟨hn, hy⟩).2⟩
+
 /-- One standard per act represents every preorder, including incomparabilities. -/
 theorem violations_principal (R : Ranking X) :
     violations Set.univ (fun z => {x | R.ge x z}) = R := by
   apply Ranking.ext
   funext x y
   apply propext
-  constructor
-  · intro h
-    by_contra hxy
-    exact (h (a := y) ⟨Set.mem_univ _, hxy⟩).2 (R.refl y)
-  · exact fun hxy _ hz => ⟨hz.1, fun hyz => hz.2 (R.trans hxy hyz)⟩
+  rw [violations_ge_iff]
+  exact ⟨fun h ↦ (h (a := y) ⟨Set.mem_univ _, R.refl y⟩).2,
+    fun hxy _ hz ↦ ⟨hz.1, R.trans hxy hz.2⟩⟩
 
 /-- Minimizing violations agrees with full compliance on every feasible menu. -/
 theorem maximal_violations_eq_compliance (F : Set N) (P : N → Set X) (M : Set X)

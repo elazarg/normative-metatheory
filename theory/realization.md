@@ -20,7 +20,9 @@ The same interpretation must work jointly across the chosen observations. For ex
 
 ## Does a partial description admit a system?
 
-Sometimes we have answers but no target system yet. Can one stock of standards explain them together? Fix the frame, candidate standards, their contents $P_n(s,a)$, which are mandatory, and the grants $G(s,e,t)$ that could authorize each possible occurrence. Allow any fixed implications $(s,n)\Rightarrow(t,m)$ between live standards, including across dates. Use the [violation preorder](systems.md#from-force-to-guidance), require compliance with the mandatory part, and recognize an occurrence iff some eligible grant is live at its source. Require inertia. On recognition the implications are the only restrictions on how force changes.
+The [representation theorem in chapter 1](systems.md#what-do-the-rules-predict-together) fits a scheme to complete observations. Here the scheme is given first and observations can be partial. Can one force map explain them together?
+
+Fix the frame, candidate standards, their contents $P_n(s,a)$, which are mandatory, and the grants $G(s,e,t)$ that could authorize each possible occurrence. Allow any fixed implications $(s,n)\Rightarrow(t,m)$ between live standards, including across dates. Use the [violation preorder](systems.md#from-force-to-guidance), require compliance with the mandatory part, and recognize an occurrence iff some eligible grant is live at its source. Require inertia. On recognition the implications are the only restrictions on how force changes.
 
 For each test the table gives a witness that must be live at $s$. The data may affirm, deny or omit any test.
 
