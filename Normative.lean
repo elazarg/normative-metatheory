@@ -7,7 +7,9 @@ public import Normative.System
 public import Normative.Scheme
 public import Normative.Explanation
 public import Normative.Origins
+public import Normative.MoralView
 public import Normative.Authority
+public import Normative.Recognition
 public import Normative.Power
 public import Normative.Evidence
 public import Normative.Hearing
@@ -22,9 +24,12 @@ public import Normative.Responsibility
 public import Normative.Dispatch
 public import Normative.Temporal
 public import Normative.Hyperproperty
+public import Normative.CommonWitness
 public import Normative.Alignment
 public import Normative.AlignmentEvidence
 public import Normative.Objectives
+public import Normative.ReportChoice
+public import Normative.ClaimChoice
 public import Normative.Examples
 
 /-! Normative systems and their representations. Each module can also be
