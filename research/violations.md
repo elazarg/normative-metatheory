@@ -66,6 +66,19 @@ Each factor contains $Q$ by upperness and excludes its own index. The empty inte
 
 **What the two observations determine.** With only the ranking and permission on menus visible, $(R,Q)$ is exact. Read $Q$ from singleton menus and recover guidance by $C(\mathcal X)=\mathcal X\cap Q$. Equivalently adjoin one benchmark $\star$ to the preorder, require $xR\star$ exactly on $Q$ and never $\star Rx$ for acts $x$. Include $\star R\star$. Transitivity across the benchmark is precisely upperness. Removing the benchmark and reading its column is the inverse. This construction does not recover the identities of live duties or the effects of releasing them.
 
+## Withdrawing a standard
+
+[Liu, Definition 4.2 and Theorem 4.4](https://doi.org/10.1007/s10992-010-9168-9) allows a higher-priority gain to compensate for a loss. With no priorities the comparison reduces to inclusion of satisfactions, as in [van Benthem, Grossi and Liu, Definition 2 of the manuscript](https://doi.org/10.1111/theo.12028). Liu's Fact 7.6 concerns deletion and a particular formal language for updates. Here is the underlying difficulty in a model without priorities. Even in the inclusion case, equal comparisons today need not give equal comparisons after a repeal.
+
+Take acts $a,b,c$ and three optional standards indexed by the same letters. In one presentation standard $i$ admits just $i$. In another it admits every act except $i$. Each presentation makes all three acts permissible and pairwise incomparable. Withdraw the standard named $a$. In the first presentation $a$ now meets neither surviving standard, so both other acts outrank it. In the second $a$ meets both, so it outranks both others. Every standard had a distinct content and deleting any one changes the ranking.
+
+**A test for independent withdrawal.** Fix one actor and situation. For every retained set $B\subseteq N$ observe a comparison $R_B$ and menu-independent permissions $Q_B$. Suppose withdrawal simply removes standards, leaving their contents and mandatory designations unchanged. Such data have a representation exactly under these conditions.
+
+1. $R_B=\bigcap_{n\in B} R_{\lbrace n\rbrace}$ and $Q_B=\bigcap_{n\in B} Q_{\lbrace n\rbrace}$, with empty intersections $X^2$ and $X$ respectively.
+2. For each singleton, either the comparison is universal and permissions are all or none, or it is a complete preorder with exactly two tie classes and permissions are all acts or just the higher class.
+
+Indeed, one standard puts acts meeting it above those missing it. With a universal comparison its content is all acts or none. In the two-class case the higher class recovers its content. Conversely use those higher classes, use empty content for universal comparisons with empty permission and full content for the remaining universal comparisons. Make a standard mandatory when its permission set is proper. The intersection identities now give all the observations. Thus singleton tests determine the response to every withdrawal under the stated assumption. Equal full-stock rankings do not.
+
 ## A fixed stock of standards
 
 Now the contents $P_n$ are supplied independently of the desired ranking. Call $n$ **upper** for $R$ if $xRy$ and $y\in P_n$ imply $x\in P_n$.

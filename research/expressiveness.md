@@ -89,9 +89,9 @@ For example, three situations can present pairs of outcomes ranked strictly $x>y
 
 ### 3. Excluding a reason and outweighing it can coincide
 
-Consider the distinction in [Raz’s account of authority](https://plato.stanford.edu/entries/authority/) between excluding a consideration from deliberation and overcoming its weight. Fix two acts, obey and depart. An order favors obedience. In every available situation the cost of obeying is $c\in[0,1]$. Give departure score zero.
+Consider the distinction in [Raz’s account of authority](https://plato.stanford.edu/entries/authority/) between excluding a consideration from deliberation and overcoming its weight. Fix two acts, comply and depart. An order favors compliance. In every available situation the cost of complying is $c\in[0,1]$. Give departure score zero.
 
-| Treatment of the cost | Score of obeying |
+| Treatment of the cost | Score of complying |
 |---|---|
 | Exclude it | $2$ |
 | Count it but give the order more weight | $2-c$ |

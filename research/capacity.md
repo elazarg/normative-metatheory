@@ -12,6 +12,27 @@ Let $h$ be the sequence of local signals and acts so far. Include clock readings
 
 Sending information to a later self is the [communication problem](communication.md#the-minimum-number-of-messages) with memory as the message. A dated document or another witness can supply side information. If retrieval takes time or changes the available evidence, use an [inquiry policy](inquiry.md).
 
+## Messages to a later self
+
+Take two dates and one person. A history $h$ fixes the earlier observation $v(h)$, the later cue $c(h)$ and a fact $a(h)$ the person needs at the later date. A channel $D$ lists the possible readings of the earlier observation at the later date. It can combine writing, storage and retrieval by [successive transmission](communication.md#channels-and-guarantees). Allow erasure as one possible reading. The person now has $(j,c(h))$ with $j\in D(v(h))$.
+
+**Retrieval test.** The later self can recover $a$ exactly if and only if
+
+$$
+c(h)=c(k)\quad\text{and}\quad D(v(h))\cap D(v(k))\ne\varnothing
+\quad\Longrightarrow\quad a(h)=a(k).
+$$
+
+A shared reading and cue force the same answer. Conversely, on receiving a pair take the answer from any compatible history. The condition ensures agreement. This argument applies to an internal memory and to a note one leaves for oneself. If the cue also affects what can be retrieved, use the appropriate $D_c$ on each class of equal cues.
+
+- Set $a=v$ to test **recall of a particular observation**. If an earlier channel could give several reports, include the report actually received in $h$. The ability to reconstruct *some* report consistent with the world is weaker.
+- Let $v$ be the entire experienced history up to the earlier date to test recall of that history. Decide explicitly whether the clock, the person's own actions and failed attempts to retrieve an answer are recorded.
+- Set $a$ to a fact at the later date to test whether the old information still answers the question. In the [two-gate example](../theory/responsibility.md#a-message-to-a-later-self) write $h=(b,d)$ for the earlier and later gates. Take $v=b$, $c=[b\ne d]$ and $a=d$. Accurate memory plus the change notice suffices. Either source alone leaves both destinations possible.
+
+There is a further distinction between **recovery and transmission**. A cue that simply announces $v(h)$ makes the test pass even if the store was erased. To isolate what the record contributes, compare the task with and without access to it, keeping the cue fixed. For a rule requiring the person to keep a record, the act of recording itself is part of the history. Success at the later task cannot establish that earlier act.
+
+[Lean retrieval test](../Normative/Channel.lean) · [Moving between gates](../Normative/Dispatch.lean)
+
 ## Minimum memory for a task
 
 Fix an input alphabet and a required answer $a(h)$ at every finite history. It may itself be the vector of answers to all currently possible queries. Include an unavailable answer if the task calls for one. Define

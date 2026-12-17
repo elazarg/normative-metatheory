@@ -1,6 +1,6 @@
 # Grounds, commands and practical authority
 
-The facts that give a directive legal validity may differ from the considerations that lead people to obey it. Fear of a sanction, for example, can explain obedience while leaving open the moral force of the directive. The models below distinguish the grounds of validity, the causes of obedience and the role of authority in practical reasoning.
+A directive can have legal force even when no one follows it. Fear of a sanction can explain compliance even when a person denies the issuer's authority. We use [obedience](../theory/alignment.md#an-act-a-history-and-a-rule) for compliance motivated by recognition of that authority. The models below distinguish the grounds of validity, the causes of compliance and the role of authority in practical reasoning.
 
 ## Grounds as minimal sufficient facts
 
@@ -23,6 +23,8 @@ In a finite population let $p_{ab}$ be the fraction of sampled directions by $b$
 For each candidate directive $d$ specify a live interval, issuer $b$, subject $a$, compliant acts $L_d$, and expected imposed losses $k_d(x)\ge0$. One command theory counts exactly the live directives of qualifying issuers with nonempty proper $L_d$, zero loss for compliance and positive loss on every violation. Read $L_d$ as its content in a force model. This does not on its own generate [powers](roles.md), and change of issuer can disrupt continuity even if every text survives.
 
 For a compliant act $x$ and violation $y$ with baseline payoffs $u$, compliance weakly maximizes net payoff between them iff $k_d(y)\ge u(y)-u(x)$. Thus a command can be valid in this model yet fail to induce compliance. Conversely a positive behavioral response to a cost requires no sovereign. See [economic analysis of law](https://plato.stanford.edu/entries/legal-econanalysis/).
+
+If **every** maximizing choice must comply whenever possible, replace the weak inequality by a strict one for each compliant and noncompliant pair. Equality leaves a tie. This is the [test for enforcement by a ranking](alignment.md#outcomes-incentives-and-authority) when all pairs can be offered.
 
 ## Authority as a reason and as a service
 

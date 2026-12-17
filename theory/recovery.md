@@ -98,7 +98,7 @@ Apply the criterion separately to each release profile. Claims in different prof
 
 The [next chapter](realization.md) asks what a representation must preserve when we also care about recognition of the releases or a policy for the debtor.
 
-[Research notes on identification](../research/identification.md) give the connection to order polytopes and difference constraints, the case of untested records, and the limits of combining pairwise bounds.
+[Research notes on identification](../research/identification.md) give the connection to order polytopes and difference constraints, the case of untested records, and [an exact joint test for proposed losses](../research/identification.md#a-joint-test-for-any-collection-of-losses). The test groups claims by their presence at selected comparison endpoints. For nested targets and complete columns, successive differences recover the group counts directly.
 
 ---
 

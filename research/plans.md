@@ -36,15 +36,15 @@ have identical local guidance yet no common policy. Requiring one witness across
 
 ## Feasibility of compliance under limited information
 
-Take a single act set $X$, finitely many situations $s$, a view $v$, and correct actions $L(s)\subseteq X$ determined, for example, by the rules applied on review. A policy obeying in every situation exists iff
+Take a single act set $X$, finitely many situations $s$, a view $v$, and correct actions $L(s)\subseteq X$ determined, for example, by the rules applied on review. A policy that complies in every situation exists iff
 
 $$
 \forall i\in v[S],\qquad \bigcap_{s:\ v(s)=i} L(s)\ne\varnothing .
 $$
 
-Apply the [dependence test](constructions.md#1-dependence-on-a-view) with a deterministic record. It differs from [factoring guidance through the view](models.md#information-restriction). The sets $\lbrace x\rbrace$ and $\lbrace x,y\rbrace$ admit uniform obedience with no distinguishing signal. The sets $\lbrace x\rbrace$ and $\lbrace y\rbrace$ require information even though obedience is separately possible in each case.
+Apply the [dependence test](constructions.md#1-dependence-on-a-view) with a deterministic record. It differs from [factoring guidance through the view](models.md#information-restriction). The sets $\lbrace x\rbrace$ and $\lbrace x,y\rbrace$ admit uniform compliance with no distinguishing signal. The sets $\lbrace x\rbrace$ and $\lbrace y\rbrace$ require information even though compliance is separately possible in each case.
 
-**Minimum size of a public message.** At one old view, allow a public message depending on the true situation. The fewest possible messages permitting obedience is the size of a smallest $B\subseteq X$ meeting every $L(s)$ there. The policy’s responses form such a set. Conversely send the index of an available member of $B$. Exact disclosure of the guidance would instead require one message per distinct $L(s)$. The gap can be arbitrarily large when all the sets share one act.
+**Minimum size of a public message.** At one old view, allow a public message depending on the true situation. The fewest possible messages permitting compliance is the size of a smallest $B\subseteq X$ meeting every $L(s)$ there. The policy’s responses form such a set. Conversely send the index of an available member of $B$. Exact disclosure of the guidance would instead require one message per distinct $L(s)$. The gap can be arbitrarily large when all the sets share one act.
 
 ## Legality as conditions on rule governance
 

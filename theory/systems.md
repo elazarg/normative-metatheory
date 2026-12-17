@@ -75,6 +75,8 @@ A rule satisfies **contraction** if a selected act remains selected on every sma
 
 There is a separate question of evidence. A rule can agree with compliance whenever a permissible act is available yet give a different answer when every option is prohibited. The [smallest-menu test](../research/models.md#agreement-when-compliance-is-possible) shows which comparisons suffice to establish this limited agreement.
 
+A filing service may also choose just one of several permissible days. The [comparison of rules](alignment.md#a-directional-comparison) asks when every choice it permits complies with the club's rule. This weaker requirement has different consequences for rankings and information.
+
 ## From force to guidance
 
 Give each $n$ a set of satisfying acts $P_n(s,a)$, taking all acts when the standard is silent. At fixed $s,a$ put
@@ -92,6 +94,8 @@ Write $L(x)=V(s)\setminus W(x)$ for the standards satisfied. Then $W(x)\subseteq
 
 **Representation of a preorder.** Every preorder has a representation by violations if the standards may be chosen freely. For each act $z$ introduce a standard satisfied by exactly the acts $x$ with $xRz$. If $xRy$, transitivity ensures that $x$ satisfies every standard satisfied by $y$. Conversely, $y$ satisfies the standard indexed by $y$ by reflexivity. An act $x$ that satisfies all the standards satisfied by $y$ must therefore satisfy this one, so $xRy$.
 
+This is the familiar order embedding by principal sets after identifying ties. [Van Benthem, Grossi and Liu, Definition 2 in the manuscript](https://doi.org/10.1111/theo.12028) give the same inclusion comparison in terms of properties satisfied. [Liu, Theorem 4.4](https://doi.org/10.1007/s10992-010-9168-9) represents preorders with priority graphs. Here the contents are arbitrary sets of acts and we need no priorities. [Removing one named standard](../research/violations.md#withdrawing-a-standard) can distinguish representations that give the same preorder.
+
 <a name="what-do-the-rules-predict-together"></a>
 
 ## Joint representation of rankings, permissions and recognition
@@ -105,7 +109,7 @@ C(s,a,\mathcal X)=\mathcal X\cap Q\quad\text{for every menu},\qquad
 xRy,\ y\in Q\ \Longrightarrow\ x\in Q.
 $$
 
-Thus permission of an offered act is independent of the other offers and passes to every act at least as good. We can read $Q$ from the singleton menus. **Every pattern of recognition on the frame is possible**, even with force constant throughout.
+The first condition makes permission independent of the other offers. The second is [Hansson's positivity condition, Definition 4 and the discussion of permission](https://doi.org/10.1023/A:1004233913104), applied here to acts. The joint question is whether the **same standards** can account for the specified comparisons and the entire menu rule while accommodating the indicated powers. We can read $Q$ from the singleton menus. **Every pattern of recognition on the frame is possible**, even with force constant throughout.
 
 **Proof.** For necessity take the acts that satisfy every mandatory live standard. If $xRy$, then $x$ satisfies everything $y$ satisfies.
 
@@ -114,6 +118,8 @@ For sufficiency keep one standard per pair $(a,z)$ in force everywhere. It is si
 Add one permanently live grant with no conduct requirements. Make it eligible precisely on the occurrences marked by $T$. This realizes recognition and constant force satisfies inertia. $\square$
 
 Suppose filing on Thursday ranks strictly above filing on Friday. Permitting Friday while barring Thursday in the same situation refutes this scheme. Permitting Friday when it is the sole option but barring it when Thursday is offered also refutes it, even though choosing maximal acts can produce exactly that pattern.
+
+A moral example illustrates why the interpretation of the ranking matters. In [Horton's rescue case](https://discovery.ucl.ac.uk/id/eprint/1572485/), a person can save one child or both at the same great sacrifice. Start with the judgments that walking away is permissible and saving just one is forbidden. Horton himself withdraws the first permission for someone willing to make the sacrifice to save one. Positivity fails if saving one ranks above walking away in the comparison we are trying to represent. This is a substantive judgment about which comparison to use. [Separating benefit from personal sacrifice](../research/ethics.md#the-cost-of-a-rescue) gives a different model and a second test involving a change of menu.
 
 The proof writes the observations into the contents and eligibility lists. It therefore gives no evidence that a real grant authorized any particular filing. The [fixed-stock test](realization.md#existence-and-uniqueness-from-partial-observations) takes these inputs independently and asks whether a common force map can account for the observations. For example, if contents and mandatory status stay the same across an unrecognized step, inertia forces the same permissions on the same menu.
 
@@ -126,6 +132,8 @@ V_{\max}(s)=\bigcap_{t:\ u(t)=u(s)}V_m(t).
 $$
 
 Every candidate lies below the intersection since it has one value across the class. The intersection itself is constant there and respects the bound. For example, if two situations agree socially but only one admits a duty morally, the legal system cannot impose it even there.
+
+**A limit of this test.** Suppose the explanation of legal force uses social facts $u$ and a moral principle $m$, through $V(s)=g(u(s),m(s))$. If $m$ is constant throughout the situations compared, put $f(i)=g(i,m_0)$. Then $V=f\circ u$ even if the principle is essential to the explanation. More generally let $w(s)=(u(s),m(s))$. Then $\mathrm{Dep}(w)=\mathrm{Dep}(u)$ whenever $m$ itself factors through $u$. [Chilovi, p. 59, discussing Greenberg's objection](https://diposit.ub.edu/server/api/core/bitstreams/297fbcd1-6172-4aeb-8136-a2e32ddfdca4/content#page=68), explains why this matters for legal positivism. A test of which differences can occur together cannot by itself tell us what grounds the law.
 
 **Memory across successive events.** On a forest of finite histories, fix root inputs $u(s_0)$ and event inputs $b=(u(t),\text{event facts})$. Consider three increasingly permissive restrictions.
 
@@ -161,6 +169,8 @@ Consider a [moral impact account](../research/law.md#law-and-morality-as-a-pair)
 
 Hiding unrestricted morality leaves **exactly two conditions** on otherwise admissible legal systems. No duty in $D$ is initially live, and additions occur only at designated events. Necessity follows by tracing each duty to its origin. Conversely take moral force to be the legally live duties in $D$ and recognize every occurrence morally. Legal inertia already guarantees recognition of every addition. Induction gives precisely the proposed legal duties.
 
+**Scope of the model.** [Greenberg's discussion of pre-existing moral obligations](https://yalelawjournal.org/article/the-moral-impact-theory-of-law) also includes duties altered or reinforced by legal institutions. An enactment can add a reason to honor an existing duty while the duty remains in moral force throughout. A comparison of membership before and after the event misses that change. The result here concerns new entries only.
+
 If the impact requirement covers every standard including grants, it conflicts with an institution that needs a live grant for any change and must have an effective enactment. No first grant could arise. Restricting it to duties leaves room for founding powers.
 
 ### Joint effects of founding grants
@@ -172,6 +182,8 @@ A_{L\cup L'}(w)=A_L(w)\cup A_{L'}(w).
 $$
 
 Every step is a direct image or the identity, and intersection with the duty stock also distributes over unions. A duty needing two founding grants together refutes this model even with arbitrarily many silent standards. It can arise immediately if one grant enables recognition while the other transmits the duty. One fixed gate can give different recognition outcomes on different incoming stocks.
+
+**Relation to dataflow analysis.** The fixed sequence uses the familiar composition of union-preserving maps. In the finite setting [Reps, Horwitz and Sagiv, Theorems 3.3 and 3.5](https://web.stanford.edu/class/archive/cs/cs295/cs295.1086/papers/p49-reps.pdf#page=5) represent distributive dataflow functions by relations and compose them along paths. Our transmission step is the case with no output from the empty stock. A rejected step uses the identity relation. The question about authority is when the same sequence of relations applies under a change of basis.
 
 **Variation in recognition.** Suppose an act in jurisdiction counts exactly when some live grant authorizes it. Keep jurisdiction facts and transmission relations fixed. If every act of $w$ counts from each of $L,L'$, then each also counts from their union and the equality still holds. At every step the combined stock is the union of the two stocks, so it contains an authorizing grant and the next direct image again preserves that union. Thus a duty unique to the combined basis can refute independent transmission even when grants can lapse. The [full test](../research/force.md#when-authorized-histories-differ) also uses which acts would count next.
 

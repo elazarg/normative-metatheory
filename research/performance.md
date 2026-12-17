@@ -91,6 +91,8 @@ $$
 
 Hold $F,Q$ fixed. For a nonempty family $\mathcal M$ of possible final allocations, [coverage](support.md#establishing-absence-from-an-incomplete-record) establishes default of $c\in F\setminus Q$ exactly when $\min_{M\in\mathcal M}h_c(M)>0$. With one unit allocated exclusively to either of two unexcused unit claims, some default is certain yet neither claim is certain to be in default.
 
+The calculation assumes that the deadline event has occurred. An order without a deadline may still be pending on every finite record of nonpayment. The [reimbursement example](../theory/time.md) separates the date of breach, what the record establishes and the effects of later payment.
+
 In two remedy models all original claims expire at that event, including any excused but unsatisfied claims. For each default $c$ fix fresh, distinct compensation and cure tokens $d_c,f_c$ due later. Set
 
 $$

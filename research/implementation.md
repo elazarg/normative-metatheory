@@ -30,6 +30,10 @@ On required inputs let $K(x)$ be nonempty. Let $F(x)\subseteq Y\cup\lbrace\bot\r
 
 All three give equality. An implementation can be evaluated against several ideals, such as conformance with effective law and with a moral duty. Safe guaranteed performance against both is possible without other restrictions iff their output sets intersect at every required input. Choose the intersection itself as the relation.
 
+On a common decision problem, safety of ordinary returns has the same form as [alignment in guidance](../theory/alignment.md#a-directional-comparison). When the office must follow a rule based on reports, the relevant comparison may instead be [inclusion of policies](alignment.md#inclusion-of-policies).
+
+**Time.** Here safety concerns the result returned. It gives a [safety property of histories](../theory/time.md#safety-and-liveness) if a bad return can be witnessed at a finite stage. Guaranteed completion can encode eventual response if $\bot$ includes endless waiting. A response deadline instead permits a finite witness of failure. A model that counts only completed returns can overlook an execution that waits forever. [Full discretion](hyperproperties.md#scope-in-the-metatheory) asks about the entire range of possible results.
+
 **Composition.** For successive functions put $(L\circ K)(x)=\bigcup_{y\in K(x)}L(y)$ and propagate failure. If each stage is safe and guarantees completion on every input reachable under the ideals, their composite does too. The first output exists and is admissible, so the second exists and is admissible in the union. The converse fails. Two unintended bit flips implement the identity end to end. Observing the intermediate record exposes both errors. Keeping the shared state in $y$ matters if the second stage depends on the first performer’s identity.
 
 ## Correction by an independent reviewer

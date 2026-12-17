@@ -17,6 +17,30 @@ This assumes unrestricted final responses on the view. Apply the [dependence tes
 
 **Adaptive versus fixed inquiry.** A file contains three bits $b,x_0,x_1$. The relevant fact is $x_b$. A query reveals any one bit and all eight files are possible. With two queries, first learn $b$, then ask for $x_b$. No fixed pair suffices. If it omits $b$, take unequal $x_0,x_1$ and vary $b$. If it omits $x_j$, fix $b=j$ and vary that bit. Thus access to the same collection of sources and the same budget can support different findings depending on when requests must be fixed.
 
+## Comparison when inquiry changes the options
+
+Take a fixed goal $G$. For procedure $q$, write $A_q(s)$ for the final acts still available that achieve $G$ in situation $s$. Let $\mathcal B_q$ be the nonempty cells of its [report channel](communication.md#channels-and-guarantees). For each cell $B$ form
+
+$$
+T_q(B)=\bigcap_{s\in B}A_q(s).
+$$
+
+A common restriction $M$ on final acts can represent the vehicles the club can hire. Procedure $q$ allows a guarantee with this restriction iff $M$ meets every $T_q(B)$.
+
+**Replacement test.** Procedure $q$ works whenever $p$ works, for every common restriction $M$, iff
+
+$$
+\forall B\in\mathcal B_q\ \exists A\in\mathcal B_p,\qquad T_p(A)\subseteq T_q(B).
+$$
+
+This is the **Smyth preorder** on the two families of response sets, ordered internally by inclusion. In the convention of [O'Connor, *Domain Theory*, part 6, section 3.2](https://typesig.pl/assets/pdfs/domain-theory/n6.pdf#page=5), the old family lies below the new one. The same order formula applies here to arbitrary families. Its interpretation in terms of menus follows directly.
+
+An $M$ meeting every old set then meets each new one. Conversely, if inclusion fails at $B$, take $M=X\setminus T_q(B)$. Every old set has an element in this menu. The new set at $B$ has none.
+
+A sufficient condition is that $q$ refines the reports of $p$ and $A_p(s)\subseteq A_q(s)$ everywhere. Refinement alone fails when checking takes too long. It is also dispensable when, for instance, every vehicle can now cover both gates. Compare this test, which fixes the goal and varies the menu, with the [channel comparison](communication.md#channels-and-guarantees), which varies the task and keeps the consequences of action fixed.
+
+[Lean proof](../Normative/Responsibility.lean) · [Responsibility for a missed inquiry](../theory/responsibility.md)
+
 <a name="which-reports-can-be-simplified"></a>
 
 ## Simplification of reports
@@ -65,4 +89,8 @@ At a decision point fix action $x$ and outcome event $H$. Write $Y_x(s)$ for the
 
 Represent consideration by the issues actually evaluated in the deliberation history. A forecast recorded before action can witness consideration. Determining an outcome is stronger than identifying a risk. A standard can also require consideration of an issue the person missed. These distinctions matter for the [epistemic condition on responsibility](https://plato.stanford.edu/entries/moral-responsibility-epistemic/).
 
-**Return to guidance.** For one act let the full-information standard allow it exactly outside $P_x$. On an information cell $K$ the most permissive rule guaranteed to respect that standard allows it iff $K\cap P_x=\varnothing$. An expected-risk rule may allow it even when the intersection is nonempty. If two possibilities share a pre-act record and differ on $P_x$, neither actual outcome can establish that the earlier record settled the matter. Learning the result later changes the investigator's view, leaving the earlier view fixed.
+**Omission and deliberate avoidance.** Two US examples illustrate different questions about inquiry. Under [Federal Rule of Civil Procedure 11(b)](https://www.law.cornell.edu/rules/frcp/rule_11), presenting certain papers to a court carries certifications based on an inquiry reasonable in the circumstances. That is a standard for the inquiry undertaken. In the context of induced patent infringement, the Supreme Court in [*Global-Tech Appliances v. SEB*, 563 U.S. 754, 769 (2011)](https://www.law.cornell.edu/supremecourt/text/10-6) discussed willful blindness in terms of a strong subjective belief that a fact probably holds and deliberate action to avoid learning it.
+
+The distinction affects the data a model needs. A rule about adequate investigation can constrain the available inquiry policies. To represent the second test, add a subjective assessment and the purpose of the chosen act. Two people may both leave a letter unopened, one by oversight and one to avoid confirming a suspicion. Identical channels, replies and failures of performance do not identify the difference. Neither legal example supplies the [guarantee condition](../theory/responsibility.md#a-rule-for-tracing-a-failure) in the dispatch model.
+
+**Return to guidance.** For one act let the full-information standard allow it exactly outside $P_x$. On an information cell $K$ the most permissive rule guaranteed to respect that standard allows it iff $K\cap P_x=\varnothing$. An expected-risk rule may allow it even when the intersection is nonempty. If two possibilities share a pre-act record and differ on $P_x$, neither actual outcome can establish that the earlier record settled the matter. Learning the result later changes the investigator's view, leaving the earlier view fixed. The [case of the missed inquiry](../theory/responsibility.md#the-limits-of-a-noon-record) also illustrates the converse limitation. Knowing every option at the later decision can leave an earlier breach unsettled.

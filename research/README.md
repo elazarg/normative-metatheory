@@ -14,6 +14,7 @@ The models in [chapter 1](../theory/systems.md) differ in the sources of their s
 |---|---|
 | Sources of legal authority | [Kinds and dependence on inputs](kinds.md) · [Public institutions, custom and legal origins](law.md) |
 | Preference and permission | [Choice on menus](models.md) · [Rankings from violations](violations.md) |
+| Alignment between systems | [Compliance and alignment](../theory/alignment.md) · [Information needed to choose and to audit](alignment.md) |
 | Objects of moral assessment | [Acts, codes and character](ethics.md) · [Plans, policies and feasibility](plans.md) |
 | Conventions and collective conduct | [Practice and acceptance](practice.md) · [Joint guidance and equilibria](comparison.md) |
 | Obedience and the exercise of power | [Reasons for action and obedience](authority.md) · [Power, amendment and finality](institutions.md) |
@@ -30,6 +31,8 @@ The models in [chapter 1](../theory/systems.md) differ in the sources of their s
 | Testimony and admissibility | [Communication](communication.md) · [Evidence, proof and adjudication](adjudication.md) |
 | Information available to an actor | [Belief and common knowledge](belief.md) · [Memory and decision capacity](capacity.md) |
 | Investigation and prediction | [Inquiry and foresight](inquiry.md) · [Behavior and social reproduction](causes.md) |
+| Transmission across time | [Channels and guarantees](communication.md#channels-and-guarantees) · [Messages to a later self](capacity.md#messages-to-a-later-self) |
+| Prevention and responsibility | [Matching outcomes across interventions](causes.md#matching-outcomes-across-interventions) · [Responsibility for a missed inquiry](../theory/responsibility.md) |
 | Instruments and records | [Documents, meaning and control](documents.md) |
 
 ## Cases and recovery
@@ -41,6 +44,7 @@ The models in [chapter 1](../theory/systems.md) differ in the sources of their s
 | Evidence and conflict | [Grounds, priorities and withdrawals](support.md) |
 | Interpretation across provisions | [Joint readings and marginal probabilities](readings.md) |
 | Performance and discharge | [Credit, shortfall and timing](performance.md) |
+| Obligations over time | [Deadlines and eventual payment](../theory/time.md) · [Requirements on families of histories](hyperproperties.md) |
 | Information needed for a decision | [Substitution and correlations](composition.md) |
 | Identification of claims | [Evidence rules, untested records and simultaneous bounds](identification.md) |
 
@@ -64,6 +68,6 @@ The models in [chapter 1](../theory/systems.md) differ in the sources of their s
 
 **Economy of observation.** The [bound on the size of joint tests](identification.md#bounds-on-the-size-of-joint-tests) uses only total demand and allows every combination of evidence and releases up to a given size. For a specified family of claims it may be possible to omit many tests. A characterization of the smallest sufficient collections remains open.
 
-**Simultaneous bounds.** The [common-target result](identification.md#simultaneous-attainment-of-bounds) establishes that one explanation can attain several bounds on changes of identity when all comparisons end at the same record. With different targets even individually sharp bounds can conflict. The problem is to characterize the collections of losses that admit a single explanation.
+**Simultaneous bounds on ordered records.** For incomparable records [Sullivant's criterion](identification.md#the-exact-graph-criterion-for-incomparable-records) settles exactly when fractional feasibility suffices for every integral dataset. With inclusions we have a [sufficient condition and necessary tests](identification.md#bounds-for-ordered-records). Testing the antichains of the original order alone misses obstructions exposed by contracting blocks. We lack a characterization for a given order and set of comparisons. Complete columns on a chain have a separate [direct test](identification.md#nested-targets).
 
 **Hidden recognition.** The [test across founding bases](force.md#when-authorized-histories-differ) assumes recognition is observable. If we observe only the duties in force after each attempted act, we would like to distinguish cases that require at least one rejected act from those in which all attempts could have counted.

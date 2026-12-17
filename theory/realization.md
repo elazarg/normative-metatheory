@@ -1,6 +1,6 @@
 # 4. The adequacy of a representation
 
-[Reading guide](README.md) · [Proof guide](../Normative/README.md) · [Previous chapter](recovery.md) · [Open questions](../research/README.md#open-problems)
+[Reading guide](README.md) · [Proof guide](../Normative/README.md) · [Previous chapter](recovery.md) · [Case study in responsibility](responsibility.md) · [Open questions](../research/README.md#open-problems)
 
 A register that lists the balance of each account may be adequate for collecting payments. If two creditors have separate powers of release, updating a balance can require knowing how much is owed to each. The adequacy of the register depends on the operations it must support.
 
@@ -55,6 +55,19 @@ Write $V^*(s)$ for the standards left at $s$. In particular, an empty grant list
 
 **Proof.** Every solution omits the exclusions. The first two rules follow from the observations and implications. In the third no solution can recognize the step, so inertia equates its endpoint stocks. Conversely take every surviving pair. The first two rules ensure the denials and implications hold. If this stock rejects a step, all its grants are excluded, so the third rule gives precisely the required equality. This constructs a system provided the affirmations have witnesses. A witness in any smaller solution survives in this one. $\square$
 
+**Relation to Horn logic.** For a finite instance let $p_{s,n}$ mean that $n$ is live at $s$. Write $g=\bigvee_{k\in G(s,e,t)}p_{s,k}$. Inertia gives two clauses for each standard,
+
+$$
+\neg p_{s,n}\lor p_{t,n}\lor g,\qquad
+\neg p_{t,n}\lor p_{s,n}\lor g.
+$$
+
+An affirmation is a disjunction of witnesses, a denial gives a negative unit clause for each witness, and an implication has one negative premise literal. Each clause has at most one negative literal. These are **dual Horn** clauses. Taking absence as the Boolean variable turns them into Horn clauses. The three exclusion rules are exactly forward propagation on the clauses with a conclusion. Each affirmation checks that its witnesses have not all been excluded. This is an application of [classical Horn satisfiability](https://doi.org/10.1016/0743-1066(84)90014-1). The modeling choice is which observations and changes have this form. The closed-set proof also covers infinite witness lists, beyond ordinary finite clauses.
+
+**The independent case.** Drop the implications and take a frame without transitions. Each test asks whether a known pool of possible witnesses contains at least one live item. For consistent finite data this is noiseless group testing. Remove every item in a negative pool. The survivors are the largest set consistent with the outcomes, exactly the COMP rule in [Aldridge, Johnson and Scarlett, Lemma 2.1](https://arxiv.org/pdf/1902.06002#page=45). For arbitrary observations one must also check that every positive pool still has a witness. The second and third exclusion rules above account for dependencies between items and for inertia.
+
+**A boundary.** Suppose an occurrence requires two grants jointly and the file denies recognition. Keeping either grant alone throughout is consistent. Any stock containing both solutions violates the denial. The dual Horn property is lost, since the denial now says $\neg p_{s,g_1}\lor\neg p_{s,g_2}$. In contrast, affirming joint authority alone merely requires two positive units. Which questions are recorded matters.
+
 **Identification.** Given consistent data, a test is forced iff adding its denial leaves some affirmation without a witness. The whole system is unique iff this happens for every assertion that $n\in V^*(s)$, challenged separately. Indeed every alternative must omit some surviving pair since force determines the system at fixed rules.
 
 For example, a duty is present before an attempt and absent after it. Deny recognition. This excludes every grant, then carries the exclusion of the duty back to the start, contradicting its presence. Recognition is forced even if nothing was recorded about it. With two interchangeable grants the same observations need not identify which grant was live.
@@ -88,6 +101,8 @@ W_I(x)=
 
 In this test an act must have a possible outcome throughout the class. A refusal or timeout can itself be a possible outcome. The act guarantees a goal $Y$ iff $W_I(x)\ne\bot$ and $W_I(x)\subseteq Y$. Include recognition in $q$ if the goal requires it. This summary is exact for **all** such goals. The whole result space tests availability, and for two available acts or descriptions with different sets, taking one of the sets as goal separates them. Two hidden points with respective replies $\lbrace 0\rbrace,\lbrace 1\rbrace$ can be replaced for this test by a single point offering both. Replacing one reply set by the empty set and the other by both results preserves the union but defeats every guarantee.
 
+This calculation uses the applicability and action image of [Cimatti and Roveri, Definitions 2 and 3](https://www.cs.cmu.edu/afs/cs/project/jair/pub/volume13/cimatti00a.pdf#page=5) in conformant planning. First require the action to be available in every possible state. Then collect all resulting states and apply $q$. [Plotkin's powerdomain construction, p. 454](https://homepages.inf.ed.ac.uk/gdp/publications/Powerdomain_Construction.pdf#page=3) retains a nontermination marker alongside possible terminating results. Our guarantee summary forgets the other results whenever an act is unavailable somewhere. To study which results remain possible as well as what is guaranteed, keep the two pieces separately.
+
 <a name="when-one-situation-admits-several-reports"></a>
 
 ## Overlapping reports
@@ -116,6 +131,10 @@ Now fix one task and vary the menu. Assume each view is a function of the situat
 
 A policy using a view $v$ must select one act per observed value that works on every compatible situation in $F$. By [chapter 2](cases.md#joint-possibilities-and-feasible-decisions) the test is nonempty intersection within each observed class.
 
+**A fixed menu.** Call a nonempty set of rows $K$ a *boundary subtable* for $M$ if $\bigcap_{s\in K}(L(s)\cap M)$ is empty and no proper nonempty subset has this property. This is the decision-table notion of [Azad, Chikalov, Moshkov and Zielosko, §II](https://annals-csis.org/proceedings/2012/pliks/140.pdf), applied after restricting the acts. We include a singleton when a row has lost all its acts. A view supports a policy on $F$ exactly when it separates at least two rows of every boundary subtable contained in $F$. Indeed failure within one class has a minimal witness by finiteness, and a witness left entirely in one class prevents a common choice.
+
+Consequently two views agree for **every file at a fixed menu** exactly when the same boundary subtables lie wholly in one class of each view. For necessity use the subtable itself as the file. Every split into two or more classes then gives a policy by minimality. For sufficiency use the previous test. The same criterion applies menu by menu to any prescribed family of menus. An unrestricted choice of menus simplifies it further.
+
 **Theorem.** Two views $v,u$ give the same verdict on existence of a policy for every file and menu iff
 
 $$
@@ -129,8 +148,10 @@ $$
 
 This theorem compares **views**, even when a single failure needs more than two witnesses. With all three acts available, the sets $\lbrace a,b\rbrace,\lbrace b,c\rbrace,\lbrace a,c\rbrace$ meet pairwise but have no common act. Separate any one situation and a policy exists. Two different separations can both work here yet differ on a smaller menu.
 
+**Recovering all options and choosing one.** For exact recovery of $L$, the coarsest adequate partition groups equal sets. For a single choice, even the coarsest adequate partition can fail to exist. [Simas, Supplement S13.1, especially Proposition S13.3](https://arxiv.org/html/2603.14689v3#as1_A13.SS1), gives the three rows $\lbrace a\rbrace,\lbrace a,b\rbrace,\lbrace b\rbrace$. We may merge the middle row with either neighbor. Merging both pairs forces a single class with no common choice. In fact the two mergers agree on policy existence for **every** file and menu by the theorem. Thus even an entire equivalence class for the comparison above may lack a coarsest representative.
+
 In particular a report distinguishing $\lbrace a\rbrace$ from $\lbrace a,b\rbrace$ alone can be dropped for all these existence tests. It still tells the actor when $b$ is an option. The [inquiry result](../research/inquiry.md#simplification-of-reports) extends the theorem to adaptive requests for total, fixed reports. It also shows why a request that can fail needs a separate account of availability.
 
 ---
 
-[Reading guide](README.md) · [Proof guide](../Normative/README.md) · [Previous chapter](recovery.md) · [Open questions](../research/README.md#open-problems)
+[Reading guide](README.md) · [Proof guide](../Normative/README.md) · [Previous chapter](recovery.md) · [Case study in responsibility](responsibility.md) · [Open questions](../research/README.md#open-problems)

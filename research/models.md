@@ -105,6 +105,8 @@ $$
 
 Assume the [pair theorem](#one-relation-on-acts) applies. Write $xDy$ if $x\in C(\lbrace x\rbrace)$ and $xE_Cy$. Thus $y$ can disqualify an act $x$ that would be chosen alone. The singleton condition removes the rows of acts that already fail on their own.
 
+This is the selection and *winnow* theorem from database theory. Winnowing keeps the rows that no other row defeats. [Jan Chomicki, Theorem 4.3](https://cse.buffalo.edu/~chomicki/papers-prefs02.pdf#page=14) proves sufficiency and gives the converse for an irreflexive preference. In his notation the selection condition is membership in $P$ and $C_2(y,x)$ says that $y$ defeats $x$. Our singleton qualification handles acts that can defeat themselves. We also allow arbitrary menus.
+
 **Equality test.** The two procedures agree for every $M$ exactly when $P$ is closed under $D$. In other words, if $x$ is permitted and $xDy$, then $y$ must also be permitted.
 
 **Proof.** If a prohibited $y$ disqualifies a permitted $x$, use the pair $\lbrace x,y\rbrace$. Screening the choices loses $x$, while removing $y$ first leaves $x$ chosen alone. Conversely, suppose $P$ is closed. An act selected on $M\cap P$ is selected alone by contraction. It survives all the permitted rivals in $M$ by the pair theorem, and all the prohibited rivals by closure. Hence it belongs to $C(M)\cap P$. Contraction gives the reverse inclusion.
@@ -129,6 +131,8 @@ A different comparison asks whether $C(M)=M\cap P$ whenever $M$ offers at least 
 Expansion plays no role here. For example, if a timetable must offer all sessions of a course together, the smallest timetable containing two sessions can include further sessions. The test uses the actual smallest available menu.
 
 See [`agrees_iff_smallest` and `agrees_iff_pairs`](../Normative/Guidance.lean).
+
+[Alignment in guidance](../theory/alignment.md#a-directional-comparison) drops the demand to retain every permitted option. With maximal choice, excluding every forbidden option on feasible menus is equivalent to ranking each permitted act strictly above each forbidden one. [One ranking across cases](alignment.md#choosing-after-the-menu-is-known) then requires nesting.
 
 ## Priority and combination
 

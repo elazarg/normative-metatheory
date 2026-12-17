@@ -17,6 +17,42 @@ These coincide whenever the potential response $f(i,u)$ is independent of the ev
 
 **Separation.** Take a fair bit $u$ and $I=u$. Compare $f(i,u)=i$ with $f(i,u)=u$. The record predicts every decision perfectly in both. Replacing the record changes behavior only in the first. Keep identical rulings available and identical [precedent and guidance](adjudication.md) in both. A question about the causal influence of doctrinal materials, of interest in [legal realism](https://plato.stanford.edu/entries/lawphil-naturalism/), is therefore independent of the accuracy of the forecast and of the normative assessment. The counterfactual requires specifying a way to vary the record while leaving the response mechanism intact.
 
+## Matching outcomes across interventions
+
+Even complete lists of possible outcomes **under** two interventions need not determine whether switching acts ever helps. A [response table](https://doi.org/10.1214/09-SS057) fixes a common background $s$ and gives $Y(s,x)$ under each act $x$. For two distinct acts $a,b$ write
+
+$$
+P=\operatorname{range}Y(\cdot,a),\qquad Q=\operatorname{range}Y(\cdot,b),\qquad
+R=\lbrace (Y(s,a),Y(s,b))\mid s\in S\rbrace.
+$$
+
+Assume $P,Q$ are nonempty. Suppose we know only these ranges, with no restriction on the number or frequency of background cases. The possible matchings $R$ are exactly the relations in $P\times Q$ with projections $P,Q$. Indeed, take each pair of any such relation as one background case and use its coordinates as responses. This construction would need revision with a fixed number of cases, known frequencies, or additional structural equations.
+
+Let $H(u,v)$ describe a change of interest. We ask whether **some case** exhibits it.
+
+| Conclusion | Exact test |
+|---|---|
+| Possible under some matching | At least one entry of $P\times Q$ satisfies $H$ |
+| Forced under every matching | A whole row or a whole column satisfies $H$ |
+
+For possibility take the entire rectangle. Every matching must meet every row and column, which proves sufficiency in the second line. If no row or column is full of entries satisfying $H$, take all entries *outside* $H$. They still cover both projections.
+
+**Prevention.** Take $H(u,v)$ to mean $u\notin G$ and $v\in G$. A rescue is possible if $a$ can fail and $b$ can succeed. Given these two conditions, some rescue is forced precisely when $a$ always fails or $b$ always succeeds. If both can give both outcomes, one matching pairs success with success and failure with failure. Another reverses the pairs. The [gate example](../theory/responsibility.md#the-decision-at-noon) realizes both. Even a forced rescue somewhere need not identify the person helped in the actual case.
+
+This is a question about possible pairs. [Tian and Pearl](https://ftp.cs.ucla.edu/pub/stat_ser/R271-A.pdf) study the corresponding probabilities of causation with distributional data. We do not assume that arbitrary matchings preserve those data.
+
+**Fixing an act and fixing a policy.** If a check changes information alone, $Y_q(s,x)$ is the same under every check $q$ at fixed final act $x$. With a fixed response rule $\pi$, the outcome after a deterministic report $i_q(s)$ is $Y_q(s,\pi(i_q(s)))$. That outcome can change. With uncertain reports one needs a model of shared disturbances to pair particular replies across interventions. For a [guarantee over all replies](communication.md#an-observed-response) no such pairing is required.
+
+[Lean comparison of matchings](../Normative/Causality.lean) · [Two response rules](../Normative/Dispatch.lean)
+
+## Contribution to a collective decision
+
+An [organization](organizations.md#from-a-profile-to-a-single-act) needs $r$ of $n$ independent yes votes to act, where $1\le r\le n$. Suppose it acts with $m\ge r$ votes in favor. Fix one yes voter. In a comparison that holds the other votes fixed, switching that vote would defeat the proposal exactly when $m=r$.
+
+A weaker test of contribution asks how many **other** votes must change before this vote would be decisive. Allow any changes, keeping the proposal successful until the selected vote switches. The minimum is $m-r$. There must be exactly $r-1$ yes votes among the others at that point. Changing $m-r$ of the other yes votes suffices. This is the voting example behind [Chockler and Halpern's account](https://arxiv.org/abs/cs/0312038), under the simple threshold rule. More general causal models need to specify which contingencies count.
+
+By contrast, a voter can guarantee passage against every profile of the others exactly when $r=1$. With three voters and a two-vote threshold, a supporter in a two-to-one decision made a difference without having unilateral control. With a one-vote threshold and unanimous support each voter had unilateral control, yet changing any one vote would have left the decision intact. Neither test specifies a duty to vote or an excuse for voting as one did.
+
 ## Persistence of conventions
 
 For a finite group take binary actions, nonempty sets $N_a$ of observed peers excluding $a$, and thresholds $0<t_a\le1$. In a model of conditional imitation, agents simultaneously update the set $B$ of practitioners by

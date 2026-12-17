@@ -74,6 +74,22 @@ For any **fixed** recognition relation, do this recursion using membership of th
 
 Such an exact solution also solves the simultaneous closure equation with those initial seeds. Its graph is closed and each pair traces back along some finite path. The converse can fail. Let two recognized paths from the root introduce different duties at a shared endpoint, with no outgoing edges there. The least closure contains both duties by union, though neither path computes that union. Keep the histories separate if their [future effects](interfaces.md#minimum-state-space-for-a-code) must be distinguished.
 
+### Enactment, persistence and deduction
+
+[Eugenio Bulygin, pp. 358–359](https://sa-logic.org/sajl-v1-i2/02-Bulygin-SAJL.pdf#page=14) gives a simplified recursive account of membership in a legal order. He distinguishes the original constitution, later enactments by competent authorities, repeal by competent authorities and the logical consequences of the norms in each system. The *order* spans a succession of systems. A system in his terminology corresponds roughly to the norms in force at one of our situations.
+
+One way to model that distinction is to keep a stock $B$ of independent and explicitly enacted norms. Start with $B_0$ containing a grant of competence. On a competent act ending some enactments $D_e$ and adding others $A_e$, put
+
+$$
+B'=(B\setminus D_e)\cup A_e,\qquad V'=\operatorname{Cn}(B').
+$$
+
+Protect the independent norms of $B_0$ in this reading. Use a specified consequence operation $\operatorname{Cn}$ and test competence in the prior system. This is one interpretation of repeal, which Bulygin identifies as a further problem. If the same conclusion follows from two enactments separately, withdrawing one leaves the conclusion in force.
+
+**A limit of using consequences as the state.** Suppose $a$ entails $b$. Apart from the same fixed constitution, compare the bases $\lbrace a\rbrace$ and $\lbrace a,b\rbrace$. Deductive closure makes them agree. Repeal the enactment of $a$ in both. Provided the constitution alone does not entail $b$, the two results disagree. The [test for using force as memory](interfaces.md#prediction-of-updates-and-future-possibilities) therefore depends on whether force records the enacted tokens or only their consequences.
+
+**Persistence.** [King's account of InstAL](https://intimate-computing.net/phdtheses/thesisking.pdf#page=58) distinguishes events from facts that hold at a time. In [his extended semantics, D10.1–2](https://intimate-computing.net/phdtheses/thesisking.pdf#page=92), an inertial fact persists unless terminated, and an initiated fact holds next. This gives the update of $B$ above when additions and terminations are fixed. Our inertia axiom requires equality of the entire stock on unrecognized steps. It leaves recognized steps free to change the stock. Persistence of an individual norm across a recognized step takes an additional rule, such as its identity pair in $H_e$.
+
 ### Legislative power and entrenchment
 
 [Hart, chapter VII](https://bpb-us-e1.wpmucdn.com/blogs.cornell.edu/dist/5/5699/files/2015/06/HartHLATheConceptofLawCh7-216f8oy.pdf#page=13) contrasts continuing legislative omnipotence with self-embracing power, including the power to limit future competence. To model one aspect of this distinction, fix a legislature, a finite list of duties $D$ and a set $E$ of legislative acts, all available and recognized, with deterministic effects. Write $A(w)$ for the duties after the sequence $w$. Define the outcomes attainable by one further act
@@ -107,7 +123,7 @@ Return to the forest and eligible initial seeds. Use [observed official acceptan
 \mathsf{Social}=\lbrace\ell\in\mathsf{Basis}_{L_{\rm off}}\mid c(\ell)\ge\theta\rbrace
 ```
 
-when $L_{\rm off}$ is nonempty, and $\mathsf{Social}=\varnothing$ otherwise. Testing actual compliance avoids counting a least-bad violation as obedience.
+when $L_{\rm off}$ is nonempty, and $\mathsf{Social}=\varnothing$ otherwise. The test excludes a least-bad violation even if no compliant act is available.
 
 Thus $\mathsf{Social}\subseteq\mathsf{Gen}_{B_0}\subseteq\mathsf{Inst}$. Both inclusions can be strict. [Hart’s social rule](https://plato.stanford.edu/entries/legal-positivism/) motivates fixing the basis by practice. The mathematics gives no general inclusion of Hart’s jurisprudence in Kelsen’s. In particular $\mathsf{Social}$ need not specialize a *different fixed* $\mathsf{Basis}_L$.
 
@@ -146,11 +162,17 @@ $$
 
 Propagate each seed along underlying edges while $n$ remains in moral force at both ends. This includes unchanged moral force on unrecognized edges. Require $F_\ell\cap(S\times D)$ to equal the resulting closure. Both systems must still satisfy inertia. If two histories merge, existence of one sustaining path suffices. The closure lies in moral force by induction, so this theory specializes $`\mathsf{Bound}_D`$. A morally and legally live obligation in $D$ at a root with no incoming edge witnesses strictness. Adding $\ell\in\mathsf{Inst}$ imposes the public institution test as well.
 
-Moral recognition of a new obligation already follows from moral inertia. Legal recognition of the initiating event is a separate condition. This version cannot detect reinforcement of an old obligation. That would need more observations than the before and after sets.
+Moral recognition of a new obligation already follows from moral inertia. Legal recognition of the initiating event is a separate condition. This version cannot detect [Greenberg's reinforcement of an existing obligation](https://yalelawjournal.org/article/the-moral-impact-theory-of-law). The set of duties can stay fixed while the reasons for one duty change.
 
 **Projection theorem.** On a rooted tree of finite histories, hiding an unrestricted $m$ leaves exactly the systems with no initially live token in $D$ and with additions of such tokens only on $J$-edges. An added token in $D$ cannot have propagated from the unique parent, so it must be a seed. Conversely choose $V_m(s)=V_\ell(s)\cap D$ and $T_m=U$. Inertia ensures every legal addition is recognized by $\ell$. Every live token in $D$ traces back to its latest insertion. Thus hiding morality erases the bare bound but leaves an observable origin condition in the impact account.
 
 **Restricted projection.** With the [fixed duty code](kinds.md#three-kinds-on-the-same-frame), no moral addition ever occurs. Impact then requires exactly $V_\ell(s)\cap D=\varnothing$ everywhere, relative to the other legal requirements. The same holds for the loss-minimizing kind when the whole table is constant. In the three-state example a change of losses can instead support the addition of $n$. Take candidate codes $\varnothing,\lbrace n\rbrace$ with total losses $(0,1)$ at 0 and $(1,0)$ thereafter. This forces $n$ into moral force at 1 and recognizes that change. Thus the unrestricted projection does real work.
+
+**Adding reinforcement.** As a separate model, assign each duty $n$ a set of supporting reasons $R_m(s,n)$, nonempty exactly when $n\in V_m(s)$. Have moral recognition cover changes in these reasons. Keep the same designation and recognition requirements for seeding, but allow a seed when $R_m(t,n)\setminus R_m(s,n)$ is nonempty. Continue to propagate while the duty remains in moral force. This deliberately keeps only the fact that a new reason appeared. It does not measure its weight.
+
+With the moral information visible the models differ. A duty supported by $a$ before an enactment and by $a,b$ afterward can now enter legal force. With unrestricted morality and reasons hidden, the projection theorem above is unchanged. Every new legal duty still needs a designated edge. Conversely the earlier construction works with a single reason per duty, present exactly while the duty is live. This comparison illustrates one consequence of distinguishing reinforcement from creation. It is only a model of that distinction in Greenberg's account.
+
+There is a sharper difference if we hold the moral stock fixed at $M$ throughout the tree. Allow moral recognition of all events and hide only the supporting reasons. In the reinforcement model, the legally live duties in $D$ are exactly the assignments that start empty, stay inside $M\cap D$, never shrink and grow only on legally recognized $J$-edges. Necessity follows from the seed and propagation rules. For sufficiency give each duty in $M$ one permanent reason. Give it a second reason exactly where it is legally live in the proposed assignment. Each first appearance of this second reason now seeds precisely the required duty. The original creation rule allows no such growth.
 
 **Compatibility of moral impact and institutional authority.** On that tree, moral impact and the public institution test are incompatible if $D=N$. Impact leaves the root empty. Without a live grant no event can be recognized under the public institution test. Inertia then leaves every child empty. Induction rules out every effective ruling. This obstruction disappears if the impact thesis is about substantive duties alone. In the three-state example take $D=\lbrace n\rbrace$, designate the enactment, and give the moral system just $n$ from situation 1 onward with $T_m=U$. The founding power $g$ is outside the comparison. Both accounts now hold.
 

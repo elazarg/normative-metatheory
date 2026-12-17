@@ -47,6 +47,14 @@ Consider a register with a single entry, “One bus due.” This is enough to te
 
 This example gives a general test for a summary. If two situations have the same description, every answer the summary is meant to supply must agree in those situations. If it must also support updates, we have to compare what happens after the relevant events. [Chapter 4](realization.md) extends the test to events with several possible outcomes and to decisions made with incomplete information.
 
+## Case studies in responsibility and performance
+
+[Compliance and alignment](alignment.md) starts with a team whose filing service has met every deadline. It compares the acts taken with the rule used to choose them. The dispatch office faces a related problem when it sets priorities before it knows which vehicles will be available.
+
+The bus goes to the wrong gate. [Responsibility for a missed inquiry](responsibility.md) follows the dispatcher from a morning opportunity to call the team to the moment of dispatch. It examines the difference between a missed call, a forgotten reply and a late answer.
+
+The team hires a taxi. The panel orders the club to reimburse the fare. [Obligations over time](time.md) compares two orders, one with a deadline and one without. [Requirements on families of histories](../research/hyperproperties.md) then examines promises about the handling of all such claims.
+
 ## Notation and terminology
 
 The first chapter uses a **frame** to specify the situations, the actors, the acts they can perform and the possible events. Different systems can be compared on the same frame.

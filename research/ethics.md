@@ -21,6 +21,35 @@ The objection model uses an individual’s loss relative to their best available
 
 Moreover the objection test here need not maximize any fixed preorder over acts. On the pair $(0,4),(3,2)$ the maximum objections are $2,3$. Add $(10,0)$ and they become $4,3,10$. The old loser becomes the unique winner despite the first option still being present. Maximal choice cannot do this since removing rivals preserves maximality. The menu was part of the moral assessment.
 
+## The cost of a rescue
+
+[Horton](https://discovery.ucl.ac.uk/id/eprint/1572485/) describes two possible rescues requiring the same grave sacrifice. Write $w$ for walking away, $a$ for saving one child and $b$ for saving both. Two plausible judgments are that $w$ is permitted and $a$ forbidden when all three acts are available. Compare [Wessels on supererogation](https://www.cambridge.org/core/journals/royal-institute-of-philosophy-supplements/article/abs/beyond-the-call-of-duty-the-structure-of-a-moral-region/37FCED1471711C0B1B400C6F75C59E46) and [Knoks on reasons that can justify an act without requiring it](https://doi.org/10.1093/pq/pqaf094). The two judgments pose a problem for a representation that fixes permission independently of willingness.
+
+**Horton's own proposal.** In [claim (6), pp. 5–6](https://discovery.ucl.ac.uk/id/eprint/1572485/1/The%20All%20or%20Nothing%20Problem.pdf#page=5), willingness matters. Someone unwilling to make the sacrifice for either child may walk away. Someone willing to pay that cost to save one ought to save both. The example below holds the initial judgments fixed to test their representability. To model Horton's answer instead, include willingness in the situation. One way to encode the proposal on the full menu is to allow $\lbrace w,b\rbrace$ for someone unwilling to make the sacrifice and only $\lbrace b\rbrace$ for someone willing to save one. This is dependence on a fact about the person, distinct from a change of menu.
+
+**The initial judgments.** Set willingness aside for the following test of the choice data.
+
+| Act | Children saved $B$ | Personal cost $K$ |
+|---|---:|---:|
+| $w$ | 0 | 0 |
+| $a$ | 1 | 1 |
+| $b$ | 2 | 1 |
+
+The numbers encode orders only. Keep the ranking by benefit visible. For choice, allow an act unless another available act saves at least as many at no greater cost, with one strict improvement. This is maximal choice for the product order on $(B,-K)$. The full menu permits $w,b$. On $\lbrace w,a\rbrace$ it permits both. The model tests two distinct assumptions.
+
+- **Positivity.** On the full menu $a$ produces a better outcome for the children than $w$ does. Permission fails [Hansson's positivity condition](https://doi.org/10.1023/A:1004233913104) relative to that ordering. The objection disappears for the product order, where the two acts are incomparable.
+- **Menu independence.** If saving both becomes impossible, permission for $a$ changes. No change of ranking alone can explain this by a fixed set of mandatory standards. Holding the menu fixed and deciding against $b$ is a different case. Horton asks about this conditional question too. The table supplies no rule for what someone ought to do given a refusal.
+
+These failures are independent. Freezing the full-menu permissions on every smaller menu keeps the failure of positivity alone. Choosing the greatest benefit available respects positivity among the offered acts and fails menu independence.
+
+**The largest part of a ranking that respects a policy.** Fix a preorder $R$ and a set $Q$ of permitted acts. Suppose we can withdraw comparisons but cannot add any. The greatest subpreorder of $R$ for which $Q$ is upper is
+
+$$
+xR_Qy\quad\Longleftrightarrow\quad xRy\ \land\ (y\in Q\Rightarrow x\in Q).
+$$
+
+The implication is itself reflexive and transitive. Every comparison deleted by the formula would violate positivity. Equivalently add one standard with content $Q$ to a violation representation of $R$ and make it the only mandatory standard. For the full rescue menu this operation removes the comparison of $a$ above $w$ but leaves $b$ above $w$, whereas the cost model makes $b$ and $w$ incomparable. The two accounts of the full-menu permissions disagree even on the ranking. For several policies on the same domain, intersect these subpreorders.
+
 ## Rules and courses of conduct
 
 Take situations with probabilities $p_s>0$, acts $X$, and welfare $u(s,x)$. A simple [rule evaluation](https://plato.stanford.edu/entries/consequentialism-rule/) chooses from a nonempty family of codes. Each code $d$ induces conduct $\sigma_d(s)$ and has cost $k_d$ of operating it. Compare codes by
