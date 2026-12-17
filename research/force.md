@@ -39,6 +39,8 @@ Let $Z$ be eligible seeds and $K\subseteq Z\times X$ relate each seed to all the
 
 ### When recognition is hidden
 
+Two different questions arise here. With only inertia on rejection and fixed stock implications, the [exclusion theorem](../theory/realization.md#does-a-partial-description-admit-a-system) permits hidden recognition. The rest of this section adds a specific transmission on recognition and asks when each standard can be followed independently.
+
 Suppress the event. Let $G$ be its alternative grants, empty if out of jurisdiction, and $H(n)$ the outputs of standard $n$ on recognition. The actual one-step update is
 
 ```math

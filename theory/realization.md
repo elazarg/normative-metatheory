@@ -18,6 +18,39 @@ If neither side determines the other, compare pairs in a relation $J\subseteq H\
 
 The same interpretation must work jointly across the chosen observations. For example, a renaming of claims chosen anew after every release would defeat the [test of identity](recovery.md#when-is-identity-determined). A single named explanation that applies on several files might [require several distinct grounds](../research/support.md#does-a-named-reason-represent-a-single-ground). When comparing interventions, specify which edits or acts correspond and check their results too.
 
+## Does a partial description admit a system?
+
+Sometimes we have answers but no target system yet. Can one stock of standards explain them together? Fix the frame, candidate standards, their contents $P_n(s,a)$, which are mandatory, and the grants $G(s,e,t)$ that could authorize each possible occurrence. Allow any fixed implications $(s,n)\Rightarrow(t,m)$ between live standards, including across dates. Use the [violation preorder](systems.md#from-force-to-guidance), require compliance with the mandatory part, and recognize an occurrence iff some eligible grant is live at its source. Require inertia. On recognition the implications are the only restrictions on how force changes.
+
+For each test the table gives a witness that must be live at $s$. The data may affirm, deny or omit any test.
+
+| Test at $s$ | Witness $n$ |
+|---|---|
+| $m$ is live | $n=m$ |
+| Actor $a$ is barred from $x$ | $n$ is mandatory and $x\notin P_n(s,a)$ |
+| $x$ fails to be at least as good as $y$ for $a$ | $y\in P_n(s,a)$ and $x\notin P_n(s,a)$ |
+| The step $s\xrightarrow e t$ counts | The step is possible and $n\in G(s,e,t)$ |
+
+Thus an observed permission denies a prohibition. An observed weak comparison denies a failed comparison. This choice of signs matters.
+
+Form the **least** set of excluded pairs $(s,n)$ satisfying three rules.
+
+1. Exclude every witness of a denied test.
+2. If an implication's conclusion is excluded, exclude its premise.
+3. On a possible step, if every eligible grant is excluded at the source, carry exclusions of each standard across the step in both directions.
+
+Write $V^*(s)$ for the standards left at $s$. In particular, an empty grant list activates the third rule immediately. Missing evidence of recognition alone does not activate it.
+
+**Representation theorem.** A system exists iff every affirmed test has a witness in $V^*$. When one exists, $V^*$ is the greatest possible force. The corresponding system realizes every individually possible test in the table simultaneously.
+
+**Proof.** Every solution omits the exclusions. The first two rules follow from the observations and implications. In the third no solution can recognize the step, so inertia equates its endpoint stocks. Conversely take every surviving pair. The first two rules ensure the denials and implications hold. If this stock rejects a step, all its grants are excluded, so the third rule gives precisely the required equality. This constructs a system provided the affirmations have witnesses. A witness in any smaller solution survives in this one. $\square$
+
+**Identification.** Given consistent data, a test is forced iff adding its denial leaves some affirmation without a witness. The whole system is unique iff this happens for every assertion that $n\in V^*(s)$, challenged separately. Indeed every alternative must omit some surviving pair since force determines the system at fixed rules.
+
+For example, a duty is present before an attempt and absent after it. Deny recognition. This excludes every grant, then carries the exclusion of the duty back to the start, contradicting its presence. Recognition is forced even if nothing was recorded about it. With two interchangeable grants the same observations need not identify which grant was live.
+
+The result permits hidden recognition and histories that merge. A prescribed transmission on recognition, or permission by maximal choice, can break the argument. The [inverse problem for transmission](../research/force.md#when-recognition-is-hidden) explains why.
+
 ## Acts that count
 
 Use a surjection $p$ as above, preserve current force and keep event labels fixed. Suppose the description has possible successors $U_H(h,e)$ and recognized successors $T_H(h,e)\subseteq U_H(h,e)$. To preserve every possible result **together with whether the act counted**, require
