@@ -73,6 +73,8 @@ A signed difference with total zero and positive mass at most $m$ describes two 
 
 **Forcing an additional record.** Fix $w>0$ satisfying rule 2 and choose any $D\subseteq I$ of size $k=\min(i,s+1)$. Use coefficients $(-1)^{|G|+1}$ on nonempty $G\subseteq D$. Their hit count is one on records containing $D$ and zero otherwise. Multiply by the release coefficients. Now the release side balances the totals and the positive mass is $2^{w-1}(2^k-1)$, within budget. A sufficient design must therefore use at this particular $W$ a record containing $D$. No test in rule 1 does so. One extra test suffices, and a single test working for **every** such $D$ must contain their union $I$. This gives both minimality and uniqueness. $\square$
 
+[Lean proves uniqueness](../Normative/TestDesign.lean) in `Release.Design.unique_minimum` for nonnegative integral tables, including zero demand. The definition compares twice the budget with the absolute mass of each trade. Theorems `small_iff` and `extra_iff` translate those comparisons to the two rules above. The [shared counting lemma](../Normative/Trade.lean) proves both bounds by splitting the table on one item at a time.
+
 [Small exhaustive checks](test_observations.py) enumerate all accounts, find every shortest collection independently by hitting the differences, then compare with the formula. Run `python3 research/test_observations.py` from the repository root.
 
 ## A specified family of claims

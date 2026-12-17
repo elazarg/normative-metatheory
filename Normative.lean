@@ -16,6 +16,8 @@ public import Normative.Evidence
 public import Normative.Hearing
 public import Normative.Release
 public import Normative.Withdrawals
+public import Normative.Trade
+public import Normative.TestDesign
 public import Normative.Recovery
 public import Normative.Identity
 public import Normative.Policy
