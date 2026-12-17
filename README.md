@@ -17,6 +17,28 @@ Read these four chapters in order. They contain the definitions, assumptions and
 
 Consider two files, each supporting one delivery. In one system the same claim survives in both files. In another a different claim survives in each. The amounts agree. Can we establish that the very same obligation survives? The [sharp bounds](theory/recovery.md#how-many-claims-can-change) show when counts on other files settle the question and bound the ambiguity otherwise.
 
+## Lean formalization
+
+This directory is a standalone Lake package. It depends on Mathlib and has no dependency on the law language. From the repository root run
+
+```sh
+cd experiments/metatheory
+lake build
+```
+
+Use `import Normative` for the [whole library](Normative.lean) or import a single module such as `Normative.System`. All names below are in the `Normative` namespace. [Three small examples](Normative/Examples.lean) show a founding grant changing what is permissible, an unwarranted award imposing a duty, and a summary hiding a rejected filing.
+
+| Question | Where to start |
+|---|---|
+| When does force determine a system? | [System](Normative/System.lean) gives the bijection with admissible force maps in `Kind.force_bijective`. The converse test `Kind.generated_iff` asks whether a whole family admits common rules at given inputs. |
+| What can a code express? | [Guidance](Normative/Guidance.lean) characterizes pairwise choice and represents every preorder by violations. [Origins](Normative/Origins.lean) treats social inputs, hidden acceptance and moral impact. [Authority](Normative/Authority.lean) proves the union law when each founding stock separately authorizes every step. |
+| How does evidence become an obligation? | [Evidence](Normative/Evidence.lean) recovers the raw signs from warrant and one conflict bit. [Hearing](Normative/Hearing.lean) separates permission, settlement and the live duties. `Hearing.positive_iff` connects awards on a finite family of records to the monotone explanations used in chapter 3. |
+| What can payments and releases reveal? | [Release](Normative/Release.lean) derives the budget test from exclusive allocation and identifies demand by release profile. [Withdrawals](Normative/Withdrawals.lean) recovers the pairing with grounds when each supporting item suffices alone. |
+| Is it the same claim? | [Recovery](Normative/Recovery.lean) proves `Recovery.sharp_bounds`, including attainment of every intermediate loss. [Identity](Normative/Identity.lean) proves `Recovery.unique_iff` using a single numbering of the claims across all records. |
+| What survives a change of representation? | [Observation](Normative/Observation.lean) treats readings and dependence. [Dynamics](Normative/Dynamics.lean) and `System.projects_iff` test exact quotients. [Power](Normative/Power.lean) handles marked paths and guarantees. [Policy](Normative/Policy.lean) compares views and overlapping reports. |
+
+The formal results have local hypotheses. Grant generation and moral impact use the full tree of finite event histories, with the newest event at the head of a list. A hearing has one judge and one ruling. The allocation test assumes interchangeable units and exclusive credit. The proofs leave merging histories, review procedures, more general matching rules and most of the alternative accounts in the research notes open.
+
 ## Research notes
 
 The [research index](research/README.md) collects alternative models, stronger or weaker assumptions, counterexamples, connections to the literature and outstanding questions. Each note specifies its own setting. A result there enters the current account only under the assumptions stated in the chapters.
