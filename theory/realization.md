@@ -1,5 +1,9 @@
 # 4. What a representation preserves
 
+A summary can tell you where to go without telling you which office is closed. This chapter asks which facts and decisions survive when a description leaves something out.
+
+[Reading guide](README.md) · [Proof guide](../Normative/README.md) · [Previous chapter](recovery.md) · [Open questions](../research/README.md#questions-within-scope)
+
 A register may tell a debtor how much to pay without showing which claims the payment discharges. Even a register that lists every claim can omit who may release it. [Chapter 3](recovery.md) fixed one family of experiments and asked what they revealed. Here we ask when a description can stand in for a given system.
 
 ## Choose what corresponds
@@ -120,3 +124,7 @@ $$
 This theorem compares **views**, even when a single failure needs more than two witnesses. With all three acts available, the sets $\lbrace a,b\rbrace,\lbrace b,c\rbrace,\lbrace a,c\rbrace$ meet pairwise but have no common act. Separate any one situation and a policy exists. Two different separations can both work here yet differ on a smaller menu.
 
 In particular a report distinguishing $\lbrace a\rbrace$ from $\lbrace a,b\rbrace$ alone can be dropped for all these existence tests. It still tells the actor when $b$ is an option. The [inquiry result](../research/inquiry.md#which-reports-can-be-simplified) extends the theorem to adaptive requests for total, fixed reports. It also shows why a request that can fail needs a separate account of availability.
+
+---
+
+[Reading guide](README.md) · [Proof guide](../Normative/README.md) · [Previous chapter](recovery.md) · [Open questions](../research/README.md#questions-within-scope)

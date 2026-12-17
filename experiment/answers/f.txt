@@ -1,0 +1,70 @@
+## Most likely interpretation
+
+These definitions describe **a preorder induced by an incidence relation between two sets**. Elements of `N` are compared according to which elements of `E` they belong to, with the comparison restricted to a selected subset `Y`.
+
+A natural interpretation is a hypergraph, where `N` represents vertices, `E` represents hyperedges, and `K e` gives the vertices belonging to hyperedge `e`.
+
+## Proposed names
+
+| Original | Proposed name | Meaning |
+|---|---|---|
+| `Z1` | `IncidenceOrder` | Namespace |
+| `N` | `Vertex` | Objects being compared |
+| `E` | `Edge` | Objects defining incidence |
+| `D2` | `Preorder` | A reflexive, transitive relation |
+| `p3` | `le` | Comparison relation |
+| `p4` | `le_refl` | Reflexivity |
+| `p5` | `le_trans` | Transitivity |
+| `Y` | `selectedEdges` | Subset of edges under consideration |
+| `K` | `verticesOf` | Incidence map |
+| `f2` | `nonIncidentEdges` | Selected edges excluding a vertex |
+| `f9` | `incidencePreorder` | Induced preorder |
+
+## Mathematical structure
+
+The central definition, `f2`, constructs the set
+
+\[
+A(n)=\{e\in Y\mid n\notin K(e)\}.
+\]
+
+Then `f9` defines
+
+\[
+n\preceq o \iff A(n)\subseteq A(o).
+\]
+
+Equivalently, by contraposition,
+
+\[
+n\preceq o
+\iff
+\forall e\in Y,\quad o\in K(e)\Rightarrow n\in K(e).
+\]
+
+In words, **every selected edge containing \(o\) also contains \(n\)**.
+
+If we write \(I(n)\) for the selected edges incident to \(n\), this is reverse inclusion of incidence sets:
+
+\[
+n\preceq o\iff I(o)\subseteq I(n).
+\]
+
+Several structural features support this reading.
+
+- **Reflexivity and transitivity** follow directly from subset inclusion.
+- **Antisymmetry is absent.** Distinct vertices with identical incidence patterns are indistinguishable under this preorder.
+- **The parameter `Y` permits restriction.** Changing which edges are considered changes the resulting preorder.
+- **The use of non-membership determines the direction of comparison.** Vertices occurring in more edges lie lower in the preorder.
+
+## Confidence and speculation
+
+**Certain:** `D2` is a bundled preorder, and `f9` constructs one by pulling back subset inclusion along `f2`.
+
+**High confidence:** The intended mathematical subject involves comparing objects through their incidence or membership profiles.
+
+**Plausible but speculative:** The surrounding theory could concern hypergraph domination, formal concept analysis, or implication between attributes. Another possibility is a specialization preorder associated with a family of subsets.
+
+The imports for finite preorders, powersets, cardinalities, and finite sums suggest a broader finite combinatorial development, although none of the actual definitions requires finiteness.
+
+**My best descriptive title for this file would be “Preorders Induced by Restricted Incidence Relations.”** The definitions establish that interpretation quite strongly, but they do not uniquely identify a particular application or research problem.

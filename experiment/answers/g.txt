@@ -1,0 +1,81 @@
+## Interpretation
+
+These definitions describe **a preorder on objects induced by containment of their incidence sets**.
+
+The most natural interpretation is a hypergraph or incidence system in which objects are ordered according to which events, observations, or hyperedges contain them.
+
+## Proposed names
+
+| Current name | Proposed name | Meaning |
+|---|---|---|
+| `Z1` | `Incidence` | Namespace for incidence-based constructions |
+| `N` | `Node` | Type of underlying objects |
+| `E` | `Edge` | Type of hyperedges or events |
+| `Y` | `activeEdges` | Selected collection of edges |
+| `K` | `nodesOf` | Nodes belonging to each edge |
+| `D2` | `Preorder` | A reflexive, transitive relation |
+| `p3` | `le` | The ordering relation |
+| `p4` | `refl` | Reflexivity |
+| `p5` | `trans` | Transitivity |
+| `f2` | `incidentEdges` | Selected edges containing a given node |
+| `D2.f9` | `incidencePreorder` | Preorder induced by reverse inclusion of incidence sets |
+
+## Structural evidence
+
+**1. `D2` is exactly a preorder.**
+
+It contains a binary relation, a reflexivity proof, and a transitivity proof. There is no requirement for antisymmetry, totality, or decidability.
+
+**2. `f2` constructs an incidence profile.**
+
+Mathematically, it defines
+
+\[
+I_Y(n)=\{e\in Y\mid n\in K(e)\}.
+\]
+
+Each object is characterized by the selected contexts in which it occurs.
+
+**3. `f9` orders these profiles by reverse inclusion.**
+
+\[
+n\preceq o
+\quad\Longleftrightarrow\quad
+I_Y(o)\subseteq I_Y(n).
+\]
+
+Equivalently,
+
+\[
+n\preceq o
+\quad\Longleftrightarrow\quad
+\forall e\in Y,\;o\in K(e)\implies n\in K(e).
+\]
+
+Every occurrence of \(o\) entails an occurrence of \(n\). Thus \(n\) can be understood as a prerequisite, necessary companion, or more general property of \(o\).
+
+**4. The absence of antisymmetry is meaningful.**
+
+Two distinct nodes may occur in exactly the same selected edges. They are then mutually related and observationally indistinguishable. Quotienting by this equivalence would produce a partial order.
+
+## Possible intended subjects
+
+Several interpretations fit the definitions precisely.
+
+| Subject | Interpretation of \(n\preceq o\) |
+|---|---|
+| Hypergraph theory | Every hyperedge containing \(o\) also contains \(n\). |
+| Knowledge space theory | Mastery of \(o\) implies mastery of prerequisite \(n\). |
+| Formal concept analysis | Attribute \(o\) implies attribute \(n\) across all selected objects. |
+| Event structures or causality | Every observed configuration containing \(o\) also contains \(n\). |
+| Topology | A specialization-style preorder induced by a family of sets, up to ordering convention. |
+
+The imports involving finite preorders, powersets, Boolean algebras, comparability, and cardinality weakly suggest a larger **finite combinatorial theory**. They do not establish one, since most are unused in the displayed definitions.
+
+## Confidence
+
+- **Certain:** The construction is a preorder induced by reverse inclusion of incidence profiles.
+- **High confidence:** Its purpose involves extracting implication or dependency relations from a family of subsets.
+- **Speculative:** The specific application is prerequisite inference, causal reconstruction, hypergraph theory, or another particular field.
+
+My preferred subject-neutral name for the central construction is **`inducedImplicationPreorder`**. It captures the mathematical content without assuming a particular application.

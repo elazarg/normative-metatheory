@@ -1,5 +1,9 @@
 # 2. From an admitted record to discharge
 
+A panel can issue a binding decision on weak evidence. To see how, keep three questions separate. What happened? What did the evidence support? What changed when the panel spoke?
+
+[Reading guide](README.md) · [Proof guide](../Normative/README.md) · [Previous chapter](systems.md) · [Next chapter](recovery.md)
+
 Two statements promise the same delivery. They might repeat one undertaking or create two claims. If the record proves a claim, was it already live? If one delivery occurs, which obligations end? We compare accounts by holding fixed the facts, identities and actual acts while varying one rule at a time.
 
 ## What is held fixed?
@@ -80,3 +84,7 @@ $$
 Necessity follows because a policy chooses once per view. For sufficiency choose one response from each intersection. That quantifier order distinguishes having enough resources from knowing how to use them.
 
 The [next chapter](recovery.md) reverses the question. Assume performance requirements are observable. Which claims and powers can explain them?
+
+---
+
+[Reading guide](README.md) · [Proof guide](../Normative/README.md) · [Previous chapter](systems.md) · [Next chapter](recovery.md)

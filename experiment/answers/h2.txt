@@ -1,0 +1,185 @@
+## Likely subject
+
+These definitions appear to describe **a theory of choice and decision-making over a dynamical system, with explicit support for abstraction or coarse-graining**.
+
+There are three fairly distinct mathematical layers:
+
+1. **Choice theory** — preferences, selection rules, and rationality conditions.
+2. **Transition systems** — possible state changes divided into two classes, with some changes preserving an observable.
+3. **Abstraction** — conditions under which a finer system can be represented faithfully by a coarser one.
+
+The final structure, `D7`, brings these layers together.
+
+## 1. Choice and preference theory
+
+This is the part I can identify most confidently.
+
+| Identifier | Proposed name | Interpretation |
+|---|---|---|
+| `D1` | `ChoiceCorrespondence` | Selects a subset of the available alternatives |
+| `D1.p1` | `choose` | The selection function |
+| `D1.p2` | `feasibility` | Only available alternatives may be chosen |
+| `D2` | `PreferencePreorder` | A reflexive, transitive preference relation |
+| `D2.p3` | `weaklyPrefers` | One alternative is at least as good as another |
+| `f2` | `violations` | Requirements that an alternative fails |
+| `D1.f3` | `greatestChoice` | Select alternatives related to every available alternative |
+| `D1.f4` | `constraintChoice` | Select alternatives satisfying every active requirement |
+| `D1.f5` | `contractionConsistency` | Sen's α condition |
+| `D1.f6` | `expansionConsistency` | Arbitrary-family generalization of Sen's γ condition |
+| `D2.f7` | `greatestElements` | Select universally best alternatives |
+| `D2.f8` | `maximalElements` | Select alternatives that are not strictly dominated |
+
+### The strongest evidence
+
+`D1.f5` and `D1.f6` are particularly revealing. They are recognizable axioms from abstract choice theory.
+
+Writing the choice correspondence as \(C\), `f5` says
+
+\[
+S\subseteq U \implies S\cap C(U)\subseteq C(S).
+\]
+
+An alternative chosen from a larger menu remains chosen when the menu shrinks, provided it remains available.
+
+`f6` says, for every nonempty family of menus,
+
+\[
+\bigcap_{S\in\mathcal P}C(S)
+\subseteq
+C\left(\bigcup_{S\in\mathcal P}S\right).
+\]
+
+An alternative chosen from every menu is also chosen from their union.
+
+Together, these strongly suggest an interest in **rationalizability of choice by binary relations**.
+
+The distinction between `f7` and `f8` is equally deliberate. Interpreting \(aRb\) as “\(a\) is at least as good as \(b\),” they select respectively
+
+\[
+\begin{aligned}
+G(S)&=\{a\in S:\forall b\in S,\ aRb\},\\
+M(S)&=\{a\in S:\forall b\in S,\ bRa\Rightarrow aRb\}.
+\end{aligned}
+\]
+
+The first requires being at least as good as everything. The second requires having no strictly better competitor.
+
+Because `D2` does not require completeness, incomparable alternatives are possible. This distinction therefore matters. The author appears interested in **incomplete preferences and potentially empty or multivalued choices**.
+
+## 2. Classified transition systems
+
+| Identifier | Proposed name | Interpretation |
+|---|---|---|
+| `D3` | `TransitionRelation` | State- and input-dependent sets of possible successor states |
+| `D4` | `ClassifiedTransitionSystem` | A transition system with two disjoint classes of transitions |
+| `p6` | `activeTransitions` | First class of successors |
+| `p7` | `preservingTransitions` | Second class of successors |
+| `f10` | `allTransitions` | Forget the classification |
+| `f11` | `classifyTransitions` | Partition transitions using a predicate |
+| `f12` | `preservesObservable` | Second-class transitions preserve an observable |
+| `D5` | `ExactAbstraction` | A surjective map preserving both successor sets exactly |
+| `f13` | `admitsQuotient` | Conditions for constructing a well-defined classified quotient |
+
+Here `D3` has the form
+
+\[
+T:Z\times D\longrightarrow\mathcal P(Z).
+\]
+
+This is a standard nondeterministic transition system, with `Z` representing states and `D` plausibly representing actions, inputs, decisions, or disturbances.
+
+`D4` partitions successors into two disjoint categories. The important asymmetry appears in `f12`:
+
+\[
+q\in T_2(z,d)\implies C(q)=C(z).
+\]
+
+The second class preserves some observable of the state.
+
+Possible intended terminology includes:
+
+- substantive and incidental transitions,
+- effective and silent transitions,
+- consequential and inconsequential transitions,
+- changing and preserving transitions.
+
+Only the preservation property is certain. The first class is **not required to change** the observable.
+
+### Abstraction is a central concern
+
+`D5` requires a surjection \(k:J\to Z\) satisfying, separately for both transition classes,
+
+\[
+k[T_i(j,d)]=\overline T_i(k(j),d).
+\]
+
+Every abstract successor must be realizable from every corresponding concrete state, and every concrete successor must project to an abstract successor.
+
+This resembles a **surjective bounded morphism**, or functional bisimulation, of labelled transition systems.
+
+`f13` gives precisely the natural conditions needed to construct such a quotient:
+
+- Concrete states identified by \(k\) must have identical projected successor sets.
+- This must hold independently for both transition classes.
+- The two classes must remain distinguishable after projection.
+
+The otherwise isolated `f1` reinforces this reading. It expresses the factorization of an observable through a surjective abstraction:
+
+\[
+x_1\circ v=g\circ k.
+\]
+
+I would name it `DescendsAlong` or `ObservableFactorization`.
+
+## 3. The combined model
+
+The final structure is the best clue to the overall intended subject.
+
+| Identifier | Proposed name |
+|---|---|
+| `D6` | `DecisionProfile` |
+| `D7` | `DynamicChoiceSystem` |
+| `D7.p12` | `activeRequirements` or `stateObservable` |
+| `D7.p13` | `decisionProfile` |
+| `D7.p14` | `preservingTransitionsInvariant` |
+| `D7.f14` | `preferenceAt` |
+| `D7.f15` | `choiceAt` |
+
+`D7` describes a system in which each state carries:
+
+- A set of entities, properties, events, or requirements.
+- For every index \(p\), a preference preorder over a potentially different type \(N(p)\).
+- For every such index, a choice correspondence over that same type.
+- A classified transition structure whose second class preserves the state-associated set.
+
+A plausible interpretation of the type parameters is:
+
+| Type | Possible meaning |
+|---|---|
+| `Z` | System states |
+| `D` | Actions, inputs, or interventions |
+| `E` | Requirements, properties, or events |
+| `P` | Agents, decision problems, or perspectives |
+| `N p` | Alternatives available in decision domain \(p\) |
+| `J` | More detailed underlying states |
+
+The dependent type `N : P → Type*` is significant. It allows distinct decision-makers or decision problems to have genuinely different kinds of alternatives.
+
+## What I think the author may be studying
+
+**High confidence:** The mathematical subject combines abstract choice theory, preference relations, nondeterministic transition systems, and exact quotient constructions.
+
+**Moderate confidence:** The intended research question concerns how preferences, choices, and constraint satisfaction behave under changes of state and abstraction. The definitions look like foundations for representation, rationalizability, or preservation theorems.
+
+**More speculative:** A motivating application could be dynamic multi-agent decision theory, formal agency, normative systems, or decision-making under changing constraints. The distinction between transitions that preserve a set of properties and those that may alter it would fit any of these.
+
+There are important limits to what can be inferred. In particular, `D7` does not require:
+
+- Choices to be rationalized by their associated preferences.
+- Choices to satisfy the state-associated requirements.
+- Transitions to result from chosen alternatives.
+- Preserving transitions to preserve preferences or choices themselves.
+
+Those omissions suggest the author may intend to study these relationships as additional hypotheses or theorems.
+
+My preferred descriptive title for the file would be **“Choice, Preference, and Abstraction in Classified Transition Systems.”** It captures the identifiable mathematics without committing to an application that the definitions alone cannot establish.

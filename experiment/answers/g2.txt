@@ -1,0 +1,81 @@
+## Most likely interpretation
+
+These definitions describe **a preorder induced by an incidence structure**, where elements are compared according to which sets contain them.
+
+The underlying structure is naturally interpreted as a **hypergraph** or, equivalently, a family of subsets of a common ground set.
+
+## Proposed names
+
+| Original | Proposed name | Meaning |
+|---|---|---|
+| `Z1` | `Incidence` | Namespace for incidence-based constructions |
+| `N` | `Vertex` | Ground set of elements |
+| `E` | `Edge` | Type indexing subsets |
+| `Y` | `activeEdges` | Selected family of edges |
+| `K` | `vertices` | Vertices belonging to each edge |
+| `D2` | `Preorder` | Reflexive, transitive relation |
+| `p3` | `le` | Comparison relation |
+| `p4` | `refl` | Reflexivity |
+| `p5` | `trans` | Transitivity |
+| `f2` | `incidentEdges` | Selected edges containing a vertex |
+| `D2.f9` | `incidencePreorder` | Preorder induced by reverse inclusion of incident edges |
+
+## Structural evidence
+
+**1. `D2` is unambiguously a preorder.**
+
+Its three fields specify a binary relation, reflexivity, and transitivity. There is no requirement for antisymmetry or totality.
+
+**2. `f2` computes an incidence neighborhood.**
+
+Mathematically, it defines
+
+\[
+I_Y(n)=\{e\in Y\mid n\in K(e)\}.
+\]
+
+In hypergraph terminology, this is the star of vertex \(n\), restricted to the selected edges.
+
+**3. `f9` constructs a dominance relation.**
+
+The induced comparison is
+
+\[
+n\preceq o
+\quad\Longleftrightarrow\quad
+I_Y(o)\subseteq I_Y(n).
+\]
+
+Equivalently,
+
+\[
+n\preceq o
+\quad\Longleftrightarrow\quad
+\forall e\in Y,\;o\in K(e)\implies n\in K(e).
+\]
+
+Every selected edge containing \(o\) also contains \(n\). In that sense, \(n\) dominates \(o\).
+
+The reversed inclusion is particularly informative. It appears deliberate, including in the reversed argument order of the transitivity proof.
+
+**4. The absence of antisymmetry is natural.**
+
+Distinct vertices may belong to exactly the same selected edges. Such vertices are equivalent under the preorder, making them indistinguishable through the available incidence information.
+
+## Possible intended subjects
+
+| Interpretation | Confidence | Evidence |
+|---|---|---|
+| Incidence-induced preorder | Very high | Directly expressed by the definitions |
+| Hypergraph vertex domination | High | Arbitrary subsets, incidence stars, reverse inclusion |
+| Feature implication or dependency analysis | Moderate | Membership in one feature implies membership in another across all observations |
+| Finite topology or specialization orders | Moderate | Reverse inclusion of membership neighborhoods gives a specialization-type relation, subject to convention |
+| Formal concept analysis | Moderate | Comparing objects through containment of their attribute sets |
+
+The imports involving finite sets, powersets, cardinalities, sums, and comparability suggest that subsequent development may concern **finite combinatorics, counting, or extremal properties of these preorders**. That remains speculative because none of the displayed definitions requires finiteness.
+
+## Bottom line
+
+My best reconstruction of the central construction would be `Hypergraph.vertexDominationPreorder`.
+
+I am highly confident about the mathematical construction itself, reasonably confident about the hypergraph interpretation, and much less confident about the ultimate application or theorem these definitions are intended to support.

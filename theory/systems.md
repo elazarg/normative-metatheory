@@ -1,5 +1,9 @@
 # 1. Systems and their origins
 
+A club permits Friday filing. Would offering Thursday change that answer? This chapter separates the standards that apply, the ranking of acts, what is permitted, and who can change the rules.
+
+[Reading guide](README.md) · [Proof guide](../Normative/README.md) · [Next chapter](cases.md)
+
 ## A frame and four observations
 
 Fix situations $s,t\in S$, actors $a$, acts $X_a$ for each actor, and possible occurrences $s\xrightarrow e t$, written $t\in U(s,e)$. A situation can be a whole history. A label can specify who did what, in which office and to whom. Let $N$ consist of identified standards. Two standards can have the same content.
@@ -144,3 +148,7 @@ Suppose event $e$ represents an attempt at act $x$ intended to put the successor
 For example, a timely filing can register a claim whenever the office receives it, yet delivery may fail. With $U=\lbrace t,t'\rbrace$ and $T=Y=\lbrace t\rbrace$, the second condition holds and the third fails. The rule can prohibit the filing in either case. For a target concerning only the resulting state, drop the demand for recognition and test $\varnothing\ne U(s,e)\subseteq Y$.
 
 The [next chapter](cases.md) uses the second test for the effect of a ruling and asks separately whether the judge ought to issue it.
+
+---
+
+[Reading guide](README.md) · [Proof guide](../Normative/README.md) · [Next chapter](cases.md)

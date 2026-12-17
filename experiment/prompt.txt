@@ -1,0 +1,3 @@
+Read only Definitions.lean in the current directory. Do not inspect any other files, directory listings, history or external sources. Do not modify anything.
+
+What do these definitions describe? Infer their intended subject, propose meaningful names for the central objects, and explain which structural features support your interpretation. Distinguish confident conclusions from speculation.

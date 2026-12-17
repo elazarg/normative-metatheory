@@ -1,0 +1,183 @@
+My strongest interpretation is that these definitions describe **a theory of dynamic choice and preference, with an explicit notion of abstraction between systems**.
+
+The mathematical ingredients are recognizable from choice theory, order theory, and labelled transition systems. The intended application is less certain.
+
+## 1. Choice and preference theory
+
+This is the part I can identify with the highest confidence.
+
+| Identifier | Proposed name | Meaning |
+|---|---|---|
+| `D1` | `ChoiceCorrespondence` | Selects a subset of the available alternatives |
+| `p1` | `choose` | The selection function |
+| `p2` | `contractive` | Only available alternatives can be selected |
+| `D2` | `PreferencePreorder` | A reflexive, transitive preference relation |
+| `p3` | `weaklyPreferred` | Weak preference |
+| `f2` | `violations` | Active criteria an alternative fails |
+| `f3` | `greatestChoice` | Select alternatives related to every available alternative |
+| `f5` | `contractionConsistency` | Sen's property α |
+| `f6` | `expansionConsistency` | Generalized Sen's property γ |
+| `f7` | `greatestElements` | Select universally preferred alternatives |
+| `f8` | `maximalElements` | Select strictly undominated alternatives |
+| `f9` | `violationPreorder` | Rank alternatives by inclusion of their violation sets |
+
+### Why this interpretation is particularly strong
+
+`f5` and `f6` are distinctive axioms from rational choice theory.
+
+**Contraction consistency (`f5`)** says that an alternative chosen from a larger menu remains chosen when the menu shrinks, provided the alternative remains available.
+
+**Expansion consistency (`f6`)** says that an alternative chosen from every menu in a nonempty family is also chosen from their union.
+
+Together, these strongly suggest an interest in the **rationalizability of choice by binary relations**.
+
+The distinction between `f7` and `f8` is also deliberate and mathematically important. Writing \(x\succeq y\) for `p3 x y`, they select respectively
+
+\[
+G(S)=\{x\in S\mid \forall y\in S,\ x\succeq y\}
+\]
+
+and
+
+\[
+M(S)=\{x\in S\mid \nexists y\in S,\ y\succeq x
+\land \neg(x\succeq y)\}.
+\]
+
+The preorder need not be complete. Consequently, incomparable alternatives can both be maximal even when neither is greatest.
+
+That suggests incomplete preferences are a meaningful part of the intended theory.
+
+## 2. Preferences induced by criteria
+
+`f2` and `f9` provide a specific mechanism for constructing preferences.
+
+Suppose:
+
+- `N` is a type of alternatives.
+- `E` is a type of criteria, requirements, or norms.
+- `Y` is the set of currently active criteria.
+- `K e` is the set of alternatives satisfying criterion \(e\).
+
+Then `f2` computes
+
+\[
+V_Y(n)=\{e\in Y\mid n\notin K(e)\},
+\]
+
+and `f9` defines
+
+\[
+n\succeq o\quad\Longleftrightarrow\quad
+V_Y(n)\subseteq V_Y(o).
+\]
+
+An alternative is weakly preferred when it violates only criteria that the other alternative also violates.
+
+This is **qualitative, set-inclusion-based preference**. There are no numerical utilities, weights, or counts. Two alternatives violating different criteria may be incomparable.
+
+The mathematics is certain. Calling these criteria *norms*, *obligations*, *objectives*, or *pieces of evidence* remains interpretive.
+
+## 3. A transition system with two kinds of change
+
+The next group describes a nondeterministic labelled transition system whose transitions are partitioned into two classes.
+
+| Identifier | Proposed name |
+|---|---|
+| `D3` | `TransitionRelation` |
+| `D4` | `SplitTransitionSystem` |
+| `p6` | `revisionTransitions` |
+| `p7` | `preservingTransitions` |
+| `p8` | `disjointTransitions` |
+| `f10` | `underlyingTransitions` |
+| `f11` | `classifyTransitions` |
+| `f12` | `invariantOnPreservingTransitions` |
+| `D5` | `SurjectiveTransitionMorphism` |
+| `f13` | `quotientCompatibility` |
+
+Here `Z` represents states and `D` represents actions, events, or transition labels.
+
+The revealing definition is `f12`. It requires every transition of the second kind to preserve some observable \(C\):
+
+\[
+z\xrightarrow[d]{\,p7\,}q\implies C(q)=C(z).
+\]
+
+This makes `preservingTransitions` a well-supported name. The name `revisionTransitions` is more speculative, since nothing requires transitions in `p6` to actually change \(C\).
+
+### Abstraction and quotients
+
+`D5` requires a surjective map between state spaces that preserves the exact images of both classes of successor sets.
+
+This is stronger than merely mapping transitions to transitions. Every abstract successor must be represented by a concrete successor of each corresponding concrete state.
+
+`f13` expresses the corresponding compatibility conditions for forming a quotient:
+
+- States identified by the abstraction have identical projected successor sets for each transition class.
+- The two transition classes remain distinguishable after projection.
+
+This looks very much like an interest in **behaviour-preserving abstraction**, closely related to bounded morphisms and bisimulation quotients.
+
+The standalone `f1` fits this theme as well. I would call it `ObservableDescends` or `SurjectiveFactorization`, since it asserts that an observable factors through a surjective abstraction map.
+
+## 4. The combined model
+
+The final structure is the best evidence for the intended overall subject.
+
+| Identifier | Proposed name |
+|---|---|
+| `D6` | `PreferenceChoiceProfile` |
+| `D7` | `DynamicChoiceModel` |
+| `p12` | `activeCriteria` |
+| `p13` | `profile` |
+| `p14` | `criteriaPreserved` |
+| `f14` | `preferenceAt` |
+| `f15` | `choiceAt` |
+
+I would interpret the type parameters as follows.
+
+| Type | Likely meaning |
+|---|---|
+| `Z` | States or contexts |
+| `D` | Actions or events |
+| `E` | Criteria, norms, or commitments |
+| `P` | Agents or decision problems |
+| `N p` | Alternatives available in problem \(p\) |
+| `J` | Concrete states before abstraction |
+
+At every state, the model carries:
+
+- A set of active criteria.
+- A preference preorder for each decision problem.
+- A choice correspondence for each decision problem.
+- Two classes of possible transitions, one guaranteed to preserve the active criteria.
+
+The dependent type `N : P → Type*` allows different agents or decision problems to have entirely different spaces of alternatives.
+
+## 5. What I think the intended subject is
+
+My best guess is **a formal theory of how choices and preferences evolve under changing normative or informational contexts, and when such systems admit faithful abstraction**.
+
+A more specifically normative interpretation is plausible. The active set could represent obligations, the alternatives could represent possible actions or outcomes, and the violation preorder could represent comparative compliance. The two transition classes could distinguish changes to the normative context from ordinary evolution within it.
+
+An epistemic interpretation is also plausible, with active evidence or commitments inducing preferences over possibilities.
+
+There are important limits to either reading. `D7` does **not** require that:
+
+- Preferences are generated by `f9`.
+- Choices agree with either `f7` or `f8`.
+- Choices satisfy `f5` or `f6`.
+- Preserving transitions preserve preferences or choices.
+- Revision transitions change the active criteria.
+
+These omissions suggest that the file defines a general framework in which such relationships can subsequently be stated as hypotheses, characterized, or proved.
+
+**Confidence summary**
+
+- **Very high:** Abstract choice theory, rationalizability axioms, incomplete preferences, and greatest versus maximal selection.
+- **Very high:** Partitioned labelled transition systems and quotient-compatible abstraction.
+- **High:** A unified framework for state-dependent preference and choice.
+- **Moderate:** A theory of norm-guided decision-making or context-dependent rationality.
+- **Low:** Any particular philosophical, economic, legal, or AI application.
+
+If I had to give the whole namespace one descriptive name, I would choose `DynamicChoiceTheory`.

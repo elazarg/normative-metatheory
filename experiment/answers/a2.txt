@@ -1,0 +1,188 @@
+## Overall interpretation
+
+These definitions appear to describe **a formal theory of choice under constraints, embedded in a state-transition system, with a notion of abstraction between systems**.
+
+There are three closely connected mathematical components.
+
+1. **Choice theory** — selecting alternatives from a feasible set using preferences or constraints.
+2. **Transition systems** — distinguishing two kinds of transitions, one of which preserves a distinguished property of the state.
+3. **Abstraction** — determining when a more detailed system can be faithfully represented by a simpler one.
+
+The final structure combines these into a state-dependent family of preference and choice models.
+
+## 1. Choice and preference theory
+
+This is the component whose interpretation I am most confident about.
+
+| Original | Proposed name | Meaning |
+|---|---|---|
+| `D1` | `ChoiceRule` | Selects a subset of any offered set |
+| `D1.p1` | `choose` | The selection function |
+| `D1.p2` | `choose_subset` | Selected alternatives must be available |
+| `D2` | `PreferencePreorder` | A reflexive, transitive comparison relation |
+| `D2.p3` | `weaklyPreferred` | Weak preference or comparative goodness |
+| `f2` | `violations` | Active constraints violated by an alternative |
+| `f3` | `choiceFromRelation` | Selects alternatives related to every available alternative |
+| `f4` | `compliantChoice` | Selects alternatives violating no active constraint |
+| `f5` | `contractionConsistency` | Choice survives restriction of the menu |
+| `f6` | `expansionConsistency` | Common choices survive unions of menus |
+| `f7` | `greatestChoice` | Selects globally best alternatives |
+| `f8` | `maximalChoice` | Selects undominated alternatives |
+| `f9` | `violationPreorder` | Prefers alternatives with fewer violations by inclusion |
+
+### The strongest evidence
+
+`f5` and `f6` are recognizable axioms from mathematical choice theory.
+
+- `f5` is **Sen's condition α** (contraction consistency).
+- `f6` is an arbitrary-family version of **Sen's condition γ** (expansion consistency).
+
+These are characteristic of the study of rationalizability of choice functions by binary relations.
+
+The distinction between `f7` and `f8` is also particularly informative. Writing \(x\succeq y\) for `M.p3 x y`, they define
+
+\[
+C_{\mathrm{best}}(S)
+=\{x\in S:\forall y\in S,\ x\succeq y\}
+\]
+
+and
+
+\[
+C_{\mathrm{max}}(S)
+=\{x\in S:\nexists y\in S,\ y\succ x\}.
+\]
+
+These differ when preferences are incomplete. The deliberate inclusion of both suggests that **incomparability is important to the intended theory**.
+
+### Constraints and violations
+
+The parameters of `f2` admit a natural interpretation.
+
+- `N` — alternatives
+- `E` — constraints, requirements or norms
+- `Y` — currently active constraints
+- `K e` — alternatives satisfying constraint \(e\)
+
+Then
+
+\[
+V_Y(n)=\{e\in Y:n\notin K(e)\}.
+\]
+
+`f4` implements strict compliance, while `f9` induces the preference
+
+\[
+n\succeq o\quad\Longleftrightarrow\quad V_Y(n)\subseteq V_Y(o).
+\]
+
+This is **qualitative constraint optimization**. Violations are compared by inclusion, with no numerical weights or ranking of individual constraints.
+
+For instance, an alternative violating only constraint A and one violating only constraint B are incomparable. Both are preferred to an alternative violating A and B.
+
+## 2. Classified transition systems
+
+| Original | Proposed name | Meaning |
+|---|---|---|
+| `D3` | `TransitionRelation` | Nondeterministic successors indexed by state and action |
+| `D4` | `ClassifiedTransitionSystem` | A transition system with two disjoint classes of successors |
+| `p6` | `distinguishedSuccessors` | First class of transitions |
+| `p7` | `preservingSuccessors` | Second class of transitions |
+| `p8` | `disjointSuccessors` | No successor belongs to both classes for the same state and action |
+| `f10` | `allSuccessors` | Forgets the classification |
+| `f11` | `classifyTransitions` | Splits transitions according to a predicate |
+| `f12` | `preservesObservable` | The second class preserves a state observable |
+| `D5` | `TransitionQuotient` | A surjective abstraction preserving both transition classes exactly |
+| `f13` | `quotientCompatible` | Conditions allowing the classification to descend to an abstract system |
+
+Here `Z` is naturally a state space and `D` an action, decision, event or transition label.
+
+The important asymmetry comes from `f12`:
+
+\[
+q\in F.p7(z,d)\implies C(q)=C(z).
+\]
+
+The second class of transitions must preserve some observable `C`. The first class is unrestricted.
+
+A plausible semantic naming would therefore be `potentiallyChanging` and `preserving`. Calling the first class `changing` would be too strong, since the definitions allow it to preserve `C` as well.
+
+### Abstraction is a substantial part of the design
+
+`D5` requires a surjection \(k:J\to Z\) satisfying, for each transition class,
+
+\[
+k[T_i(j,d)]=T'_i(k(j),d).
+\]
+
+This resembles a **surjective bounded morphism**, or an exact quotient of a labelled transition system. The equality provides both forward preservation and the ability to lift abstract transitions.
+
+`f13` expresses the corresponding compatibility conditions on the detailed system alone.
+
+- Detailed states identified by `k` must have identical abstract successor sets for each class.
+- The two classes must remain disjoint after abstraction.
+
+The otherwise isolated `f1` fits this theme too. It says that an observable computed on detailed states descends through a surjective abstraction:
+
+\[
+x_1\circ v=g\circ k.
+\]
+
+I would name it `IsObservableAbstraction`.
+
+## 3. The combined model
+
+The last definitions reveal how these pieces are intended to fit together.
+
+| Original | Proposed name |
+|---|---|
+| `D6` | `PreferenceChoiceProfile` |
+| `D7` | `DynamicChoiceModel` |
+| `p12` | `activeConstraints` |
+| `p13` | `localProfile` |
+| `p14` | `preservingTransitionsKeepConstraints` |
+| `f14` | `preferenceAt` |
+| `f15` | `choiceAt` |
+
+Each state \(z\) carries:
+
+- A set of active requirements \(Y_z\subseteq E\).
+- For every index \(p\), a preference preorder over \(N(p)\).
+- For every index \(p\), a choice rule over \(N(p)\).
+- Two classes of possible transitions for each action.
+
+The second transition class preserves the active requirements.
+
+The dependent type `N : P → Type*` is significant. Different indices can have genuinely different spaces of alternatives. This would accommodate different agents, decision problems, roles or contexts.
+
+## 4. What is the intended subject?
+
+My strongest substantive guess is **a theory of dynamic normative or constrained decision-making, with formal representation and abstraction results**.
+
+Several more specific readings are plausible.
+
+| Interpretation | Supporting evidence | Confidence |
+|---|---|---|
+| Abstract choice theory and rationalizability | Conditions α and γ, relational choice, greatest versus maximal elements | Very high |
+| Constraint-based preference formation | Explicit violation sets and inclusion preorder | Very high |
+| Behaviour-preserving abstraction | Surjections, factorization and exact successor images | Very high |
+| Dynamic normative systems | State-dependent requirements and transitions preserving them | Moderate |
+| Multi-agent decision theory | Indexed families of heterogeneous preference and choice structures | Moderate |
+| Legal reasoning, ethics, institutional rules or AI alignment | Compatible with the mathematical architecture | Speculative |
+
+A particularly natural reading is that some events can revise the governing norms, while ordinary events leave those norms intact. Agents or decision problems then have state-dependent preferences and choices, potentially induced by those norms.
+
+## 5. What the definitions leave open
+
+Several omissions are important for interpreting the intended theory accurately.
+
+- Choice rules may return the empty set, even on nonempty menus.
+- Preferences need not be complete.
+- The preference and choice components of `D6` are independent. No rationalizability condition connects them yet.
+- The active requirements in `D7` are not yet required to generate its preferences or choices through `f4` or `f9`.
+- Preserving transitions need not preserve preferences or choices themselves.
+- There is no utility, probability, strategy, equilibrium or explicit temporal objective.
+
+These suggest a deliberately general foundation in which later theorems might characterize when the different components agree, and when those relationships survive abstraction.
+
+**My proposed name for the overall namespace would be `DynamicChoiceTheory`, or `DynamicNormativeChoice` if the requirements are indeed intended as norms.** The mathematical identification is considerably more certain than the application domain.

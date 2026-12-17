@@ -1,8 +1,10 @@
 # Research notes
 
-The [current account](../README.md) gives one argument in four chapters. These notes investigate which parts of it depend on the choices made there. They include alternative models, proofs of supporting results and examples that separate competing definitions. Superseded drafts belong in Git history.
+The [current account](../README.md) gives one argument in four chapters. These notes investigate which parts of it depend on the choices made there. They include alternative models, proofs of supporting results and examples that separate competing definitions.
 
 For a comparison, first fix the frame, then specify what two models must agree on and which interventions are allowed. A ranking, for example, can be an input to a theory or a hidden explanation of its choices. The [projection table](expressiveness.md#what-survives-projection) tracks the difference. The [literature guide](sources.md) separates the mathematical claims from their philosophical motivations.
+
+[First reading](../theory/README.md) · [References by question](../REFERENCES.md) · [Proof guide](../Normative/README.md) · [Discuss a model](https://github.com/elazarg/normative-metatheory/discussions)
 
 ## Systems and their origins
 

@@ -1,5 +1,9 @@
 # 3. What conduct reveals about claims
 
+Think of two promises to supply a bus. If we cancel one and still need a bus, what have we learned? The answer depends on which promises a cancellation can reach and whether one bus can discharge two duties.
+
+[Reading guide](README.md) · [Proof guide](../Normative/README.md) · [Previous chapter](cases.md) · [Next chapter](realization.md)
+
 Two records each give rise to one obligation. Do they give rise to the **same** obligation? An amount alone rarely settles identity. We first show what can be learned by observing releases. We then bound the remaining ambiguity by comparing records.
 
 ## Observations and assumptions
@@ -93,3 +97,7 @@ Apply the criterion separately to each release profile. Claims in different prof
 The [next chapter](realization.md) asks what a representation must preserve when we also care about recognition of the releases or a policy for the debtor.
 
 [Research notes on identification](../research/identification.md) give the connection to order polytopes and difference constraints, the case of untested records, and the limits of combining pairwise bounds.
+
+---
+
+[Reading guide](README.md) · [Proof guide](../Normative/README.md) · [Previous chapter](cases.md) · [Next chapter](realization.md)
