@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Data.Set.Lattice.Bounded
+public import Mathlib.Logic.Relation
 
 /-! Value and choice on a single actor's menus, with no finiteness assumption. -/
 
@@ -10,13 +11,18 @@ namespace Normative
 
 /-- A menu may have no permissible option. -/
 @[ext] structure Guidance (X : Type*) where
+  /-- The permissible acts on each menu. -/
   choose : Set X → Set X
+  /-- Only offered acts may be selected. -/
   subset : ∀ M, choose M ⊆ M
 
 /-- A preorder with `ge x y` read as “x is at least as good as y”. -/
 @[ext] structure Ranking (X : Type*) where
+  /-- The weak preference relation, with the better act on the left. -/
   ge : X → X → Prop
+  /-- Every act is at least as good as itself. -/
   refl (x : X) : ge x x
+  /-- Weak preference is transitive. -/
   trans {x y z : X} : ge x y → ge y z → ge x z
 
 variable {X N : Type*}
@@ -32,6 +38,7 @@ def pairwise (passes : X → X → Prop) : Guidance X where
   choose M := {x | x ∈ M ∧ ∀ y ∈ M, passes x y}
   subset _ _ h := h.1
 
+/-- Permit exactly the offered acts that violate no live standard. -/
 def compliance (F : Set N) (P : N → Set X) : Guidance X where
   choose M := {x | x ∈ M ∧ violated F P x = ∅}
   subset _ _ h := h.1
@@ -57,10 +64,7 @@ def Expands (C : Guidance X) : Prop :=
 /-- Reconstruct the rule by testing each pair, including the singleton when `x = y`. -/
 theorem eq_pairwise {C : Guidance X} (hc : C.Contracts) (he : C.Expands) :
     C = pairwise (fun x y => x ∈ C.choose {x, y}) := by
-  apply Guidance.ext
-  funext M
-  apply Set.ext
-  intro x
+  ext M x
   constructor
   · intro h
     have hx := C.subset M h
@@ -96,12 +100,12 @@ def survives (C : Guidance X) (x y : X) : Prop := x ∈ C.choose {x, y}
 
 theorem survives_pairwise {r : X → X → Prop} (hr : ∀ x, r x x) (x y : X) :
     (pairwise r).survives x y ↔ r x y := by
-  change (x ∈ ({x, y} : Set X) ∧ ∀ z ∈ ({x, y} : Set X), r x z) ↔ _
-  simp [hr x]
+  simp [survives, pairwise, hr]
 
 theorem mem_iff_survives (hc : C.Contracts) (he : C.Expands) (M : Set X) (x : X) :
     x ∈ C.choose M ↔ x ∈ M ∧ ∀ y ∈ M, C.survives x y := by
-  exact Set.ext_iff.mp (congrArg (fun D => D.choose M) (eq_pairwise hc he)) x
+  conv_lhs => rw [eq_pairwise hc he]
+  rfl
 
 /-- Restricting the offers first can only add to the result of screening
 the original choices for permission. -/
@@ -144,11 +148,9 @@ theorem screen_eq_restrict_iff_closed (hc : C.Contracts) (he : C.Expands) (P : S
     (∀ M, C.choose M ∩ P = C.choose (M ∩ P)) ↔
       ∀ x ∈ P, ∀ y, C.disqualifiedBy x y → y ∈ P := by
   rw [screen_eq_restrict_iff hc he]
-  constructor
-  · intro h x hx y d
-    exact Classical.byContradiction fun hy => d.2 (h x hx d.1 y hy)
-  · intro h x hx eligible y hy
-    exact Classical.byContradiction fun bad => hy (h x hx y ⟨eligible, bad⟩)
+  simp only [disqualifiedBy, and_imp]
+  exact forall_congr' fun x ↦ forall_congr' fun hx ↦
+    ⟨fun h y e ↦ not_imp_comm.mp (h e y), fun h e y ↦ not_imp_comm.mp (h y e)⟩
 
 /-- Even without the pairwise assumptions, order never matters for any
 permission set exactly when choice itself is a fixed constraint. -/
@@ -204,6 +206,26 @@ end Guidance
 
 namespace Ranking
 
+/-- Strict preference, including when the preorder leaves other pairs incomparable. -/
+def Strict (R : Ranking X) (x y : X) : Prop := R.ge x y ∧ ¬ R.ge y x
+
+theorem Strict.trans {R : Ranking X} {x y z : X} (h : R.Strict x y) (k : R.Strict y z) :
+    R.Strict x z :=
+  ⟨R.trans h.1 k.1, fun hzx => h.2 (R.trans k.1 hzx)⟩
+
+/-- Add ties on the diagonal of a transitive relation. -/
+def ofTransitive (r : X → X → Prop) [IsTrans X r] : Ranking X where
+  ge := Relation.ReflGen r
+  refl _ := .refl
+  trans := IsTrans.trans _ _ _
+
+theorem strict_ofTransitive {r : X → X → Prop} [IsTrans X r]
+    (irr : ∀ x, ¬ r x x) (x y : X) :
+    (ofTransitive r).Strict x y ↔ r x y := by
+  simp only [Strict, ofTransitive, Relation.reflGen_iff]
+  grind [isTrans_def]
+
+/-- Acts at least as good as every act on the menu. -/
 def greatest (R : Ranking X) : Guidance X :=
   Guidance.pairwise R.ge
 
@@ -211,6 +233,7 @@ def greatest (R : Ranking X) : Guidance X :=
 def maximal (R : Ranking X) : Guidance X :=
   Guidance.pairwise fun x y => R.ge y x → R.ge x y
 
+/-- Prefer acts whose sets of violated live standards are smaller under inclusion. -/
 def violations (F : Set N) (P : N → Set X) : Ranking X where
   ge x y := violated F P x ⊆ violated F P y
   refl _ := Set.Subset.rfl
@@ -219,18 +242,13 @@ def violations (F : Set N) (P : N → Set X) : Ranking X where
 /-- Reversing inclusion of the satisfied sets gives exactly the same order. -/
 theorem violations_ge_iff (F : Set N) (P : N → Set X) (x y : X) :
     (violations F P).ge x y ↔ {n ∈ F | y ∈ P n} ⊆ {n ∈ F | x ∈ P n} := by
-  constructor
-  · rintro h n ⟨hn, hy⟩
-    exact ⟨hn, Classical.byContradiction fun hx ↦ (h (a := n) ⟨hn, hx⟩).2 hy⟩
-  · rintro h n ⟨hn, hx⟩
-    exact ⟨hn, fun hy ↦ hx (h (a := n) ⟨hn, hy⟩).2⟩
+  simp only [violations, violated, Set.subset_def, Set.mem_ofPred_eq]
+  grind
 
 /-- One standard per act represents every preorder, including incomparabilities. -/
 theorem violations_principal (R : Ranking X) :
     violations Set.univ (fun z => {x | R.ge x z}) = R := by
-  apply Ranking.ext
-  funext x y
-  apply propext
+  ext x y
   rw [violations_ge_iff]
   exact ⟨fun h ↦ (h (a := y) ⟨Set.mem_univ _, R.refl y⟩).2,
     fun hxy _ hz ↦ ⟨hz.1, R.trans hxy hz.2⟩⟩
@@ -240,19 +258,12 @@ theorem maximal_violations_eq_compliance (F : Set N) (P : N → Set X) (M : Set 
     (feasible : ((Guidance.compliance F P).choose M).Nonempty) :
     (violations F P).maximal.choose M = (Guidance.compliance F P).choose M := by
   obtain ⟨z, hz, he⟩ := feasible
-  have best {x : X} (hx : violated F P x = ∅) (y : X) : (violations F P).ge x y := by
-    change violated F P x ⊆ violated F P y
-    rw [hx]
-    exact Set.empty_subset _
-  apply Set.ext
-  intro x
-  constructor
-  · rintro ⟨hx, h⟩
-    have hsub : violated F P x ⊆ violated F P z := h z hz (best he x)
-    rw [he] at hsub
-    exact ⟨hx, Set.subset_empty_iff.mp hsub⟩
-  · rintro ⟨hx, h⟩
-    exact ⟨hx, fun y _ _ => best h y⟩
+  have best : ∀ y, (violations F P).ge z y := fun _ ↦ he.subset.trans (Set.empty_subset _)
+  ext x
+  simp only [maximal, Guidance.pairwise, violations, Guidance.compliance, Set.mem_ofPred_eq]
+  exact and_congr_right fun _ ↦
+    ⟨fun h ↦ Set.subset_empty_iff.mp ((h z hz (best x)).trans he.subset),
+     fun hx _ _ _ ↦ hx.subset.trans (Set.empty_subset _)⟩
 
 end Ranking
 
@@ -286,33 +297,17 @@ theorem maximal_iff (hc : C.Contracts) (he : C.Expands) (hs : ∀ x, C.survives 
   constructor
   · rintro ⟨R, h⟩ x y z
     rw [← h, not_survives_maximal, not_survives_maximal, not_survives_maximal]
-    rintro ⟨hyx, bad⟩ ⟨hzy, _⟩
-    exact ⟨R.trans hzy hyx, fun hxz => bad (R.trans hxz hzy)⟩
+    exact fun hyx hzy ↦ Ranking.Strict.trans hzy hyx
   · intro tr
-    let R : Ranking X :=
-      { ge := fun x y => x = y ∨ ¬ C.survives y x
-        refl := fun _ => .inl rfl
-        trans := by
-          rintro x y z (rfl | h) k
-          · exact k
-          rcases k with rfl | k
-          · exact .inr h
-          · exact .inr (tr _ _ _ k h) }
+    let r := fun x y ↦ ¬ C.survives y x
+    have : IsTrans X r := ⟨fun _ _ _ h k ↦ tr _ _ _ k h⟩
+    have irr (x) : ¬ r x x := fun h ↦ h (hs x)
+    let R := Ranking.ofTransitive r
     have comp (x y) : (R.ge y x → R.ge x y) ↔ C.survives x y := by
-      constructor
-      · intro h
-        by_contra bad
-        rcases h (.inr bad) with e | k
-        · subst y; exact bad (hs x)
-        · exact tr x y x bad k (hs x)
-      · rintro h (e | k)
-        · exact .inl e.symm
-        · exact (k h).elim
-    refine ⟨R, ?_⟩
-    calc
-      R.maximal = pairwise C.survives :=
-        congrArg pairwise (funext fun x => funext fun y => propext (comp x y))
-      _ = C := (eq_pairwise hc he).symm
+      rw [← not_iff_not, not_imp]
+      exact Ranking.strict_ofTransitive irr y x
+    exact ⟨R, (congrArg pairwise (funext fun x ↦ funext fun y ↦ propext (comp x y))).trans
+      (eq_pairwise hc he).symm⟩
 
 end Guidance
 end Normative

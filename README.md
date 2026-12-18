@@ -36,9 +36,9 @@ A second restriction arises when the same standards also determine the ranking. 
 
 We use Lean, a proof assistant, to formalize selected ideas from the literature and check what follows when we combine them.
 
-- **Preference.** [Van Benthem, Grossi and Liu](https://doi.org/10.1111/theo.12028) compare alternatives by the properties they satisfy. Our [Lean definition](Normative/Guidance.lean#L214-L226) compares acts by the standards they meet. If each act meets a standard the other misses, the two are incomparable.
-- **Permission.** [Hansson](https://doi.org/10.1023/A:1004233913104) calls the principle that permission extends to every equally good or better act *positivity*. The [Lean proof of the converse](Normative/Scheme.lean#L117-L129) combines positivity with independence of the menu.
-- **Power.** [Jones and Sergot](https://www.doc.ic.ac.uk/~mjs/publications/InstitPower.pdf) distinguish an official's power to change another person's obligations from permission to exercise that power. In a [worked example in Lean](Normative/Examples.lean#L70-L80), a judge's ruling is forbidden, yet it settles the issue and creates a duty.
+- **Preference.** [Van Benthem, Grossi and Liu](https://doi.org/10.1111/theo.12028) compare alternatives by the properties they satisfy. Our [Lean definition](Normative/Guidance.lean#L236-L246) compares acts by the standards they meet. If each act meets a standard the other misses, the two are incomparable.
+- **Permission.** [Hansson](https://doi.org/10.1023/A:1004233913104) calls the principle that permission extends to every equally good or better act *positivity*. The [Lean proof of the converse](Normative/Scheme.lean#L124-L136) combines positivity with independence of the menu.
+- **Power.** [Jones and Sergot](https://www.doc.ic.ac.uk/~mjs/publications/InstitPower.pdf) distinguish an official's power to change another person's obligations from permission to exercise that power. In a [worked example in Lean](Normative/Examples.lean#L74-L84), a judge's ruling is forbidden, yet it settles the issue and creates a duty.
 
 The [discussion of Horton's rescue problem](research/ethics.md#the-cost-of-a-rescue) shows how much turns on the meaning of “better” when saving lives comes at great personal cost.
 

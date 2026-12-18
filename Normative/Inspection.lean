@@ -17,6 +17,7 @@ variable {I J Z : Type} (M : I → J → Prop)
 inspection result. Initially there is no filing and no duty. -/
 abbrev State (I : Type) := Set Bool × (I ⊕ Set Bool)
 
+/-- The duties reported by the current state, empty while a filing is pending. -/
 def output (q : State I) : Set Bool :=
   match q.2 with
   | .inl _ => ∅
@@ -72,11 +73,16 @@ theorem necessary {N : Type} {c : Charter (I ⊕ J) N} {g : N} {f d : Bool → N
         ⟨(ok i j).1, (ok i j).2 (inspection_revealed M univ i j)⟩)
   exact eq.symm ▸ cover
 
+/-- The permanent token, optional founders, visible duties and hidden standards. -/
 abbrev Token (Z : Type) := Unit ⊕ Bool ⊕ Bool ⊕ Z
 
+/-- The standing grant for inspection. -/
 def permanent : Token Z := .inl ()
+/-- A founder, with `false` for filing and `true` for substantive eligibility. -/
 def founder (p : Bool) : Token Z := .inr (.inl p)
+/-- A duty to log the inspection or to act on its result. -/
 def duty (y : Bool) : Token Z := .inr (.inr (.inl y))
+/-- An unobserved standard representing one rectangle in the cover. -/
 def silent (z : Z) : Token Z := .inr (.inr (.inr z))
 
 variable (a : I → Set Z) (b : Z → Set J)
@@ -94,6 +100,7 @@ def charter : Charter (I ⊕ J) (Token Z) where
         ((y = false ∧ n = permanent) ∨ (y = true ∧ ∃ z, n = silent z ∧ j ∈ b z))
     | .inr (.inr (.inr z)) => ∃ i, e = .inl i ∧ n = founder true ∧ z ∈ a i}
 
+/-- The stock representing a table state in the constructed charter. -/
 def encode (q : State I) : Set (Token Z) :=
   {n | match n with
     | .inl _ => True
@@ -122,8 +129,7 @@ private theorem step (cover : ∀ i j, M i j ↔ ∃ z ∈ a i, j ∈ b z) (q : 
         Sum.exists, cover]
     · cases p <;> simp
     · cases y <;> simp
-      exact ⟨fun ⟨z, ⟨ht, i, hi, hz⟩, hj⟩ ↦ ⟨ht, i, hi, z, hz, hj⟩,
-        fun ⟨ht, i, hi, z, hz, hj⟩ ↦ ⟨z, ⟨ht, i, hi, hz⟩, hj⟩⟩
+      grind
 
 /-- This realizes the entire table, including arbitrary repetitions
 and unsuccessful filings on the other bases. -/

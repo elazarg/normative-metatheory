@@ -25,27 +25,39 @@ variable {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- A whole table is a sum of n legal patterns with repetition. -/
 inductive Whole (legal : (I → ℤ) → Prop) : ℕ → (I → ℤ) → Prop where
+  /-- The empty sum has zero total and zero counts. -/
   | zero : Whole legal 0 0
+  /-- Adding a legal column increases the total by one. -/
   | add {n b a} : Whole legal n b → legal a → Whole legal (n + 1) (b + a)
 
+/-- The weighted sum of a single coordinate equals the recorded integer. -/
 def Count (w : X → K) (a : X → ℤ) (r : ℤ) : Prop := ∑ x, w x * a x = (r : K)
 
+/-- A weighted family of legal columns reproducing the total and each observed count. -/
 structure Mixture (legal : (I → ℤ) → Prop) (n : ℕ) (b : I → ℤ)
     (w : X → K) (p : X → I → ℤ) : Prop where
+  /-- Each column is legal, including those of zero weight. -/
   allowed : ∀ x, legal (p x)
+  /-- Weights cannot cancel by taking negative values. -/
   nonneg : ∀ x, 0 ≤ w x
+  /-- The weights sum to the number of claims. -/
   total : ∑ x, w x = (n : K)
+  /-- The columns reproduce each prescribed coordinate. -/
   counts : ∀ i, Count w (fun x ↦ p x i) (b i)
 
-def Fractional (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+/-- Some finite mixture over `K` realizes the table. -/
+def Fractional (K : Type) [Field K] [LinearOrder K]
     (legal : (I → ℤ) → Prop) (n : ℕ) (b : I → ℤ) : Prop :=
   ∃ (X : Type) (_ : Fintype X) (w : X → K) (p : X → I → ℤ), Mixture legal n b w p
 
-def Rounds (K : Type) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+/-- Every fractionally feasible table of total `n` admits a whole realization. -/
+def Rounds (K : Type) [Field K] [LinearOrder K]
     (legal : (I → ℤ) → Prop) (n : ℕ) : Prop :=
   ∀ b, Fractional K legal n b → Whole legal n b
 
+/-- An integer equal to zero or one. -/
 def Bit (a : ℤ) := 0 ≤ a ∧ a ≤ 1
+/-- All coordinates of all legal columns are bits. -/
 def Binary (legal : (I → ℤ) → Prop) := ∀ a, legal a → ∀ i, Bit (a i)
 
 namespace Count
@@ -94,18 +106,15 @@ end Count
 theorem Mixture.positive (h : Mixture legal n b w p) (hn : 0 < n) : ∃ u, 0 < w u := by
   obtain ⟨u, _, hu⟩ := exists_ne_zero_of_sum_ne_zero
     (show ∑ x, w x ≠ 0 by rw [h.total]; exact_mod_cast hn.ne')
-  exact ⟨u, lt_of_le_of_ne (h.nonneg u) hu.symm⟩
+  exact ⟨u, (h.nonneg u).lt_of_ne hu.symm⟩
 
 theorem zero_rounds : Rounds K legal 0 := by
   rintro b ⟨X, _, w, p, h⟩
-  have eq : ∀ x, w x = 0 := by
-    intro x
-    have le := single_le_sum (f := w) (fun i _ ↦ h.nonneg i) (mem_univ x)
-    rw [h.total, Nat.cast_zero] at le
-    exact le.antisymm (h.nonneg x)
+  have eq := (sum_eq_zero_iff_of_nonneg (fun i _ ↦ h.nonneg i)).mp
+    (h.total.trans Nat.cast_zero)
   have hb : b = 0 := by
     funext i
-    simpa [Count, eq, eq_comm] using h.counts i
+    simpa [Count, fun x ↦ eq x (mem_univ x), eq_comm] using h.counts i
   rw [hb]
   exact .zero
 
@@ -121,10 +130,9 @@ theorem one_rounds (binary : Binary legal) : Rounds K legal 1 := by
   exact .add .zero (h.allowed _)
 
 /-- Normalize, apply Carathéodory and scale back. -/
-theorem sparse [Fintype I] (h : Fractional K legal n b) (hn : 0 < n) :
+theorem Fractional.exists_affineIndependent (h : Fractional K legal n b) (hn : 0 < n) :
     ∃ (X : Type) (_ : Fintype X) (w : X → K) (p : X → I → ℤ),
-      Mixture legal n b w p ∧ AffineIndependent K (fun x i ↦ (p x i : K)) ∧
-      Fintype.card X ≤ Fintype.card I + 1 := by
+      Mixture legal n b w p ∧ AffineIndependent K (fun x i ↦ (p x i : K)) := by
   obtain ⟨Y, _, v, a, h⟩ := h
   have pos : 0 < (n : K) := by exact_mod_cast hn
   let col := fun y i ↦ (a y i : K)
@@ -140,7 +148,7 @@ theorem sparse [Fintype I] (h : Fractional K legal n b) (hn : 0 < n) :
       rw [show ∑ y, v y * (a y i : K) = _ from h.counts i]
   obtain ⟨X, _, z, w, hz, ind, hw, sum, eq⟩ := eq_pos_convex_span_of_mem_convexHull hull
   choose f hf using fun x ↦ hz (Set.mem_range_self x)
-  refine ⟨X, inferInstance, fun x ↦ w x * n, fun x ↦ a (f x), ?_, ?_, ?_⟩
+  refine ⟨X, inferInstance, fun x ↦ w x * n, fun x ↦ a (f x), ?_, ?_⟩
   · refine ⟨fun _ ↦ h.allowed _, fun x ↦ mul_nonneg (hw x).le pos.le, ?_, ?_⟩
     · rw [← sum_mul, sum, one_mul]
     · intro i
@@ -153,12 +161,16 @@ theorem sparse [Fintype I] (h : Fractional K legal n b) (hn : 0 < n) :
       apply sum_congr rfl
       intro x _
       rw [← hf x, mul_right_comm]
-  · have eqz : (fun x i ↦ (a (f x) i : K)) = z := funext hf
-    rw [eqz]
-    exact ind
-  · have le := ind.card_le_finrank_succ
-    exact le.trans (Nat.add_le_add_right ((Submodule.finrank_le _).trans
-      (Module.finrank_pi K).le) _)
+  · rwa [show (fun x i ↦ (a (f x) i : K)) = z from funext hf]
+
+/-- A finite coordinate set bounds the number of columns needed. -/
+theorem sparse [Fintype I] (h : Fractional K legal n b) (hn : 0 < n) :
+    ∃ (X : Type) (_ : Fintype X) (w : X → K) (p : X → I → ℤ),
+      Mixture legal n b w p ∧ AffineIndependent K (fun x i ↦ (p x i : K)) ∧
+      Fintype.card X ≤ Fintype.card I + 1 := by
+  obtain ⟨X, _, w, p, mix, ind⟩ := h.exists_affineIndependent hn
+  exact ⟨X, inferInstance, w, p, mix, ind, ind.card_le_finrank_succ.trans
+    (Nat.add_le_add_right ((Submodule.finrank_le _).trans (Module.finrank_pi K).le) _)⟩
 
 /-- If no coefficient is large enough to remove, the complementary
 weights have integral total one. Every positive column must then equal
@@ -232,11 +244,11 @@ theorem rounds_iff [Fintype I] (binary : Binary legal) (two : Rounds K legal 2) 
 and rational feasibility. Project onto the rational subspace. The
 projection preserves all integral equations, so uniqueness forces each
 projected weight to be the original nonnegative weight. -/
-theorem rational_iff [Fintype I] (hn : 0 < n) :
+theorem rational_iff (hn : 0 < n) :
     Fractional K legal n b ↔ Fractional ℚ legal n b := by
   constructor
   · intro h
-    obtain ⟨X, _, w, p, mix, ind, _⟩ := sparse h hn
+    obtain ⟨X, _, w, p, mix, ind⟩ := h.exists_affineIndependent hn
     obtain ⟨r, hr⟩ := LinearMap.exists_leftInverse_of_injective (Algebra.linearMap ℚ K)
       (LinearMap.ker_eq_bot.mpr Rat.cast_injective)
     have fix (a : ℚ) : r (a : K) = a := LinearMap.congr_fun hr a

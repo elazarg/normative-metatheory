@@ -19,15 +19,20 @@ preserves the test. Lists have the newest event first.
 namespace Normative
 open Set Function
 
+/-- The observable state machine for attempted events, including failed attempts. -/
 structure AttemptTable (E P Q D : Type) where
+  /-- Initial state for each set of optional founders. -/
   root : Set P → Q
+  /-- The effect of attempting an event in a state. -/
   step : E → Q → Q
+  /-- The visible duties at each state. -/
   out : Q → Set D
 
 namespace AttemptTable
 
 variable {E P Q D N : Type} (t : AttemptTable E P Q D)
 
+/-- Run a word of attempts, with the most recent event at the head. -/
 def act : List E → Q → Q
   | [] => id
   | e :: w => t.step e ∘ act w
@@ -37,10 +42,14 @@ theorem act_append (v w : List E) : t.act (v ++ w) = t.act v ∘ t.act w := by
   | nil => rfl
   | cons e v ih => rw [List.cons_append, act, ih]; rfl
 
+/-- All states are reachable and distinct states have distinct future observations. -/
 structure Reduced : Prop where
+  /-- Every state occurs after some word from some basis. -/
   reach : ∀ q, ∃ L w, q = t.act w (t.root L)
+  /-- States agreeing on all future outputs coincide. -/
   separate : ∀ q r, (∀ v, t.out (t.act v q) = t.out (t.act v r)) → q = r
 
+/-- Duties observed after the specified attempts from basis `L`. -/
 def answer (L : Set P) (w : List E) := t.out (t.act w (t.root L))
 
 /-- Some continuation distinguishes the attempt from its omission. -/
@@ -57,6 +66,7 @@ theorem Reduced.revealed_iff {t : AttemptTable E P Q D} (red : t.Reduced)
   · intro ne
     exact not_forall.mp fun same ↦ ne (red.separate _ _ same)
 
+/-- The permanent token together with the selected optional founders. -/
 def basis (g : N) (f : P → N) (L : Set P) : Set N := insert g (f '' L)
 
 @[simp] theorem basis_empty (g : N) (f : P → N) : basis g f ∅ = {g} := by simp [basis]
@@ -67,6 +77,7 @@ def Explains (c : Charter E N) (g : N) (f : P → N) (d : D → N) : Prop :=
   Injective (Sum.elim (fun _ : Unit ↦ g) (Sum.elim f d)) ∧ c.Permanent g ∧
   ∀ L w, d ⁻¹' c.stock (basis g f L) w = t.out (t.act w (t.root L))
 
+/-- Some finite charter reproduces all answers in the table. -/
 def Realizable : Prop :=
   ∃ (N : Type) (_ : Finite N) (c : Charter E N) (g : N) (f : P → N) (d : D → N), t.Explains c g f d
 
@@ -74,8 +85,10 @@ def Realizable : Prop :=
 (singleton). All rows reached from the initial row have this form. -/
 abbrev Row (P Q : Type) := Set P → Set Q
 
+/-- The initial row records the root state at each nonempty basis. -/
 def start : Row P Q := fun L ↦ {q | L.Nonempty ∧ q = t.root L}
 
+/-- Apply the same state transformation to every entry of a row. -/
 def move (h : Q → Q) (r : Row P Q) : Row P Q := fun L ↦ h '' r L
 
 theorem move_comp (h k : Q → Q) (r : Row P Q) :
@@ -83,22 +96,37 @@ theorem move_comp (h k : Q → Q) (r : Row P Q) :
   funext L
   exact (image_image h k (r L)).symm
 
+@[simp] theorem move_id (r : Row P Q) : move id r = r := by
+  funext L
+  exact image_id _
+
+/-- Step at every basis meeting the mask and clear the other entries. -/
 def advance (r : Row P Q) (e : E) (J : Set P) : Row P Q :=
   fun L ↦ {q | (L ∩ J).Nonempty ∧ q ∈ move (t.step e) r L}
 
 /-- (P), (O) and (W). Output allocations are existential. Enlarging
 each allocation to the intersection of the relevant outputs also works. -/
 structure Viable (H : Set (Q → Q)) (W : Set (Row P Q)) : Prop where
+  /-- No duties are visible before the first attempt. -/
   initial : ∀ L, t.out (t.root L) = ∅
+  /-- The empty word induces an allowed transformation. -/
   one : id ∈ H
+  /-- Allowed transformations are closed under composition. -/
   mul : ∀ h ∈ H, ∀ k ∈ H, h ∘ k ∈ H
+  /-- A change at the permanent basis forces the extended transformation. -/
   change : ∀ h ∈ H, ∀ e, t.step e (h (t.root ∅)) ≠ h (t.root ∅) → t.step e ∘ h ∈ H
+  /-- An allowed transformation produces its permanent duties from every state. -/
   bound : ∀ h ∈ H, ∀ q, t.out (h (t.root ∅)) ⊆ t.out (h q)
+  /-- The set of viable rows contains the initial row. -/
   first : t.start ∈ W
+  /-- Only nonempty bases can have entries in a viable row. -/
   live : ∀ r ∈ W, ∀ L, ∀ q ∈ r L, L.Nonempty
+  /-- Assign duties to founders so their union gives the observed output at every live entry. -/
   give : ∀ r ∈ W, ∃ a : P → Set D, ∀ L, ∀ q ∈ r L, ∀ y,
     y ∈ t.out q ↔ ∃ p ∈ L, y ∈ a p
+  /-- An allowed transformation sends a viable row to another viable row. -/
   suffix : ∀ r ∈ W, ∀ h ∈ H, move h r ∈ W
+  /-- Each event admits a mask that preserves viability and leaves excluded states fixed. -/
   legal : ∀ r ∈ W, ∀ e, ∃ J, t.advance r e J ∈ W ∧
     ∀ L, ∀ q ∈ r L, ¬(L ∩ J).Nonempty → t.step e q = q
 
@@ -128,6 +156,7 @@ private theorem raw_mem {L : Set P} (hl : L.Nonempty) (w : List E) (n : N) :
     simp only [raw, Charter.transmit, mem_ofPred_eq, ih]
     grind
 
+/-- The row of outcomes on nonempty bases authorizing the entire word. -/
 def actual (w : List E) : Row P Q := fun L ↦ {q |
   L.Nonempty ∧ c.authorized (basis g f L) w ∧ q = t.act w (t.root L)}
 
@@ -187,7 +216,8 @@ theorem necessary (red : t.Reduced) (hc : t.Explains c g f d) :
       grind
     refine ⟨J, ⟨e :: w, ?_⟩, ?_⟩
     · ext L q
-      simp only [actual, advance, move, mem_ofPred_eq, mem_image, act, comp_apply, Charter.authorized]
+      simp only [actual, advance, move, mem_ofPred_eq, mem_image, act, comp_apply,
+        Charter.authorized]
       grind
     · rintro L q ⟨hl, hw, rfl⟩ hn
       exact by_contra fun ne ↦ hn ((hits L hl hw).mpr (force L w e ne))
@@ -196,10 +226,10 @@ end Necessity
 
 namespace Viable
 
-open scoped Classical
-
 variable {t} {H : Set (Q → Q)} {W : Set (Row P Q)} (v : t.Viable H W)
 
+open scoped Classical in
+/-- A choice of duties per founder witnessing the output condition of a viable row. -/
 noncomputable def allocation (r : Row P Q) : P → Set D :=
   if hr : r ∈ W then (v.give r hr).choose else fun _ ↦ ∅
 
@@ -208,12 +238,14 @@ theorem allocated {r : Row P Q} (hr : r ∈ W) {L : Set P} {q : Q} (hq : q ∈ r
   rw [allocation, dite_eq_left hr]
   exact (v.give r hr).choose_spec L q hq y
 
+open scoped Classical in
 /-- Prefer every founder when the whole successor row is viable. This
 prevents a permanent grant from enabling an unintended transition. -/
 noncomputable def mask (r : Row P Q) (e : E) : Set P :=
   if move (t.step e) r ∈ W then univ
   else if hr : r ∈ W then (v.legal r hr e).choose else ∅
 
+/-- The row reached using the chosen mask for the event. -/
 noncomputable def nextRow (r : Row P Q) (e : E) := t.advance r e (v.mask r e)
 
 theorem full {r : Row P Q} (hr : r ∈ W) {e : E} (hm : move (t.step e) r ∈ W) :
@@ -233,10 +265,14 @@ theorem chosen {r : Row P Q} (hr : r ∈ W) (e : E) :
   · rw [nextRow, mask, ite_eq_right hm, dite_eq_left hr]
     exact (v.legal r hr e).choose_spec
 
+/-- A transformation, a founder carrying a row, or a visible duty. -/
 abbrev Token (P Q D : Type) := (Q → Q) ⊕ ((P × Row P Q) ⊕ D)
 
+/-- A permanent copy carrying a state transformation. -/
 def perm (h : Q → Q) : Token P Q D := .inl h
+/-- An optional founder labeled with its current row. -/
 def opt (p : P) (r : Row P Q) : Token P Q D := .inr (.inl (p, r))
+/-- A visible duty emitted at the current step. -/
 def duty (y : D) : Token P Q D := .inr (.inr y)
 
 /-- Permanent copies track transformations. Optional founders carry the
@@ -277,14 +313,24 @@ private theorem emitted (y : D) :
       ∃ p r, opt p r ∈ F ∧ y ∈ v.allocation (v.nextRow r e) p := by
   simp [Charter.transmit, charter, Sum.exists, Prod.exists, perm, duty, opt, eq_comm]
 
-/-- Each live permanent copy acts as a suffix on a viable earlier row
-or, at the empty basis, on an earlier permanent transformation. -/
-private def Tracks (_v : t.Viable H W) (L : Set P) (F : Set (Token P Q D)) (q : Q) : Prop :=
-  perm id ∈ F ∧ duty ⁻¹' F = t.out q ∧
-  ((∃ a ∈ H, perm a ∈ F ∧ q = a (t.root ∅) ∧
-    (∀ p r, opt p r ∉ F) ∧ ∀ h, perm h ∈ F → ∃ k ∈ H, a = h ∘ k) ∨
-   (∃ r ∈ W, q ∈ r L ∧ (∀ p s, opt p s ∈ F ↔ p ∈ L ∧ s = r) ∧
-    ∀ h, perm h ∈ F → ∃ s ∈ W, r = move h s))
+/-- At the empty basis, every permanent copy is a suffix of the transformation
+that gives the current state. There are no optional founders. -/
+private def PermanentState (t : AttemptTable E P Q D) (H : Set (Q → Q))
+    (F : Set (Token P Q D)) (q : Q) : Prop :=
+  ∃ a ∈ H, perm a ∈ F ∧ q = a (t.root ∅) ∧
+    (∀ p r, opt p r ∉ F) ∧ ∀ h, perm h ∈ F → ∃ k ∈ H, a = h ∘ k
+
+/-- Optional founders carry the same row. Every permanent copy acts as a
+suffix on some earlier viable row. -/
+private def FounderState (W : Set (Row P Q)) (L : Set P) (F : Set (Token P Q D)) (q : Q) : Prop :=
+  ∃ r ∈ W, q ∈ r L ∧ (∀ p s, opt p s ∈ F ↔ p ∈ L ∧ s = r) ∧
+    ∀ h, perm h ∈ F → ∃ s ∈ W, r = move h s
+
+private structure Tracks (_v : t.Viable H W) (L : Set P) (F : Set (Token P Q D)) (q : Q) :
+    Prop where
+  identity : perm id ∈ F
+  output : duty ⁻¹' F = t.out q
+  state : PermanentState t H F q ∨ FounderState W L F q
 
 private theorem at_root (L : Set P) :
     v.Tracks L (basis (perm id) (fun p ↦ opt p t.start) L) (t.root L) := by
@@ -297,92 +343,92 @@ private theorem at_root (L : Set P) :
       refine ⟨id, v.one, Or.inl rfl, rfl, ?_, ?_⟩
       · simp [opt, perm]
       · intro h hh
-        simp [perm] at hh
-        exact ⟨id, v.one, by rw [hh]; rfl⟩
+        obtain rfl : h = id := by simpa [perm] using hh
+        exact ⟨id, v.one, rfl⟩
     · right
       refine ⟨_, v.first, ⟨hl, rfl⟩, ?_, ?_⟩
       · simp [basis, opt, perm, eq_comm]
       · intro h hh
-        simp [basis, opt, perm] at hh
-        exact ⟨_, v.first, by rw [hh]; funext L; simp [move]⟩
+        obtain rfl : h = id := by simpa [basis, opt, perm] using hh
+        exact ⟨_, v.first, (move_id _).symm⟩
 
-private theorem progress {L : Set P} (hf : v.Tracks L F q) (e : E) :
+variable {L : Set P}
+
+private theorem transmit_permanent (hi : perm id ∈ F) (state : PermanentState t H F q)
+    (en : v.charter.enabled e F) : v.Tracks L (v.charter.transmit e F) (t.step e q) := by
+  obtain ⟨a, _, pa, rfl, no, suf⟩ := state
+  have ha : t.step e ∘ a ∈ H := by
+    rcases v.gate.mp en with ⟨h, ph, hh⟩ | ⟨p, r, hp, _⟩
+    · obtain ⟨k, hk, rfl⟩ := suf h ph
+      exact v.mul _ hh k hk
+    · exact (no p r hp).elim
+  refine ⟨(v.transmitted hi _).mpr (.inl rfl), ?_, .inl ⟨_, ha,
+    (v.transmitted hi _).mpr (.inr ⟨a, pa, ha, rfl⟩), rfl, ?_, ?_⟩⟩
+  · ext y
+    rw [mem_preimage, v.emitted]
+    refine ⟨?_, fun hy ↦ .inl ⟨a, pa, ha, hy⟩⟩
+    rintro (⟨h, ph, hh, hy⟩ | ⟨p, r, hp, _⟩)
+    · obtain ⟨k, _, rfl⟩ := suf h ph
+      exact v.bound _ hh (k (t.root ∅)) hy
+    · exact (no p r hp).elim
+  · intro p r hp
+    obtain ⟨s, hs, _⟩ := (v.carried p r).mp hp
+    exact no p s hs
+  · intro h ph
+    rcases (v.transmitted hi h).mp ph with rfl | ⟨b, pb, _, rfl⟩
+    · exact ⟨_, ha, rfl⟩
+    · obtain ⟨k, hk, rfl⟩ := suf b pb
+      exact ⟨k, hk, rfl⟩
+
+private theorem transmit_founders (hi : perm id ∈ F) (state : FounderState W L F q)
+    (en : v.charter.enabled e F) : v.Tracks L (v.charter.transmit e F) (t.step e q) := by
+  obtain ⟨r, hr, hq, op, suf⟩ := state
+  have fullCopy (h : Q → Q) (ph : perm h ∈ F) (hh : t.step e ∘ h ∈ H) :
+      v.mask r e = univ ∧ ∃ s ∈ W, v.nextRow r e = move (t.step e ∘ h) s := by
+    obtain ⟨s, hs, rfl⟩ := suf h ph
+    have hm := v.suffix _ hs _ hh
+    rw [move_comp] at hm
+    obtain ⟨all, he⟩ := v.full hr hm
+    exact ⟨all, s, hs, by rw [move_comp, he]⟩
+  have hit : (L ∩ v.mask r e).Nonempty := by
+    rcases v.gate.mp en with ⟨h, ph, hh⟩ | ⟨p, s, hp, hj⟩
+    · rw [(fullCopy h ph hh).1, inter_univ]
+      exact v.live r hr L q hq
+    · obtain ⟨hl, rfl⟩ := (op p s).mp hp
+      exact ⟨p, hl, hj⟩
+  have hn := (v.chosen hr e).1
+  have live : t.step e q ∈ v.nextRow r e L := ⟨hit, q, hq, rfl⟩
+  refine ⟨(v.transmitted hi _).mpr (.inl rfl), ?_, .inr ⟨_, hn, live, ?_, ?_⟩⟩
+  · ext y
+    rw [mem_preimage, v.emitted]
+    constructor
+    · rintro (⟨h, ph, hh, hy⟩ | ⟨p, s, hp, hy⟩)
+      · obtain ⟨s, _, rfl⟩ := suf h ph
+        obtain ⟨x, _, rfl⟩ := hq
+        exact v.bound _ hh x hy
+      · obtain ⟨hl, rfl⟩ := (op p s).mp hp
+        exact (v.allocated hn live y).mpr ⟨p, hl, hy⟩
+    · intro hy
+      obtain ⟨p, hl, hp⟩ := (v.allocated hn live y).mp hy
+      exact Or.inr ⟨p, r, (op p r).mpr ⟨hl, rfl⟩, hp⟩
+  · intro p s
+    simp [v.carried, op]
+  · intro h ph
+    rcases (v.transmitted hi h).mp ph with rfl | ⟨b, pb, hb, rfl⟩
+    · exact ⟨_, hn, (move_id _).symm⟩
+    · exact (fullCopy b pb hb).2
+
+private theorem progress (hf : v.Tracks L F q) (e : E) :
     v.Tracks L (v.charter.update e F) (t.step e q) := by
   rw [Charter.update]
-  by_cases en : v.charter.enabled e F
-  · rw [ite_eq_left en]
-    refine ⟨(v.transmitted hf.1 _).mpr (.inl rfl), ?_⟩
-    rw [v.gate] at en
-    rcases hf.2.2 with ⟨a, ha, pa, rfl, no, suf⟩ | ⟨r, hr, hq, op, suf⟩
-    · have advanceH : t.step e ∘ a ∈ H := by
-        rcases en with ⟨h, ph, hh⟩ | ⟨p, r, hp, _⟩
-        · obtain ⟨k, hk, eq⟩ := suf h ph
-          rw [eq]
-          exact v.mul _ hh k hk
-        · exact (no p r hp).elim
-      constructor
-      · ext y
-        rw [mem_preimage, v.emitted]
-        constructor
-        · rintro (⟨h, ph, hh, hy⟩ | ⟨p, r, hp, _⟩)
-          · obtain ⟨k, _, eq⟩ := suf h ph
-            rw [eq]
-            exact v.bound _ hh (k (t.root ∅)) hy
-          · exact (no p r hp).elim
-        · exact fun hy ↦ Or.inl ⟨a, pa, advanceH, hy⟩
-      · left
-        refine ⟨_, advanceH, (v.transmitted hf.1 _).mpr (.inr ⟨a, pa, advanceH, rfl⟩),
-          rfl, ?_, ?_⟩
-        · intro p r hp
-          obtain ⟨s, hs, _⟩ := (v.carried p r).mp hp
-          exact no p s hs
-        · intro h ph
-          rcases (v.transmitted hf.1 h).mp ph with rfl | ⟨b, pb, _, rfl⟩
-          · exact ⟨_, advanceH, rfl⟩
-          · obtain ⟨k, hk, eq⟩ := suf b pb
-            exact ⟨k, hk, by rw [eq]; rfl⟩
-    · have fullCopy (h : Q → Q) (ph : perm h ∈ F) (hh : t.step e ∘ h ∈ H) :
-          v.mask r e = univ ∧ ∃ s ∈ W, v.nextRow r e = move (t.step e ∘ h) s := by
-        obtain ⟨s, hs, eq⟩ := suf h ph
-        have hm := v.suffix _ hs _ hh
-        rw [move_comp, ← eq] at hm
-        obtain ⟨all, he⟩ := v.full hr hm
-        exact ⟨all, s, hs, by rw [move_comp, ← eq, he]⟩
-      have hit : (L ∩ v.mask r e).Nonempty := by
-        rcases en with ⟨h, ph, hh⟩ | ⟨p, s, hp, hj⟩
-        · rw [(fullCopy h ph hh).1, inter_univ]
-          exact v.live r hr L q hq
-        · obtain ⟨hl, rfl⟩ := (op p s).mp hp
-          exact ⟨p, hl, hj⟩
-      have hn := (v.chosen hr e).1
-      have live : t.step e q ∈ v.nextRow r e L := ⟨hit, q, hq, rfl⟩
-      constructor
-      · ext y
-        rw [mem_preimage, v.emitted]
-        constructor
-        · rintro (⟨h, ph, hh, hy⟩ | ⟨p, s, hp, hy⟩)
-          · obtain ⟨s, _, eq⟩ := (fullCopy h ph hh).2
-            rw [eq] at live
-            obtain ⟨x, _, hx⟩ := live
-            rw [← hx]
-            exact v.bound _ hh x hy
-          · obtain ⟨hl, rfl⟩ := (op p s).mp hp
-            exact (v.allocated hn live y).mpr ⟨p, hl, hy⟩
-        · intro hy
-          obtain ⟨p, hl, hp⟩ := (v.allocated hn live y).mp hy
-          exact Or.inr ⟨p, r, (op p r).mpr ⟨hl, rfl⟩, hp⟩
-      · right
-        refine ⟨_, hn, live, ?_, ?_⟩
-        · intro p s
-          simp [v.carried, op]
-        · intro h ph
-          rcases (v.transmitted hf.1 h).mp ph with rfl | ⟨b, pb, hb, rfl⟩
-          · exact ⟨_, hn, by funext L; simp [move]⟩
-          · exact (fullCopy b pb hb).2
-  · rw [ite_eq_right en]
+  split
+  · rename_i en
+    exact hf.state.elim (fun h ↦ v.transmit_permanent hf.identity h en)
+      (fun h ↦ v.transmit_founders hf.identity h en)
+  · rename_i en
     rw [v.gate] at en
     suffices t.step e q = q by rwa [this]
-    rcases hf.2.2 with ⟨a, ha, pa, rfl, _⟩ | ⟨r, hr, hq, op, _⟩
+    rcases hf.state with ⟨a, ha, pa, rfl, _⟩ | ⟨r, hr, hq, op, _⟩
     · exact by_contra fun ne ↦ en (.inl ⟨a, pa, v.change _ ha e ne⟩)
     · apply (v.chosen hr e).2 L q hq
       rintro ⟨p, hl, hj⟩
@@ -394,7 +440,7 @@ theorem explains :
   · rintro (⟨⟩ | p | y) (⟨⟩ | a | z) <;> simp [opt, duty, perm]
   · intro L w
     suffices v.Tracks L (v.charter.stock (basis (perm id) (fun p ↦ opt p t.start) L) w)
-        (t.act w (t.root L)) from this.2.1
+        (t.act w (t.root L)) from this.output
     induction w with
     | nil => exact v.at_root L
     | cons e w ih => exact v.progress ih e
@@ -415,6 +461,7 @@ theorem realizable_iff [Finite P] [Finite Q] [Finite D] (red : t.Reduced) :
   · rintro ⟨H, W, v⟩
     exact v.sufficient
 
+/-- Some finite explanation authorizes every word from every basis. -/
 def Universal : Prop :=
   ∃ (N : Type) (_ : Finite N) (c : Charter E N) (g : N) (f : P → N) (d : D → N),
     t.Explains c g f d ∧ ∀ L w, c.authorized (basis g f L) w
@@ -469,7 +516,7 @@ theorem universal_iff [Finite P] [Finite Q] [Finite D] (red : t.Reduced) :
         rw [empty_union] at le
         have h := (sub v w).trans (union_subset_iff.mp le.ge).1
         simpa [answer, act_append] using h
-      · exact ⟨[], by funext L; simp [row, act, move]⟩
+      · exact ⟨[], by simp [row, act]⟩
       · rintro _ ⟨w, rfl⟩ L q hq
         exact ((mem ..).mp hq).1
       · rintro _ ⟨w, rfl⟩

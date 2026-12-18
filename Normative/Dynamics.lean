@@ -10,16 +10,22 @@ parts of each event makes loss of recognition under projection explicit. -/
 namespace Normative
 open Set Function
 
+/-- The possible target situations for each source and event. -/
 abbrev Frame (S E : Type*) := S → E → Set S
 
+/-- A frame whose occurrences are classified as recognized or rejected. -/
 @[ext] structure Dynamics (S E : Type*) where
+  /-- Targets reached by occurrences that count. -/
   recognized : Frame S E
+  /-- Targets reached by occurrences that fail to count. -/
   rejected : Frame S E
+  /-- No occurrence receives both classifications. -/
   disjoint (s : S) (e : E) : Disjoint (recognized s e) (rejected s e)
 
 namespace Dynamics
 variable {H S K E F G : Type*}
 
+/-- The underlying frame obtained by forgetting recognition. -/
 def possible (D : Dynamics S E) : Frame S E :=
   fun s e ↦ D.recognized s e ∪ D.rejected s e
 
@@ -42,13 +48,17 @@ def mark (U : Frame S E) (gate : S → E → S → Prop) : Dynamics S E where
   exact ⟨fun h ↦ h.elim And.left And.left, fun h ↦
     (Classical.em (gate s e t)).imp (And.intro h) (And.intro h)⟩
 
+/-- Rejected occurrences preserve the value of the given map. -/
 def Inertial (D : Dynamics S E) (V : S → F) : Prop :=
   ∀ ⦃s e t⦄, t ∈ D.rejected s e → V t = V s
 
 /-- Both kinds of step must project and lift from every representative. -/
 structure Preserves (p : H → S) (D : Dynamics H E) (B : Dynamics S E) : Prop where
+  /-- Every target situation has a representative. -/
   onto : Surjective p
+  /-- Recognized successors project onto exactly the recognized successors. -/
   yes (h : H) (e : E) : p '' D.recognized h e = B.recognized (p h) e
+  /-- Rejected successors project onto exactly the rejected successors. -/
   no (h : H) (e : E) : p '' D.rejected h e = B.rejected (p h) e
 
 variable {p : H → S} {D : Dynamics H E} {B : Dynamics S E}

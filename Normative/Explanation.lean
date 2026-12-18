@@ -16,9 +16,13 @@ variable {A : Type*}
 
 /-- At one situation. A negative comparison allows incomparability. -/
 inductive Test (S E N : Type*) (X : A → Type*) where
+  /-- The standard is in force. -/
   | live (n : N)
+  /-- The actor may not select this act even when it is the only offer. -/
   | barred (a : A) (x : X a)
+  /-- The first act fails to rank at least as high as the second. -/
   | notAtLeast (a : A) (x y : X a)
+  /-- The occurrence of this event leading to the given target counts. -/
   | counts (e : E) (t : S)
 
 variable {S E N : Type*} {X : A → Type*}
@@ -50,35 +54,33 @@ theorem observed_iff (hk : k ∈ c.models) (s : S) (q : Test S E N X) :
   cases q with
   | live n => simp [System.observed, witnesses]
   | barred a x =>
-    change (x ∉ (k.guidance s a).choose {x}) ↔ _
-    simp only [System.guidance, hk.2.1, kind, id, Guidance.compliance, mem_ofPred_eq,
-      mem_singleton_iff, true_and, Set.ne_empty_iff_nonempty, violated, witnesses]
-    exact ⟨fun ⟨n, ⟨hn, hm⟩, hx⟩ ↦ ⟨n, hn, hm, hx⟩,
-      fun ⟨n, hn, hm, hx⟩ ↦ ⟨n, ⟨hn, hm⟩, hx⟩⟩
+    simp [System.observed, System.guidance, hk.2.1, kind, Guidance.mem_compliance_iff,
+      witnesses]
   | notAtLeast a x y =>
-    change (¬ (k.value s a).ge x y) ↔ _
-    simp only [System.value, hk.2.1, kind, id, Ranking.violations, Set.not_subset,
-      violated, mem_ofPred_eq, witnesses]
-    exact ⟨fun ⟨n, ⟨hn, nx⟩, hy⟩ ↦ ⟨n, hn, nx, Classical.byContradiction fun ny ↦ hy ⟨hn, ny⟩⟩,
-      fun ⟨n, hn, nx, hy⟩ ↦ ⟨n, ⟨hn, nx⟩, fun h ↦ h.2 hy⟩⟩
+    simp only [System.observed, System.value, hk.2.1, kind, id, Ranking.violations_ge_iff,
+      Set.not_subset, mem_ofPred_eq, witnesses]
+    grind
   | counts e t =>
-    change t ∈ k.recognized s e ↔ _
-    rw [hk.2.2]
-    exact ⟨fun ⟨ht, n, hn, hg⟩ ↦ ⟨n, hn, ht, hg⟩,
-      fun ⟨n, hn, ht, hg⟩ ↦ ⟨ht, n, hn, hg⟩⟩
+    simp [System.observed, hk.2.2, Dynamics.mark, kind, witnesses, Set.Nonempty, and_left_comm,
+      exists_and_left]
 
 variable (c) (no : S → Set (Test S E N X))
 
 /-- The least collection of exclusions. Only when every possible grant
 is ruled out does rejection force equality across the edge. -/
 inductive Excluded : S → N → Prop where
+  /-- A witness to a denied observation cannot be live. -/
   | veto {s n q} : q ∈ no s → c.witnesses s n q → Excluded s n
+  /-- A standard is excluded if it requires an excluded standard. -/
   | requires {s n t m} : c.requires s n t m → Excluded t m → Excluded s n
+  /-- Rejection propagates an exclusion from the source to the target. -/
   | forward {s e t n} : t ∈ c.frame s e → (∀ g ∈ c.grants s e t, Excluded s g) →
       Excluded s n → Excluded t n
+  /-- Rejection propagates an exclusion from the target to the source. -/
   | backward {s e t n} : t ∈ c.frame s e → (∀ g ∈ c.grants s e t, Excluded s g) →
       Excluded t n → Excluded s n
 
+/-- The stock of all standards that survive the negative observations. -/
 def largest (s : S) : Set N := {n | ¬ c.Excluded no s n}
 
 /-- Partial data need say neither yes nor no about a test. -/
@@ -190,8 +192,7 @@ theorem forced_iff (c : Scheme S E N X) (yes no : S → Set (Test S E N X))
   rw [suff, exists_iff]
   simp only [largest, mem_ofPred_eq]
   push Not
-  exact ⟨fun ⟨t,p,h,a⟩ ↦ ⟨t,p,h,fun n hw ↦ Classical.byContradiction fun hn ↦ a n hn hw⟩,
-    fun ⟨t,p,h,a⟩ ↦ ⟨t,p,h,fun n hn hw ↦ hn (a n hw)⟩⟩
+  simp only [not_imp_not]
 
 /-- To identify the whole system it suffices to challenge the surviving
 live pairs, one at a time. No search over alternative systems is needed. -/

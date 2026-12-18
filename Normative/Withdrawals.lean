@@ -13,13 +13,16 @@ open Finset
 
 /-- The underlying account is the one on the full record. -/
 structure File (C I E : Type*) extends Account C E where
+  /-- Items each of which suffices to support the claim. -/
   grounds : C → Finset I
+  /-- Every live claim has at least one ground. -/
   supported : ∀ c ∈ live, (grounds c).Nonempty
 
 namespace File
 variable {C D I E : Type*} [DecidableEq I] [DecidableEq E]
   (a : File C I E) (b : File D I E)
 
+/-- Retain exactly the live claims supported by the admitted items. -/
 def admitted (B : Finset I) : Account C E :=
   { a.toAccount with live := a.live.filter fun c ↦ ¬ Disjoint (a.grounds c) B }
 
@@ -37,15 +40,17 @@ theorem partition (L : Finset E) (B : Finset I) :
   rw [filter_comm, add_comm, sum_filter_add_sum_filter_not]
   rfl
 
-variable [Fintype I] [Fintype E]
-
-omit [DecidableEq E] [Fintype E] in
-theorem full : a.admitted univ = a.toAccount := by
-  have live : ∀ c ∈ a.live, ¬ Disjoint (a.grounds c) univ := by
-    intro c hc
+omit [DecidableEq E] in
+theorem admitted_eq_of_cover (B : Finset I) (h : a.live.biUnion a.grounds ⊆ B) :
+    a.admitted B = a.toAccount := by
+  have live (c) (hc : c ∈ a.live) : ¬ Disjoint (a.grounds c) B := by
     obtain ⟨i, hi⟩ := a.supported c hc
-    exact fun h ↦ disjoint_left.mp h hi (mem_univ _)
+    exact not_disjoint_iff.mpr ⟨i, hi, h (mem_biUnion.mpr ⟨c, hc, hi⟩)⟩
   simp [admitted, filter_true_of_mem live]
+
+omit [DecidableEq E] in
+theorem full [Fintype I] : a.admitted univ = a.toAccount :=
+  a.admitted_eq_of_cover _ (subset_univ _)
 
 /-- All item and release tests determine precisely the total demand for
 each *pair* of a release profile and a ground set. -/
@@ -55,8 +60,9 @@ theorem observations_iff :
   simp_rw [Release.observations_iff, ← remaining_eq_iff (a.missing _) (b.missing _)]
   constructor
   · intro h L
-    have all := h univ
-    rw [full, full] at all
+    have all := h (a.live.biUnion a.grounds ∪ b.live.biUnion b.grounds)
+    rw [admitted_eq_of_cover a _ subset_union_left,
+        admitted_eq_of_cover b _ subset_union_right] at all
     funext B
     apply Nat.add_left_cancel (n := grouped (a.admitted B) L)
     rw [partition, h B, partition, all]

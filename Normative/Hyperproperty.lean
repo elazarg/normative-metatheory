@@ -32,6 +32,7 @@ theorem lift_iff (D : Set (Set H)) :
     refine ⟨{t : H | ({t} : Set H) ∈ D}, Set.ext fun T => ?_⟩
     simpa only [lift, Set.mem_ofPred_eq, Set.subset_def] using h T
 
+/-- Finite sets of observations drawn from the executions in `T`. -/
 def samples (E : H → Set I) (T : Set H) : Set (Set I) :=
   {F | F.Finite ∧ F ⊆ seen E T}
 
@@ -49,8 +50,7 @@ theorem lift_safety_iff (E : H → Set I) (P : Set H) :
     obtain ⟨i, hi, hn⟩ := hs t hp
     refine ⟨{i}, ⟨Set.finite_singleton _, Set.singleton_subset_iff.mpr ⟨t, hT, hi⟩⟩, ?_⟩
     rintro ⟨U, hu, _, hf⟩
-    obtain ⟨u, hU, hui⟩ := hf (Set.mem_singleton i)
-    exact hn ⟨u, hu hU, hui⟩
+    exact hn (seen_mono E hu (hf (Set.mem_singleton i)))
 
 theorem lift_liveness_iff (E : H → Set I) (P : Set H) :
     Liveness (samples E) (lift P) ↔ Liveness E P := by
@@ -58,8 +58,7 @@ theorem lift_liveness_iff (E : H → Set I) (P : Set H) :
   · intro hl t i hi
     obtain ⟨U, hu, _, hF⟩ := hl {t} (show {i} ∈ samples E {t} from
       ⟨Set.finite_singleton _, Set.singleton_subset_iff.mpr ⟨t, rfl, hi⟩⟩)
-    obtain ⟨u, hU, hui⟩ := hF (Set.mem_singleton i)
-    exact ⟨u, hu hU, hui⟩
+    exact seen_mono E hu (hF (Set.mem_singleton i))
   · intro hl T F hF
     refine ⟨P, Set.Subset.rfl, hF.1, fun _ hi => ?_⟩
     obtain ⟨t, _, ht⟩ := hF.2 hi

@@ -36,6 +36,14 @@ theorem Refines.antisymm (h : C.Refines D) (k : D.Refines C) : C = D :=
 def PreservesAvailability (C D : Guidance X) : Prop :=
   ∀ M, (D.choose M).Nonempty → (C.choose M).Nonempty
 
+/-- Menu-independent permissions can be compared one act at a time. -/
+theorem refines_iff_singletons {P Q : Set X} (hc : ∀ M, C.choose M = M ∩ P)
+    (hd : ∀ M, D.choose M = M ∩ Q) :
+    C.Refines D ↔ ∀ x, x ∈ C.choose {x} → x ∈ D.choose {x} := by
+  refine ⟨fun h x hx ↦ h {x} hx, ?_⟩
+  simp only [Refines, hc, hd, Set.mem_inter_iff, Set.mem_singleton_iff, true_and]
+  exact fun h _ ↦ Set.inter_subset_inter_right _ (fun x ↦ h x)
+
 /-- For fixed permission sets, checking availability on singletons already
 prevents a refinement from removing any permitted act. -/
 theorem refines_available_iff {P Q : Set X} (hc : ∀ M, C.choose M = M ∩ P)
@@ -44,15 +52,11 @@ theorem refines_available_iff {P Q : Set X} (hc : ∀ M, C.choose M = M ∩ P)
   constructor
   · rintro ⟨h, ha⟩
     apply h.antisymm
-    intro M x hx
-    rw [hd] at hx
-    have he : (D.choose {x}).Nonempty := by
-      rw [hd]
-      exact ⟨x, rfl, hx.2⟩
-    obtain ⟨y, hy⟩ := ha _ he
-    rw [hc] at hy ⊢
-    obtain rfl := Set.mem_singleton_iff.mp hy.1
-    exact ⟨hx.1, hy.2⟩
+    rw [refines_iff_singletons hd hc]
+    intro x hx
+    obtain ⟨y, hy⟩ := ha _ ⟨x, hx⟩
+    obtain rfl := Set.mem_singleton_iff.mp (C.subset _ hy)
+    exact hy
   · rintro rfl
     exact ⟨refines_refl _, fun _ => id⟩
 
@@ -66,16 +70,16 @@ theorem refines_iff_pairs (hc : C.Contracts) (hd : D.Contracts) (he : D.Expands)
   refine (mem_iff_survives hd he M x).mpr ⟨hm, fun y hy => h x y ?_⟩
   exact hc (Set.pair_subset hm hy) (Set.mem_insert _ _) hx
 
+/-- If every act passes its own test, refinement is pointwise implication
+of the two tests. The target need not accept every singleton. -/
+theorem pairwise_refines_iff {r t : X → X → Prop} (hr : ∀ x, r x x) :
+    (pairwise r).Refines (pairwise t) ↔ ∀ x y, r x y → t x y :=
+  ⟨fun h x y hxy ↦ (h _ ((survives_pairwise hr x y).mpr hxy)).2 y (by simp),
+   fun h _ x hx ↦ ⟨hx.1, fun y hy ↦ h x y (hx.2 y hy)⟩⟩
+
 end Guidance
 
 namespace Ranking
-
-/-- Strict preference, including when the preorder leaves other pairs incomparable. -/
-def Strict (R : Ranking X) (x y : X) : Prop := R.ge x y ∧ ¬ R.ge y x
-
-theorem Strict.trans {R : Ranking X} {x y z : X} (h : R.Strict x y) (k : R.Strict y z) :
-    R.Strict x z :=
-  ⟨R.trans h.1 k.1, fun hzx => h.2 (R.trans k.1 hzx)⟩
 
 /-- The source preserves every strict preference expressed by the target. -/
 def Respects (R T : Ranking X) : Prop := ∀ x y, T.Strict x y → R.Strict x y
@@ -83,26 +87,15 @@ def Respects (R T : Ranking X) : Prop := ∀ x y, T.Strict x y → R.Strict x y
 /-- For maximal choice, extra strict comparisons can only remove acts. -/
 theorem maximal_refines_iff (R T : Ranking X) :
     R.maximal.Refines T.maximal ↔ R.Respects T := by
-  constructor
-  · intro h x y ht
-    exact (Guidance.not_survives_maximal R y x).mp fun hy =>
-      (Guidance.not_survives_maximal T y x).mpr ht (h _ hy)
-  · intro h M x hx
-    refine ⟨hx.1, fun y hy hyx => ?_⟩
-    by_contra hxy
-    have hr := h y x ⟨hyx, hxy⟩
-    exact hr.2 (hx.2 y hy hr.1)
+  rw [maximal, maximal, Guidance.pairwise_refines_iff (fun _ ↦ id)]
+  rw [Respects, forall_comm]
+  exact forall_congr' fun _ ↦ forall_congr' fun _ ↦ by rw [← not_imp_not, not_imp, not_imp]; rfl
 
 /-- For greatest choice the required inclusion of weak comparisons
 goes in the other direction. -/
 theorem greatest_refines_iff (R T : Ranking X) :
-    R.greatest.Refines T.greatest ↔ ∀ x y, R.ge x y → T.ge x y := by
-  constructor
-  · intro h x y hxy
-    have hx : R.greatest.survives x y :=
-      (Guidance.survives_pairwise R.refl x y).mpr hxy
-    exact (Guidance.survives_pairwise T.refl x y).mp (h _ hx)
-  · exact fun h _ x hx => ⟨hx.1, fun y hy => h x y (hx.2 y hy)⟩
+    R.greatest.Refines T.greatest ↔ ∀ x y, R.ge x y → T.ge x y :=
+  Guidance.pairwise_refines_iff R.refl
 
 /-- On finite nonempty menus maximal choice cannot pass inclusion by silence. -/
 theorem maximal_nonempty (R : Ranking X) {M : Set X} (hf : M.Finite) (hm : M.Nonempty) :
@@ -130,10 +123,15 @@ end Ranking
 
 /-- A decision actually taken. The actor determines the type of the menu and act. -/
 structure Decision (S : Type*) {A : Type*} (Act : A → Type*) where
+  /-- The situation in which the decision was made. -/
   situation : S
+  /-- The person making the decision. -/
   actor : A
+  /-- The options presented to the actor. -/
   menu : Set (Act actor)
+  /-- The option selected. -/
   act : Act actor
+  /-- The selected option was available on this menu. -/
   offered : act ∈ menu
 
 namespace System

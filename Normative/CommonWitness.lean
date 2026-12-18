@@ -62,13 +62,10 @@ theorem common_possible_iff :
       ∃ w, seen E T ⊆ seen E (passes w ∩ hull E T) := by
   constructor
   · rintro ⟨U, he, w, hw⟩
-    have sub := (robust_iff ..).mpr (Subset.rfl : hull E T ⊆ hull E T) U he
-    rw [← he]
-    exact ⟨w, fun _ ⟨u, hu, hi⟩ => ⟨u, ⟨hw hu, sub hu⟩, hi⟩⟩
+    exact ⟨w, he.ge.trans (seen_mono E (subset_inter hw ((gc_seen E _ _).mp he.le)))⟩
   · rintro ⟨w, hw⟩
-    refine ⟨passes w ∩ hull E T, Set.Subset.antisymm ?_ ?_, w, inter_subset_left⟩
-    · exact fun _ ⟨_, h, hi⟩ => h.2 hi
-    · exact hw
+    exact ⟨_, Set.Subset.antisymm ((gc_seen E _ _).mpr inter_subset_right) hw, w,
+      inter_subset_left⟩
 
 /-- A sample, unlike a complete register, says nothing about the
 absence of other records. It refutes the task iff it rules out each witness. -/
@@ -86,8 +83,7 @@ theorem common_safety_iff (k : ℕ) :
     refine ⟨F, hf, ?_⟩
     rintro ⟨V, ⟨w, hw⟩, ⟨_, he⟩, _⟩
     obtain ⟨i, hi, hn⟩ := bad w
-    obtain ⟨v, hv, hvi⟩ := he hi
-    exact hn ⟨v, hw hv, hvi⟩
+    exact hn (seen_mono E hw (he hi))
 
 /-- The complete register determines success iff each witness can be
 replaced by one that also covers all indistinguishable additions. -/
@@ -98,10 +94,7 @@ theorem common_preserved_iff :
   · exact fun h w ↦ h _ _ (seen_hull ..).symm ⟨w, Subset.rfl⟩
   · rintro h T U eq ⟨w, hw⟩
     obtain ⟨v, hv⟩ := h w
-    refine ⟨v, fun u hu ↦ hv ?_⟩
-    intro i hi
-    obtain ⟨t, ht, hti⟩ := eq.ge (show i ∈ seen E U from ⟨u, hu, hi⟩)
-    exact ⟨t, hw ht, hti⟩
+    exact ⟨v, ((gc_seen E _ _).mp (eq.ge.trans (seen_mono E hw))).trans hv⟩
 
 /-- Each small sample from the pooled register occurs together in at
 least one candidate. Its records may have different sources there. -/

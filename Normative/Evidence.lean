@@ -12,14 +12,18 @@ Neither the facts nor the effect of issuing a finding is part of this policy. -/
 namespace Normative.Evidence
 
 open Set
-open scoped Classical
 
 /-- Ground identities need not coincide with their contents. Higher priority wins. -/
 structure Issue (I G P : Type*) where
+  /-- The grounds considered for this issue. -/
   grounds : Set G
+  /-- Only finitely many grounds compete for priority. -/
   finite : grounds.Finite
+  /-- The items jointly needed to activate each ground. -/
   required : G → Set I
+  /-- The conclusion supported by a ground, with `true` for affirmation. -/
   sign : G → Bool
+  /-- The priority assigned to each ground. -/
   priority : G → P
 
 variable {I G P : Type*}
@@ -27,8 +31,10 @@ variable {I G P : Type*}
 section Support
 variable (q : Issue I G P) (B : Set I)
 
+/-- Grounds for which the record contains every required item. -/
 def active : Set G := {g ∈ q.grounds | q.required g ⊆ B}
 
+/-- Conclusions supported before comparing priorities. -/
 def raw : Set Bool := q.sign '' active q B
 
 theorem raw_mono : Monotone (raw q) := by
@@ -54,14 +60,18 @@ theorem selected_eq_raw (h : (raw q B).Subsingleton) : selected q B = raw q B :=
   obtain ⟨k, hk⟩ := fin.exists_maximalFor q.priority _ ⟨g, hg⟩
   exact ⟨k, hk, h ⟨k, hk.1, rfl⟩ ⟨g, hg, rfl⟩⟩
 
+open scoped Classical in
 /-- The judge's guidance is the singleton containing this finding. -/
 noncomputable def warrant : Option Bool :=
   if {true} = selected q B then some true
   else if {false} = selected q B then some false
   else none
 
+open scoped Classical in
+/-- Whether active grounds support both signs. -/
 noncomputable def conflict : Bool := decide (true ∈ raw q B ∧ false ∈ raw q B)
 
+/-- Recover the signs supported before priority from a finding and the conflict bit. -/
 def decode (finding : Option Bool) (both : Bool) : Set Bool :=
   if both then univ else {b | finding = some b}
 

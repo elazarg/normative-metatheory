@@ -18,14 +18,18 @@ namespace Normative
 
 /-- A procedure may take time or otherwise change the conditions of action. -/
 structure Procedure (S I X O : Type*) where
+  /-- The reports available to the decision maker. -/
   signal : Channel S I
+  /-- Physically available acts in each situation. -/
   available : S → Set X
+  /-- The result of acting after the procedure. -/
   outcome : S → X → O
 
 namespace Procedure
 
 variable {S I J X O : Type*}
 
+/-- Available acts that achieve the goal in a given situation. -/
 def safe (p : Procedure S I X O) (G : Set O) (s : S) : Set X :=
   {x | x ∈ p.available s ∧ p.outcome s x ∈ G}
 

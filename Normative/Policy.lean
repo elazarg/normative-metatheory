@@ -25,11 +25,8 @@ def Feasible (v : S → I) (L : S → Set X) (F : Set S) (M : Set X) : Prop :=
 /-- One common act is needed in each observed class. -/
 theorem feasible_iff (v : S → I) (L : S → Set X) (F : Set S) (M : Set X) :
     Feasible v L F M ↔ ∀ i ∈ v '' F, ∃ x ∈ M, ∀ s ∈ F, v s = i → x ∈ L s := by
-  constructor
-  · rintro ⟨π, hπ⟩ i hi
-    exact ⟨π ⟨i, hi⟩, hπ ⟨i, hi⟩⟩
-  · intro h
-    exact ⟨fun z => (h z.val z.property).choose, fun z => (h z.val z.property).choose_spec⟩
+  exact ⟨fun ⟨π, h⟩ i hi ↦ ⟨π ⟨i, hi⟩, h ⟨i, hi⟩⟩,
+    fun h ↦ Classical.axiomOfChoice fun z : v '' F ↦ h z z.property⟩
 
 /-- The chapter 2 test for a policy on all situations. -/
 theorem exists_policy_iff (v : S → I) (L : S → Set X) :
@@ -109,9 +106,8 @@ theorem not_onReports_iff (E : Set (Set S)) (L : S → Set X) :
     unfold OnReports at hn
     push Not at hn
     obtain ⟨A, hA, h⟩ := hn
-    refine ⟨fun x => (h x).choose, ⟨A, hA, ?_⟩, fun x => (h x).choose_spec.2⟩
-    rintro _ ⟨x, rfl⟩
-    exact (h x).choose_spec.1
+    choose w hw bad using h
+    exact ⟨w, ⟨A, hA, Set.range_subset_iff.mpr hw⟩, bad⟩
   · rintro ⟨w, ⟨A, hA, hw⟩, h⟩ hp
     obtain ⟨x, hx⟩ := hp A hA
     exact h x (hx (w x) (hw (Set.mem_range_self x)))
@@ -119,14 +115,9 @@ theorem not_onReports_iff (E : Set (Set S)) (L : S → Set X) :
 /-- Give each act a single situation where it fails. -/
 theorem onReports_avoid_iff (E : Set (Set S)) (w : X → S) :
     OnReports E (fun s => {x | w x ≠ s}) ↔ ¬ Together E (Set.range w) := by
-  constructor
-  · rintro hp ⟨A, hA, hw⟩
-    obtain ⟨x, hx⟩ := hp A hA
-    exact hx (w x) (hw (Set.mem_range_self x)) rfl
-  · intro hn A hA
-    have h : ¬ Set.range w ⊆ A := fun hw => hn ⟨A, hA, hw⟩
-    obtain ⟨_, ⟨x, rfl⟩, hx⟩ := Set.not_subset.mp h
-    exact ⟨x, fun s hs he => hx (he.symm ▸ hs)⟩
+  have avoids (A : Set S) (x : X) : (∀ s ∈ A, w x ≠ s) ↔ w x ∉ A :=
+    ⟨fun h ha ↦ h _ ha rfl, fun h _ ha e ↦ h (e.symm ▸ ha)⟩
+  simp [OnReports, Together, Set.range_subset_iff, avoids]
 
 /-- The unrestricted version at a fixed act type. -/
 theorem same_reports_for_iff (X : Type*) (E E' : Set (Set S)) :

@@ -15,6 +15,8 @@ lake build
 
 The [toolchain](../lean-toolchain) and [manifest](../lake-manifest.json) pin Lean and the libraries. The cache step fetches prebuilt Mathlib files. The project depends on Mathlib and can be built on its own.
 
+For the same lint checks as CI, run `lake --wfail lint`. The build uses Mathlib’s standard linters except for its project-specific copyright header. It also checks documentation for public definitions, fields and constructors. The lint command runs the Batteries environment checks on `Normative`.
+
 ## An example of a binding but unwarranted ruling
 
 The example [`unwarranted_award`](Examples.lean) illustrates how to read a theorem statement. Before `:= by` the statement describes a judge's answer and makes three claims about it. The answer is outside the permitted choices, it becomes the recorded finding, and it puts a duty in force. The lines after `by` prove these claims. [Hearing.lean](Hearing.lean) supplies the particular rules of the hearing that make this combination possible.
@@ -59,7 +61,7 @@ Use `import Normative` for the [whole library](../Normative.lean) or import a si
 
 | Question | Lean results |
 |---|---|
-| Can moral impact depend only on specified facts? | [MoralView](MoralView.lean) proves the local test `History.impact_iff_supports` and the exact closure criterion `History.impact_view_iff`. [PracticeImpact](PracticeImpact.lean) adds `practice_impact_iff`, `least_compatible` and `refine_practice` for a hidden endorsement shared across histories. |
+| Can moral impact depend only on specified facts? | [Origins](Origins.lean) proves the local test `History.impact_iff_supports` and characterizes the possible tables of moral duties in `History.exists_impact_force_iff`. [MoralView](MoralView.lean) derives the closure criterion `History.impact_view_iff`. [PracticeImpact](PracticeImpact.lean) adds `practice_impact_iff`, `least_compatible` and `refine_practice` for a hidden endorsement shared across histories. |
 | What can establish that an act counted? | [Recognition](Recognition.lean) proves `Charter.enabled_of_future_change`, `Charter.permanent_suffix` and `Charter.forced_bound`. [Reconstruction](Reconstruction.lean) proves the [two recognition tests](../research/recognition.md) in `AttemptTable.realizable_iff` and `AttemptTable.universal_iff`. [RecognitionTest](RecognitionTest.lean) proves the bounded deletion test in `AttemptTable.deletion_iff`. |
 | How many extra standards are necessary? | [Silent](Silent.lean) proves the [inspection bound](../research/recognition.md#counting-extra-silent-standards) in `AttemptTable.Explains.inspection_bound`. [Inspection](Inspection.lean) proves `Inspection.cost_iff` and `Inspection.filing_rejected` for a family with exact cost. |
 | Which imperfect reports preserve decisions? | [ReportChoice](ReportChoice.lean) proves the directional test `Channel.substitutes_iff` and the equivalence with priority choice against full information in `Channel.aligned_iff_substitutes_id`. For [arbitrary files](../research/reservations.md#arbitrary-files-and-actual-choice) see `substitutes_all_iff`, `substitutes_id_iff_least` and `substitutes_id_iff_attained`. |

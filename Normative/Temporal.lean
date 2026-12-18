@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Data.Set.Lattice.Bounded
+public import Mathlib.Order.GaloisConnection.Defs
 
 /-!
 # Obligations over time
@@ -32,27 +33,29 @@ def Liveness (P : Set H) : Prop :=
 /-- There are both compliant and noncompliant explanations. -/
 def Pending (P : Set H) (i : I) : Prop := i ∈ seen E P ∧ i ∈ seen E Pᶜ
 
-theorem subset_hull (T : Set H) : T ⊆ hull E T :=
-  fun h hh _ hi => ⟨h, hh, hi⟩
+/-- Pooling the records from a family is left adjoint to collecting every
+history whose records lie in a given set. Their composite is the hull. -/
+theorem gc_seen : GaloisConnection (seen E) (fun R ↦ {h | E h ⊆ R}) :=
+  fun _ _ ↦ ⟨fun sub h ht _ hi ↦ sub ⟨h, ht, hi⟩, fun sub _ ⟨_, ht, hi⟩ ↦ sub ht hi⟩
 
-theorem seen_hull (T : Set H) : seen E (hull E T) = seen E T := by
-  ext i
-  exact ⟨fun ⟨_, hh, hi⟩ => hh hi, fun ⟨h, hh, hi⟩ => ⟨h, subset_hull E T hh, hi⟩⟩
+theorem seen_mono : Monotone (seen E) := (gc_seen E).monotone_l
+
+theorem hull_mono : Monotone (hull E) := (gc_seen E).monotone_u_comp_l
+
+theorem subset_hull (T : Set H) : T ⊆ hull E T := (gc_seen E).le_u_l T
+
+@[simp] theorem seen_hull (T : Set H) : seen E (hull E T) = seen E T :=
+  (gc_seen E).l_u_l_eq_l T
+
+@[simp] theorem hull_hull (T : Set H) : hull E (hull E T) = hull E T :=
+  (gc_seen E).u_l_u_eq_u (seen E T)
 
 theorem safety_iff (P : Set H) : Safety E P ↔ hull E P ⊆ P := by
-  constructor
-  · intro h t ht
-    by_contra hn
-    obtain ⟨_, hi, hbad⟩ := h t hn
-    exact hbad (ht hi)
-  · intro h t ht
-    exact Set.not_subset.mp fun hs => ht (h hs)
+  simp only [Safety, ← Set.not_subset, not_imp_not]
+  rfl
 
 theorem safety_hull (T : Set H) : Safety E (hull E T) := by
-  rw [safety_iff]
-  intro h hh
-  change E h ⊆ seen E (hull E T) at hh
-  rwa [seen_hull] at hh
+  rw [safety_iff, hull_hull]
 
 /-- The canonical safety and liveness decomposition. -/
 theorem decompose (P : Set H) :
@@ -71,25 +74,15 @@ theorem decompose (P : Set H) :
 theorem seen_subset_iff (T U : Set H) :
     seen E T ⊆ seen E U ↔ ∀ P, Safety E P → U ⊆ P → T ⊆ P := by
   constructor
-  · intro h P hp hup t ht
-    apply (safety_iff E P).mp hp
-    intro i hi
-    obtain ⟨u, hu, hui⟩ := h ⟨t, ht, hi⟩
-    exact ⟨u, hup hu, hui⟩
-  · rintro h _ ⟨t, ht, hi⟩
-    exact h _ (safety_hull E U) (subset_hull E U) ht hi
+  · intro h P hp hup
+    exact ((gc_seen E _ _).mp (h.trans (seen_mono E hup))).trans ((safety_iff E P).mp hp)
+  · exact fun h ↦ (gc_seen E _ _).mpr (h _ (safety_hull E U) (subset_hull E U))
 
 /-- The largest family with the observed records is the decisive test
 for a universal guarantee, even if the goal is outside safety. -/
 theorem robust_iff (T P : Set H) :
-    (∀ U, seen E U = seen E T → U ⊆ P) ↔ hull E T ⊆ P := by
-  constructor
-  · exact fun h => h _ (seen_hull E T)
-  · intro h U he u hu
-    apply h
-    change E u ⊆ seen E T
-    rw [← he]
-    exact subset_hull E U hu
+    (∀ U, seen E U = seen E T → U ⊆ P) ↔ hull E T ⊆ P :=
+  ⟨fun h ↦ h _ (seen_hull E T), fun h _ he ↦ ((gc_seen E _ _).mp he.le).trans h⟩
 
 /-- A single-history requirement is safety precisely when universal
 compliance can always be read from the family's possible records. -/
@@ -108,11 +101,15 @@ open Records
 
 variable {A : Type*}
 
+/-- An infinite sequence of observations indexed from zero. -/
 abbrev Trace (A : Type*) := ℕ → A
+/-- A finite observation together with its length. -/
 abbrev Prefix (A : Type*) := Σ n : ℕ, Fin n → A
 
+/-- The first `n` entries of a trace. -/
 def take (t : Trace A) (n : ℕ) : Prefix A := ⟨n, fun j => t j.val⟩
 
+/-- All finite prefixes of the trace, including the empty prefix. -/
 def prefixes (t : Trace A) : Set (Prefix A) := Set.range (take t)
 
 theorem agrees {t u : Trace A} {n : ℕ} (h : take t n ∈ prefixes u)
@@ -127,8 +124,10 @@ theorem agrees {t u : Trace A} {n : ℕ} (h : take t n ∈ prefixes u)
 /-- Position zero is the first opportunity to pay. By d allows d steps. -/
 def byDeadline (d : ℕ) : Set (Trace Bool) := {t | ∃ j < d, t j = true}
 
+/-- Traces with at least one payment, with no fixed deadline. -/
 def eventuallyPaid : Set (Trace Bool) := {t | ∃ j, t j = true}
 
+/-- The trace on which payment never occurs. -/
 def unpaid : Trace Bool := fun _ => false
 
 theorem deadline_safety (d : ℕ) : Safety prefixes (byDeadline d) := by
@@ -184,6 +183,7 @@ theorem payment_not_safety : ¬ Safety prefixes eventuallyPaid := by
 def datedRecords (h : ℕ × Trace Bool) : Set (ℕ × Prefix Bool) :=
   {i | i.1 = h.1 ∧ i.2 ∈ prefixes h.2}
 
+/-- A payment occurs within the announced number of steps. -/
 def onTime : Set (ℕ × Trace Bool) := {h | h.2 ∈ byDeadline h.1}
 
 /-- A varying, observable deadline gives a safety property. -/

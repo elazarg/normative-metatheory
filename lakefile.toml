@@ -2,8 +2,18 @@ name = "metatheory"
 version = "0.1.0"
 defaultTargets = ["Normative"]
 
+lintDriver = "batteries/runLinter"
+lintDriverArgs = ["Normative"]
+builtinLint = true
+
 [leanOptions]
 autoImplicit = false
+pp.unicode.fun = true
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+weak.linter.missingDocs = true
+# The copyright and license header checked by Mathlib is specific to that project.
+weak.linter.style.header = false
 
 [[require]]
 name = "mathlib"

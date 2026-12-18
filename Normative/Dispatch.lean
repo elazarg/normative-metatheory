@@ -16,7 +16,9 @@ def dispatch (K : Channel Bool (Option Bool)) : Procedure Bool (Option Bool) Boo
   available _ := Set.univ
   outcome s x := x == s
 
+/-- Dispatch without asking which gate the team is at. -/
 def skip := dispatch (Channel.read (fun _ => none))
+/-- Ask for the gate and use the reply. -/
 def radio := dispatch (Channel.read some)
 
 /-- The dispatcher heard the reply in the morning and has lost it by noon. -/
@@ -63,6 +65,7 @@ def unreliable := dispatch {
 /-- A correct report received after the deadline. -/
 def late := { radio with outcome := fun _ _ => false }
 
+/-- Require the dispatcher to check the gate. -/
 def requireCheck : Guidance Bool :=
   Guidance.compliance {()} (fun _ => {true})
 
@@ -109,13 +112,20 @@ theorem missed :
 
 /-- The code requires calling. Keeping a written record is optional. -/
 inductive Morning
-  | omit | call | log
+  /-- Skip the call. -/
+  | omit
+  /-- Call without keeping a record. -/
+  | call
+  /-- Call and write down the reply. -/
+  | log
 
+/-- The dispatch procedure available after the morning decision. -/
 def noon : Morning → Procedure Bool (Option Bool) Bool Bool
   | .omit => skip
   | .call => forgotten
   | .log => radio
 
+/-- Either form of calling satisfies the morning requirement. -/
 def mustCall : Guidance Morning :=
   Guidance.compliance {()} (fun _ => {Morning.call, Morning.log})
 

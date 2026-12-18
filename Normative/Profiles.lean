@@ -13,6 +13,7 @@ open Finset
 
 variable {L P I J : Type} [Fintype L] {C : L → Type}
 
+/-- Combine the active claims, tagging each name with its profile. -/
 def bundle (A : ∀ l, P → Finset (C l)) (s : P) : Finset (Σ l, C l) :=
   univ.sigma fun l ↦ A l s
 
@@ -34,6 +35,7 @@ theorem budget_sum [DecidableEq L] [∀ l, DecidableEq (C l)]
 
 variable [Preorder P] {f : L → P → ℕ}
 
+/-- Within each report, every pair of records is comparable by `r`. -/
 def Chains (B : Channel P I) (r : P → P → Prop) : Prop :=
   ∀ i, ∀ s ∈ B.cell i, ∀ t ∈ B.cell i, r s t ∨ r t s
 
@@ -56,7 +58,7 @@ theorem some_iff (hf : ∀ l, Monotone (f l)) (B : Channel P I) :
     exact ((priorities A B).mp ok i s hs t ht).imp (le s t) (le t s)
   · intro h
     refine ⟨fun _ ↦ ℕ, fun l s ↦ range (f l s),
-      fun l ↦ ⟨range_mono.comp (hf l), fun _ ↦ card_range _⟩, (priorities ..).mpr ?_⟩
+      fun l ↦ explains_range (hf l), (priorities ..).mpr ?_⟩
     intro i s hs t ht
     exact (h i s hs t ht).imp (fun le l ↦ range_mono (le l)) (fun le l ↦ range_mono (le l))
 
@@ -70,20 +72,17 @@ theorem every_iff [OrderBot P] (hf : ∀ l, Monotone (f l)) (B : Channel P I) :
   simp_rw [priorities]
   constructor
   · intro all i s hs t ht
-    have init (l) : Explains (f l) (fun x ↦ range (f l x)) :=
-      ⟨range_mono.comp (hf l), fun _ ↦ card_range _⟩
     have force (x y : P) (hx : x ∈ B.cell i) (hy : y ∈ B.cell i)
         (le : ∀ l, range (f l x) ⊆ range (f l y)) : ∀ l, distance (f l) x y = 0 := by
-      have best (l) := (sharp_bounds (hf l) x y _).mpr
-        ⟨((init l).bounds x y).1.trans ((init l).bounds x y).2, le_rfl⟩
-      choose A ha eq using best
+      choose A ha eq using fun l ↦ exists_loss_eq_distance (hf l) x y
       intro l
       rw [← eq l, card_eq_zero, sdiff_eq_empty_iff_subset]
       rcases all (fun _ ↦ ℕ ⊕ ℕ) A ha i x hx y hy with sub | sub
       · exact sub l
       · exact (eq_of_subset_of_card_le (sub l) (by
           rw [(ha l).2, (ha l).2]; simpa using card_le_card (le l))).symm.subset
-    exact (all (fun _ ↦ ℕ) _ init i s hs t ht).imp (force s t hs ht) (force t s ht hs)
+    exact (all _ _ (fun l ↦ explains_range (hf l)) i s hs t ht).imp
+      (force s t hs ht) (force t s ht hs)
   · intro h C A ha i s hs t ht
     have sub (x y) (le : ∀ l, distance (f l) x y = 0) (l) : A l x ⊆ A l y :=
       (forced_subset_iff (hf l) x y).mpr (le l) _ _ (ha l)
@@ -131,39 +130,27 @@ theorem replacement_iff [Nonempty L] (B : Channel P I) (D : Channel P J) :
       ∀ F : Set P, F.Finite → ∀ M, D.Solves (plans (bundle A)) F M →
         B.Solves (plans (bundle A)) F M) ↔
     ∀ K : Finset P, K.Nonempty → Assigned f K → B.Together K → D.Together K := by
-  simp_rw [Channel.substitutes_iff]
-  constructor
-  · intro h K ne mk
-    obtain ⟨C, A, ha, he⟩ := (assigned_iff K).mp mk
-    exact h C A ha K K.finite_toSet ne he
-  · intro test C A ha S hs ne he
-    have mk : Assigned f hs.toFinset :=
-      (assigned_iff ..).mpr ⟨C, A, ha, by rwa [hs.coe_toFinset]⟩
-    simpa using test hs.toFinset (by simpa) mk
+  simp_rw [Channel.substitutes_finset_iff, assigned_iff]
+  exact ⟨fun h K ne ⟨C, A, ha, he⟩ ↦ h C A ha K ne he,
+    fun h C A ha K ne he ↦ h K ne ⟨C, A, ha, he⟩⟩
 
+omit [DecidableEq L] in
 private theorem distribute {a b : L → ℕ} (le : ∀ l, a l ≤ b l)
     {k : ℕ} (lo : ∑ l, a l ≤ k) (hi : k ≤ ∑ l, b l) :
     ∃ m : L → ℕ, (∀ l, a l ≤ m l ∧ m l ≤ b l) ∧ ∑ l, m l = k := by
-  induction k using Nat.strong_induction_on with
-  | ind k ih =>
-    rcases lo.eq_or_lt with eq | lt
-    · exact ⟨a, fun l ↦ ⟨le_rfl, le l⟩, eq⟩
-    obtain ⟨m, hm, sum⟩ := ih (k - 1) (by omega) (by omega) (by omega)
-    have room : ∃ i, m i < b i := by
-      by_contra! full
-      have := sum_le_sum (s := univ) (fun i _ ↦ full i)
-      omega
-    obtain ⟨i, room⟩ := room
-    refine ⟨fun l ↦ m l + if l = i then 1 else 0, ?_, ?_⟩
-    · intro l
-      have := hm l
-      by_cases e : l = i
-      · subst l
-        simp
-        omega
-      · simpa [e]
-    · simp [sum_add_distrib, sum]
-      omega
+  classical
+  induction k, lo using Nat.le_induction with
+  | base => exact ⟨a, fun l ↦ ⟨le_rfl, le l⟩, rfl⟩
+  | succ k _ ih =>
+    obtain ⟨m, hm, sum⟩ := ih (Nat.le_of_succ_le hi)
+    obtain ⟨i, _, room⟩ := exists_lt_of_sum_lt (sum.trans_lt (Nat.lt_of_succ_le hi))
+    refine ⟨fun l ↦ m l + if l = i then 1 else 0, ?_, by simp [sum_add_distrib, sum]⟩
+    intro l
+    dsimp only
+    split
+    · subst l
+      exact ⟨(hm i).1.trans (Nat.le_succ _), room⟩
+    · exact hm l
 
 /-- The exact interval for several profiles. The lower endpoint adds
 the separate maxima. At the upper endpoint one may optimize each

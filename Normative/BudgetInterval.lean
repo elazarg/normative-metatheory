@@ -18,6 +18,7 @@ open Finset
 
 variable {C P : Type} [DecidableEq C] {a b : C} {S T : Finset C}
 
+/-- Replace `b` by `a` when this preserves the size of the set. -/
 def shift (a b : C) (S : Finset C) : Finset C :=
   if b ∈ S ∧ a ∉ S then insert a (S.erase b) else S
 
@@ -76,6 +77,7 @@ zero to both budgets. -/
 def advanceBudget (cells : Finset (Finset P)) (A : P → Finset C) :=
   cells.sup fun K ↦ #(K.biUnion A)
 
+/-- Worst budget when the planner can wait until the actual record is known. -/
 def delayedBudget (cells : Finset (Finset P)) (f : P → ℕ) :=
   cells.sup fun K ↦ K.sup f
 

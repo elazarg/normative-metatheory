@@ -20,30 +20,42 @@ abbrev Conduct (X : A → Type*) := ∀ a, Ranking (X a) × Guidance (X a)
 Rejection preserves force. The link from force to conduct is left open
 so that two theories can give different answers on the same stock. -/
 @[ext] structure System (S E N : Type*) (X : A → Type*) extends Dynamics S E where
+  /-- Standards in force at each situation. -/
   force : S → Set N
+  /-- The rankings and guidance supplied to each actor. -/
   conduct : S → Conduct X
+  /-- Rejected occurrences leave the stock unchanged. -/
   inertia : toDynamics.Inertial force
 
 /-- A kind fixes the allowed force maps and two common rules. Each rule
 can inspect only its specified input and the incoming stock. For a concrete
 choice of both rules see `Scheme.kind` in `Normative.Scheme`. -/
 structure Kind (S N : Type*) (X : A → Type*) (I J : Type*) where
+  /-- Admissible assignments of stocks to situations. -/
   stocks : Set (S → Set N)
+  /-- Determine conduct from the local input and stock. -/
   respond : I × Set N → Conduct X
+  /-- Test recognition from the occurrence input and the incoming stock. -/
   gate : J × Set N → Prop
 
 /-- Only actual edges in the frame are inputs to a recognition test. -/
 structure Occurrence (U : Frame S E) where
+  /-- Situation before the event. -/
   source : S
+  /-- The event attempted. -/
   event : E
+  /-- Situation after the event. -/
   target : S
+  /-- This transition belongs to the frame. -/
   possible : target ∈ U source event
 
 variable {X : A → Type*}
 
 namespace System
 
+/-- The actor's ranking at the specified situation. -/
 def value (k : System S E N X) (s : S) (a : A) := (k.conduct s a).1
+/-- The actor's choice rule at the specified situation. -/
 def guidance (k : System S E N X) (s : S) (a : A) := (k.conduct s a).2
 
 theorem recognized_of_change (k : System S E N X) {s t : S} {e : E}
@@ -54,8 +66,11 @@ variable {H : Type*} {p : H → S} {k : System H E N X} {l : System S E N X}
 
 /-- A summary that retains the same standards, actors, acts and labels. -/
 structure Projects (p : H → S) (k : System H E N X) (l : System S E N X) : Prop where
+  /-- The projection preserves and lifts both recognized and rejected steps. -/
   steps : Dynamics.Preserves p k.toDynamics l.toDynamics
+  /-- Representatives and their images agree on the live standards. -/
   force_eq (h : H) : k.force h = l.force (p h)
+  /-- Representatives and their images agree on every actor's ranking and guidance. -/
   conduct_eq (h : H) : k.conduct h = l.conduct (p h)
 
 theorem Projects.current (h : Projects p k l) :

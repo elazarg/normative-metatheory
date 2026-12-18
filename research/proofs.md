@@ -47,7 +47,7 @@ A definite verdict allows every set containing that verdict. Rank a ground for i
 
 [`History.least_compatible`](../Normative/PracticeImpact.lean) gives the least endorsement compatible with legal impact and practice. In a consistent instance there is also a **greatest compatible endorsement**. It contains exactly the view and duty pairs that can be endorsed in some explanation.
 
-Apply the [single-premise implication test](information.md#bounds-and-implications) after substituting practice into [`Supports`](../Normative/MoralView.lean). Mark pairs forbidden by legal additions and removals at practiced occurrences. If a backward implication has a practiced premise and an unpracticed conclusion, forbid its premise too. Propagate these prohibitions against the remaining arrows. The complement satisfies every implication and contains all required pairs by consistency. This gives a uniqueness test by equality with the least endorsement. An intermediate set must still be closed under the arrows.
+Apply the [single-premise implication test](information.md#bounds-and-implications) after substituting practice into [`Supports`](../Normative/Origins.lean). Mark pairs forbidden by legal additions and removals at practiced occurrences. If a backward implication has a practiced premise and an unpracticed conclusion, forbid its premise too. Propagate these prohibitions against the remaining arrows. The complement satisfies every implication and contains all required pairs by consistency. This gives a uniqueness test by equality with the least endorsement. An intermediate set must still be closed under the arrows.
 
 ### Which masks must the recognition test try?
 

@@ -169,17 +169,14 @@ def uniformObjective (v : S → I) (P : S → Set X) : Set (Set S) :=
 theorem uniformObjective_iff (v : S → I) (P : S → Set X) (T : Set S) :
     T ∈ uniformObjective v P ↔
       ∀ s ∈ T, ∀ t ∈ T, v s = v t → P s ⊆ P t ∨ P t ⊆ P s := by
-  constructor
-  · rintro ⟨R, h⟩ s hs t ht e
-    exact (h s hs).nested (e.symm ▸ h t ht)
-  · intro h
-    let K := Channel.read (fun s : T => v s.val)
-    let L := fun s : T => P s.val
-    have hr : K.AlignedObjective L (K.objective L) := by
-      refine K.objective_aligned L ?_
-      simp only [K, Channel.cell, Channel.read, Set.mem_ofPred_eq, Set.mem_singleton_iff]
-      exact fun i s hs t ht => h _ s.property _ t.property (hs.symm.trans ht)
-    exact ⟨_, fun s hs => hr (v s) ⟨s, hs⟩ rfl⟩
+  let K := Channel.read (fun s : T ↦ v s)
+  let L := fun s : T ↦ P s
+  have aligned (R : I → Ranking X) :
+      K.AlignedObjective L R ↔ ∀ s ∈ T, (R (v s)).Enforces (P s) :=
+    ⟨fun h s hs ↦ h _ ⟨s, hs⟩ rfl, fun h i s hi ↦ (show i = v s from hi).symm ▸ h _ s.property⟩
+  simp only [uniformObjective, Set.mem_ofPred_eq, ← aligned, Channel.alignedObjective_iff]
+  exact ⟨fun h s hs t ht he ↦ h _ ⟨s, hs⟩ rfl ⟨t, ht⟩ he,
+    fun h i s hs t ht ↦ h _ s.property _ t.property ((show i = v s from hs).symm.trans ht)⟩
 
 /-- Two records suffice to disprove the existence of an objective, even
 with infinitely many acts. Each need only certify the report and the two

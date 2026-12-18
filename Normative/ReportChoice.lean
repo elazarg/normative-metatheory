@@ -26,6 +26,11 @@ theorem solves_read (v : S → I) (L : S → Set X) (F : Set S) (M : Set X) :
     (read v).Solves L F M ↔ Policy.Feasible v L F M := by
   simp [Solves, Policy.feasible_iff, read, cell, Set.Nonempty, eq_comm]
 
+/-- Full information allows a separate choice at every situation. -/
+@[simp] theorem solves_id_iff (L : S → Set X) (F : Set S) (M : Set X) :
+    (read id).Solves L F M ↔ ∀ s ∈ F, (M ∩ L s).Nonempty := by
+  simp +contextual [Solves, read, cell, Set.Nonempty]
+
 /-- Every row rules out some act that all the others accept. -/
 def Essential (L : S → Set X) (A : Set S) : Prop :=
   ∀ s ∈ A, ∃ x, x ∉ L s ∧ ∀ t ∈ A, t ≠ s → x ∈ L t
@@ -179,7 +184,8 @@ theorem Solves.separating_subsets (hp : D.Solves L F M) (bad : ¬ K.Solves L F M
     by_cases e : t = s
     · exact e.symm ▸ hxs
     · exact ok t ⟨ht, e⟩
-  refine ⟨B, hb.trans sub, ha.subset hb, ⟨ne, ?_, hk, hd⟩, separating_menu (ha.subset hb) ne hk hd w⟩
+  refine ⟨B, hb.trans sub, ha.subset hb, ⟨ne, ?_, hk, hd⟩,
+    separating_menu (ha.subset hb) ne hk hd w⟩
   intro s hs
   obtain ⟨x, _, h⟩ := w s hs
   exact ⟨x, h⟩
@@ -202,6 +208,13 @@ theorem substitutes_iff (K : Channel S I) (D : Channel S J) (L : S → Set X) :
     obtain ⟨M, _, _, ok, bad⟩ := he.separates hf hb hk hn
     exact bad (h B hf M ok)
   · exact fun h _ hf _ hp ↦ hp.transfer hf h
+
+/-- A version of the replacement test indexed by finite sets of records. -/
+theorem substitutes_finset_iff (K : Channel S I) (D : Channel S J) (L : S → Set X) :
+    (∀ F : Set S, F.Finite → ∀ M, D.Solves L F M → K.Solves L F M) ↔
+    ∀ B : Finset S, B.Nonempty → Essential L B → K.Together B → D.Together B := by
+  rw [substitutes_iff]
+  exact ⟨fun h B ↦ h B B.finite_toSet, fun h B hb ↦ by simpa using h hb.toFinset⟩
 
 /-- With at most k acts, even on arbitrary files, only essential
 groups of at most k situations can obstruct replacement. -/
@@ -238,29 +251,25 @@ file and menu precisely when it supports a priority ranking. -/
 theorem aligned_iff_substitutes_id (K : Channel S I) (L : S → Set X) :
     (∃ R, K.AlignedObjective L R) ↔
       ∀ F : Set S, F.Finite → ∀ M, (read id).Solves L F M → K.Solves L F M := by
-  rw [alignedObjective_iff, substitutes_iff]
+  rw [alignedObjective_iff]
+  simp_rw [solves_id_iff]
   constructor
-  · rintro h B _ ⟨s, hs⟩ he ⟨i, sub⟩
-    refine ⟨s, fun t ht => ?_⟩
-    change s = t
-    by_contra hn
-    obtain ⟨x, hx, hx'⟩ := he s hs
-    obtain ⟨y, hy, hy'⟩ := he t ht
-    exact (h i s (sub hs) t (sub ht)).elim
-      (fun le => hy (le (hy' s hs hn))) (fun le => hx (le (hx' t ht (Ne.symm hn))))
+  · intro nested F hf M full i ne
+    obtain ⟨s, hs, minimal⟩ := (hf.inter_of_left _).exists_minimalFor L _ ne
+    obtain ⟨x, hx, ok⟩ := full s hs.1
+    refine ⟨x, hx, fun t ht ↦ ?_⟩
+    exact ((nested i s hs.2 t ht.2).elim id (minimal ht)) ok
   · intro h i s hs t ht
-    by_contra hn
-    obtain ⟨x, hx, hxt⟩ := not_subset.mp fun sub => hn (.inl sub)
-    obtain ⟨y, hy, hys⟩ := not_subset.mp fun sub => hn (.inr sub)
-    have ess : Essential L {s,t} := by
-      simp only [Essential, forall_mem_insert, forall_mem_singleton]
-      exact ⟨⟨y, hys, fun h => (h rfl).elim, fun _ => hy⟩,
-        ⟨x, hxt, fun _ => hx, fun h => (h rfl).elim⟩⟩
-    obtain ⟨u, hu⟩ := h {s,t} ((finite_singleton t).insert s) ⟨s, mem_insert _ _⟩ ess
-      ⟨i, pair_subset hs ht⟩
-    have us : u = s := hu (mem_insert _ _)
-    have ut : u = t := hu (mem_insert_of_mem _ rfl)
-    exact hxt (us.symm.trans ut ▸ hx)
+    by_contra! bad
+    obtain ⟨x, hx, hxt⟩ := not_subset.mp bad.1
+    obtain ⟨y, hy, hys⟩ := not_subset.mp bad.2
+    have full : ∀ u ∈ ({s, t} : Set S), (({x, y} : Set X) ∩ L u).Nonempty := by
+      simp only [forall_mem_insert, forall_mem_singleton]
+      exact ⟨⟨x, by simp, hx⟩, ⟨y, by simp, hy⟩⟩
+    obtain ⟨z, hz, ok⟩ := h _ ((finite_singleton _).insert _) _ full i ⟨s, by simp, hs⟩
+    rcases mem_insert_iff.mp hz with rfl | rfl
+    · exact hxt (ok t ⟨by simp, ht⟩)
+    · exact hys (ok s ⟨by simp, hs⟩)
 
 /-- For arbitrary files the extra requirement on priorities is
 attainment, even on infinite menus. -/
@@ -281,10 +290,8 @@ theorem substitutes_id_iff_attained (K : Channel S I) (L : S → Set X) :
     · obtain ⟨x, hx⟩ := hm
       exact ⟨x, mem_objective hx fun t ht feasible ↦ (ne ⟨t, ht, feasible⟩).elim⟩
   · rintro ⟨R, aligned, attained⟩ F M full i ⟨s, hs, _⟩
-    obtain ⟨z, hz, _⟩ := full s ⟨s, hs, rfl⟩
-    obtain ⟨x, hx⟩ := attained i M ⟨z, hz⟩
-    refine ⟨x, hx.1, fun t ht ↦ aligned i t ht.2 M ?_ hx⟩
-    obtain ⟨y, hy, ok⟩ := full t ⟨t, ht.1, rfl⟩
-    exact ⟨y, hy, ok t ⟨ht.1, rfl⟩⟩
+    rw [solves_id_iff] at full
+    obtain ⟨x, hx⟩ := attained i M (full s hs).left
+    exact ⟨x, hx.1, fun t ht ↦ aligned i t ht.2 M (full t ht.1) hx⟩
 
 end Normative.Channel

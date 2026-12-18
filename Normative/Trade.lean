@@ -17,11 +17,14 @@ open Finset
 
 variable {A : Type} [Fintype A] [DecidableEq A]
 
+/-- Sum the coefficients of sets disjoint from the test set. -/
 def avoid (f : Finset A → ℤ) (T : Finset A) :=
   ∑ X, if Disjoint X T then f X else 0
 
+/-- Total absolute weight of a signed family. -/
 def mass (f : Finset A → ℤ) := ∑ X, |f X|
 
+/-- Sum the coefficients of sets meeting the test set. -/
 def hit (f : Finset A → ℤ) (T : Finset A) := (∑ X, f X) - avoid f T
 
 @[simp] theorem avoid_empty (f : Finset A → ℤ) : avoid f ∅ = ∑ X, f X := by simp [avoid]
@@ -109,7 +112,8 @@ theorem avoid_delta (T S : Finset A) : avoid (delta T) S = if S = T then 1 else 
   by_cases hs : S ⊆ T
   · unfold avoid delta
     rw [delta_sum T S hs (fun R ↦ (-1) ^ R.card), sum_powerset_neg_one_pow_card]
-    simp [sdiff_eq_empty_iff_subset, show T ⊆ S ↔ S = T from ⟨fun h ↦ Subset.antisymm hs h, by rintro rfl; exact Subset.rfl⟩]
+    simp [sdiff_eq_empty_iff_subset, show T ⊆ S ↔ S = T from
+      ⟨Subset.antisymm hs, fun e ↦ e.symm.subset⟩]
   · rw [ite_eq_right (show S ≠ T from fun e ↦ hs (e ▸ Subset.rfl))]
     apply sum_eq_zero
     intro X _

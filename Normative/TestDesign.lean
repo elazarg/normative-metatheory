@@ -12,23 +12,32 @@ given an exact total. Each question returns the number still due. -/
 namespace Normative.Release.Design
 open Finset
 
+/-- Signed multiplicities indexed by ground sets and release profiles. -/
 abbrev Table (I E : Type) := Finset I → Finset E → ℤ
+/-- For each release set, the family of evidence records to test. -/
 abbrev Tests (I E : Type) := Finset E → Finset (Finset I)
 
 variable {I E : Type} [Fintype I] [DecidableEq I] [Fintype E] [DecidableEq E]
   {m : ℕ} {d : Tests I E}
 
+/-- Sum of all entries, allowing cancellation. -/
 def total (x : Table I E) := ∑ G, ∑ L, x G L
+/-- Sum of absolute multiplicities. -/
 def size (x : Table I E) := ∑ G, mass (x G)
+/-- Remaining multiplicity for each ground set after the releases in `W`. -/
 def surviving (x : Table I E) (W : Finset E) := fun G ↦ avoid (x G) W
+/-- Total surviving demand supported by the admitted evidence. -/
 def answer (x : Table I E) (W : Finset E) := hit (surviving x W)
 
+/-- A nonnegative table of total `m` with no claims lacking grounds. -/
 def Account (m : ℕ) (x : Table I E) : Prop :=
   (∀ G L, 0 ≤ x G L) ∧ x ∅ = 0 ∧ total x = m
 
+/-- Agreement on the chosen tests determines an account of known total. -/
 def Identifies (m : ℕ) (d : Tests I E) : Prop :=
   ∀ x y, Account m x → Account m y → (∀ W, ∀ B ∈ d W, answer x W B = answer y W B) → x = y
 
+/-- The tests detect every nonzero difference of two admissible accounts. -/
 def Detects (m : ℕ) (d : Tests I E) : Prop :=
   ∀ z, z ∅ = 0 → total z = 0 → size z ≤ 2 * m →
     (∀ W, ∀ B ∈ d W, answer z W B = 0) → z = 0
@@ -116,6 +125,7 @@ def Extra (I : Type) [Fintype I] [DecidableEq I] (m : ℕ) (W : Finset E) : Prop
     ((2 : ℤ) ^ T.card - 1) * 2 ^ W.card ≤ 2 * m
 
 open scoped Classical in
+/-- Use all small records and add the full record exactly when `Extra` holds. -/
 noncomputable def optimal (m : ℕ) : Tests I E := fun W ↦
   if Extra I m W then insert univ (small m W) else small m W
 
@@ -318,7 +328,8 @@ private theorem slice_minimum [Nonempty I] (h : Detects m d) (W : Finset E) :
     obtain ⟨i⟩ := ‹Nonempty I›
     obtain ⟨B, hb, miss, _⟩ := extra_record h ex i
     have inc := insert_subset hb sub
-    have eq : #(insert univ (small m W : Finset (Finset I))) = #(insert B (small m W : Finset (Finset I))) := by
+    have eq : #(insert univ (small m W : Finset (Finset I))) =
+        #(insert B (small m W : Finset (Finset I))) := by
       rw [card_insert_of_notMem (by simp), card_insert_of_notMem miss]
     refine ⟨eq.le.trans (card_le_card inc), ?_⟩
     intro same
@@ -332,6 +343,7 @@ private theorem slice_minimum [Nonempty I] (h : Detects m d) (W : Finset E) :
     rwa [all] at exactly
   · exact ⟨card_le_card sub, fun he ↦ eq_of_subset_of_card_le sub he.ge⟩
 
+/-- Total number of evidence and release pairs tested. -/
 def cost (d : Tests I E) := ∑ W, (d W).card
 
 /-- The prescribed design identifies all accounts, and every identifying
@@ -358,7 +370,8 @@ theorem small_iff {B : Finset I} {W : Finset E} {t : ℕ}
   have h (n : ℕ) : (2 : ℤ) ^ n ≤ 2 * m ↔ n ≤ t := by
     constructor
     · intro le
-      exact Nat.le_of_lt_succ ((pow_lt_pow_iff_right₀ (by decide : (1 : ℤ) < 2)).mp (le.trans_lt hi))
+      exact Nat.le_of_lt_succ
+        ((pow_lt_pow_iff_right₀ (by decide : (1 : ℤ) < 2)).mp (le.trans_lt hi))
     · intro le
       exact (pow_le_pow_right₀ (by decide) le).trans lo
   rw [h]
@@ -388,7 +401,8 @@ theorem extra_iff [Nonempty I] {W : Finset E} {t : ℕ}
       unfold k
       omega
     exact ⟨hw, wt, (mul_le_mul_of_nonneg_right
-      (sub_le_sub (pow_le_pow_right₀ (by decide : (1 : ℤ) ≤ 2) low) le_rfl) (pow_nonneg (by decide) _)).trans cheap⟩
+      (sub_le_sub (pow_le_pow_right₀ (by decide : (1 : ℤ) ≤ 2) low) le_rfl)
+      (pow_nonneg (by decide) _)).trans cheap⟩
   · rintro ⟨hw, wt, cheap⟩
     have kp : 0 < k := lt_min (Fintype.card_pos) (Nat.succ_pos _)
     obtain ⟨T, _, _, hk⟩ := exists_subsuperset_card_eq (empty_subset (univ : Finset I))

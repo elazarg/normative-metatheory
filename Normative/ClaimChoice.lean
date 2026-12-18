@@ -23,10 +23,13 @@ variable {P I C : Type*} {A : P → Finset C}
 /-- Plans that cover the claims established at a given record. -/
 def plans (A : P → Finset C) (s : P) : Set (Finset C) := {B | A s ⊆ B}
 
+theorem plans_subset_plans {B : P → Finset C} {s t : P} :
+    plans A s ⊆ plans B t ↔ B t ⊆ A s :=
+  ⟨fun h ↦ h (show A s ∈ plans A s from Subset.rfl), fun h _ hb ↦ h.trans hb⟩
+
 theorem plans_subset_iff (A : P → Finset C) (s t : P) :
     plans A s ⊆ plans A t ↔ A t ⊆ A s :=
-  ⟨fun h => h (show A s ∈ plans A s from Finset.Subset.rfl),
-   fun h _ hb => h.trans hb⟩
+  plans_subset_plans
 
 /-- One priority ranking per report for every possible menu of plans. -/
 theorem objective_iff (K : Channel P I) (A : P → Finset C) :
@@ -69,10 +72,7 @@ theorem guaranteed_budget_iff (hf : Monotone f) (s t : P) (b : ℕ) :
   classical
   constructor
   · intro h
-    have ha : Explains f (fun p => range (f p)) :=
-      ⟨range_mono.comp hf, fun _ => card_range _⟩
-    have lo := (ha.bounds s t).1.trans (ha.bounds s t).2
-    obtain ⟨A, hA, eq⟩ := (sharp_bounds hf s t _).mpr ⟨lo, le_rfl⟩
+    obtain ⟨A, hA, eq⟩ := exists_loss_eq_distance hf s t
     simpa only [hA.2, eq] using (joint_budget_iff ..).mp (h _ A hA)
   · intro h C A hA
     apply (joint_budget_iff ..).mpr
@@ -103,7 +103,7 @@ omit [OrderBot P] in
 /-- No report is needed in at least one explanation, whatever the counts. -/
 theorem some_objective (hf : Monotone f) (K : Channel P I) :
     ∃ A : P → Finset ℕ, Explains f A ∧ ∃ R, K.AlignedObjective (plans A) R := by
-  refine ⟨fun p => range (f p), ⟨range_mono.comp hf, fun _ => card_range _⟩,
+  refine ⟨_, explains_range hf,
     (objective_iff ..).mpr fun _ s _ t _ => ?_⟩
   exact (le_total (f s) (f t)).imp (fun h => range_mono h) (fun h => range_mono h)
 
@@ -126,13 +126,12 @@ theorem shared_objective_iff [OrderTop P] (hA : Explains f A) (K : Channel P I) 
   classical
   constructor
   · rintro ⟨R, h⟩ s
-    by_contra bad
-    obtain ⟨a, ha⟩ := nonempty_of_ne_empty (show A s ≠ ∅ by
-      intro e
-      exact bad (.inl ((hA.2 s).symm.trans (card_eq_zero.mpr e))))
-    obtain ⟨b, hb, hn⟩ := (ssubset_iff_of_subset (hA.1 (le_top : s ≤ ⊤))).mp
-      ⟨hA.1 le_top, fun le => bad (.inr (by
-        rw [← hA.2, ← hA.2, Finset.Subset.antisymm le (hA.1 le_top)]))⟩
+    by_contra! bad
+    rw [← hA.2, ← hA.2] at bad
+    obtain ⟨a, ha⟩ := card_pos.mp (Nat.pos_of_ne_zero bad.1)
+    obtain ⟨b, hb⟩ := sdiff_nonempty_of_card_lt_card
+      ((card_le_card (hA.1 (le_top : s ≤ ⊤))).lt_of_ne bad.2)
+    obtain ⟨hb, hn⟩ := mem_sdiff.mp hb
     let σ := Equiv.swap a b
     let B := fun t => (A t).image σ
     have hB : Explains f B :=
@@ -142,37 +141,32 @@ theorem shared_objective_iff [OrderTop P] (hA : Explains f A) (K : Channel P I) 
       refine eq_of_subset_of_card_le ?_ (by rw [hA.2, hB.2])
       intro c hc
       obtain ⟨u, hu, rfl⟩ := mem_image.mp hc
-      by_cases ea : u = a
-      · simpa [σ, ea] using hb
-      by_cases eb : u = b
-      · simpa [σ, eb] using hA.1 (le_top : s ≤ ⊤) ha
-      rwa [show σ u = u from Equiv.swap_apply_of_ne_of_ne ea eb]
+      simp only [σ, Equiv.swap_apply_def]
+      split_ifs
+      · exact hb
+      · exact hA.1 le_top ha
+      · exact hu
     obtain ⟨i, hi⟩ := K.total s
     have comp := (h A hA rfl i s hi).nested (h B hB top i s hi)
-    rw [plans] at comp
-    have eq : B s = A s := by
-      rcases comp with sub | sub
-      · exact eq_of_subset_of_card_le (sub (show A s ∈ plans A s from Finset.Subset.rfl))
-          (by rw [hA.2, hB.2])
-      · exact (eq_of_subset_of_card_le (sub (show B s ∈ plans B s from Finset.Subset.rfl))
-          (by rw [hA.2, hB.2])).symm
+    have size : #(A s) = #(B s) := (hA.2 s).trans (hB.2 s).symm
+    have eq : B s = A s := comp.elim
+      (fun h ↦ eq_of_subset_of_card_le (plans_subset_plans.mp h) size.le)
+      (fun h ↦ (eq_of_subset_of_card_le (plans_subset_plans.mp h) size.ge).symm)
     exact hn (eq ▸ (show b ∈ B s from mem_image.mpr ⟨a, ha, Equiv.swap_apply_left a b⟩))
   · intro h
-    have fixed (B : P → Finset C) (hB : Explains f B) (top : B ⊤ = A ⊤) (s : P) :
-        B s = if f s = 0 then ∅ else A ⊤ := by
+    have fixed {B : P → Finset C} (hB : Explains f B) (s : P) :
+        B s = if f s = 0 then ∅ else B ⊤ := by
       split
       · exact card_eq_zero.mp ((hB.2 s).trans (by assumption))
-      · rw [← top]
-        exact eq_of_subset_of_card_le (hB.1 le_top) (by
+      · exact eq_of_subset_of_card_le (hB.1 le_top) (by
           rw [hB.2, hB.2, (h s).resolve_left (by assumption)])
-    have nested : ∀ s t, f s ≤ f t → A s ⊆ A t := by
-      intro s t le
-      rw [fixed A hA rfl s, fixed A hA rfl t]
-      split_ifs <;> first | exact empty_subset _ | exact Finset.Subset.rfl | omega
-    obtain ⟨R, hr⟩ := (objective_iff K A).mpr fun _ s _ t _ =>
-      (le_total (f s) (f t)).imp (nested s t) (nested t s)
-    refine ⟨R, fun B hB top => ?_⟩
-    have eq : B = A := funext fun s => (fixed B hB top s).trans (fixed A hA rfl s).symm
-    exact eq.symm ▸ hr
+    obtain ⟨R, hr⟩ := (objective_iff K A).mpr fun _ s _ t _ ↦ by
+      rw [fixed hA s]
+      split
+      · exact .inl (empty_subset _)
+      · exact .inr (hA.1 le_top)
+    refine ⟨R, fun B hB top ↦ ?_⟩
+    have eq : B = A := funext fun s ↦ by rw [fixed hB s, fixed hA s, top]
+    rwa [eq]
 
 end Normative.Recovery

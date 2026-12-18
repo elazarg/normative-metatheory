@@ -39,6 +39,7 @@ theorem split_groups [DecidableEq C] (ha : Explains f A) (F : P → Finset C)
     exact (hd hi hj ne).mono inter_subset_right inter_subset_right
   rw [← card_biUnion dis, ← inter_biUnion, card_inter_add_card_sdiff, ha.2]
 
+/-- A claim name records either its assigned record and index or its residual index. -/
 abbrev Label (P : Type) := (Σ _ : P, ℕ) ⊕ ℕ
 
 /-- Separate initial segments give names without imposing any
@@ -100,7 +101,8 @@ theorem budget_at_least_iff (f : P → ℕ) (K : Finset P) (b : ℕ) :
     let F := fun i ↦ (K.biUnion A).filter fun c ↦ owner c = i
     have dis : (K : Set P).PairwiseDisjoint F := by
       intro i _ j _ ne
-      exact disjoint_left.mpr fun _ hi hj ↦ ne ((mem_filter.mp hi).2.symm.trans (mem_filter.mp hj).2)
+      exact disjoint_left.mpr fun _ hi hj ↦
+        ne ((mem_filter.mp hi).2.symm.trans (mem_filter.mp hj).2)
     have present (i) : F i ⊆ A i := by
       intro c hc
       obtain ⟨h, eq⟩ := mem_filter.mp hc
@@ -150,6 +152,7 @@ theorem markers_for_iff {S : Finset P} (sub : S ⊆ K) :
     · intro t ht ne
       simp [hd i hi t ht ne]
 
+/-- Every record in the file can be given a private claim. -/
 abbrev Markers (f : P → ℕ) (K : Finset P) := MarkersFor f K K
 
 theorem markers_iff (f : P → ℕ) (K : Finset P) :
@@ -164,14 +167,8 @@ theorem replacement_iff {I J : Type} (f : P → ℕ) (B : Channel P I) (D : Chan
     (∀ (C : Type) (A : P → Finset C), Explains f A →
       ∀ F : Set P, F.Finite → ∀ M, D.Solves (plans A) F M → B.Solves (plans A) F M) ↔
     ∀ K : Finset P, K.Nonempty → Markers f K → B.Together K → D.Together K := by
-  simp_rw [Channel.substitutes_iff]
-  constructor
-  · intro h K ne mk
-    obtain ⟨C, A, ha, he⟩ := (markers_iff f K).mp mk
-    exact h C A ha K K.finite_toSet ne he
-  · intro test C A ha S hs ne he
-    have mk : Markers f hs.toFinset :=
-      (markers_iff ..).mpr ⟨C, A, ha, by rwa [hs.coe_toFinset]⟩
-    simpa using test hs.toFinset (by simpa) mk
+  simp_rw [Channel.substitutes_finset_iff, markers_iff]
+  exact ⟨fun h K ne ⟨C, A, ha, he⟩ ↦ h C A ha K ne he,
+    fun h C A ha K ne he ↦ h K ne ⟨C, A, ha, he⟩⟩
 
 end Normative.Recovery

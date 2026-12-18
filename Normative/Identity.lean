@@ -44,17 +44,12 @@ private theorem number_subsets (nested : ∀ x y, (A x).card ≤ (A y).card → 
       exact hn (hmin hj sub hix)
     obtain ⟨r, hs, hA⟩ := ih (s.erase i) (erase_ssubset hi)
     let l := fun j => if j = i then (s.erase i).card else r j
-    have agree (t : Finset C) (ht : t ⊆ s.erase i) : t.image l = t.image r := by
-      apply image_congr
-      intro j hj
-      exact ite_eq_right (mem_erase.mp (ht hj)).1
+    have agree (t : Finset C) (ht : t ⊆ s.erase i) : t.image l = t.image r :=
+      image_congr fun _ hj ↦ ite_eq_right (mem_erase.mp (ht hj)).1
     have full : s.image l = range s.card := by
-      calc
-        _ = (insert i (s.erase i)).image l := by rw [insert_erase hi]
-        _ = insert (s.erase i).card (range (s.erase i).card) := by
-          rw [image_insert, agree _ Finset.Subset.rfl, hs]
-          simp [l]
-        _ = _ := by rw [← range_add_one, card_erase_add_one hi]
+      rw [← insert_erase hi, image_insert, agree _ Finset.Subset.rfl, hs,
+        card_insert_of_notMem (notMem_erase _ _), range_add_one]
+      simp [l]
     refine ⟨l, full, ?_⟩
     intro x hx
     by_cases has : i ∈ A x

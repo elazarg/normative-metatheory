@@ -56,6 +56,7 @@ theorem authorized_mono (h : c.authorized B w) (sub : B ⊆ L) :
     rintro n ⟨k, hk, hn⟩
     exact ⟨k, le hk, hn⟩
 
+/-- A permanent token transmits itself through every authorized event. -/
 def Permanent (g : N) : Prop := ∀ e, g ∈ c.sends e g
 
 theorem persists (pg : c.Permanent g) (hg : g ∈ B) (w : List E) :
@@ -78,8 +79,11 @@ theorem permanent_suffix (pg : c.Permanent g) (hg : g ∈ B)
 /-- Generate words using only the observed table at the permanent basis.
 Concatenation of two authorized words uses persistence of the founder. -/
 inductive Forced (a : List E → Y) : List E → Prop where
+  /-- The empty word is always authorized. -/
   | empty : Forced a []
+  /-- Concatenate two words forced at the permanent basis. -/
   | concat {w v : List E} : Forced a w → Forced a v → Forced a (v ++ w)
+  /-- A detectable change forces authorization of the newest event. -/
   | change {w v : List E} {e : E} : Forced a w → a (v ++ e :: w) ≠ a (v ++ w) → Forced a (e :: w)
 
 theorem forced_authorized (read : Set N → Y) (pg : c.Permanent g)

@@ -41,8 +41,11 @@ theorem cumulative_injective [AddCancelCommMonoid M] :
 
 /-- Claims may share a release profile and need not have the same demand. -/
 structure Account (C E : Type*) where
+  /-- Claims present before any releases. -/
   live : Finset C
+  /-- Acts that release each claim. -/
   profile : C → Finset E
+  /-- Number of units consumed by each claim. -/
   demand : C → ℕ
 
 variable [DecidableEq E] (a : Account C E) (b : Account D E)
@@ -65,35 +68,44 @@ theorem allocation_iff (W : Finset E) (budget : ℕ) :
   rw [Allocation, Function.Embedding.nonempty_iff_card_le, Fintype.card_sigma]
   simp only [Fintype.card_fin, sum_coe_sort, remaining]
 
-variable [Fintype E]
-
-theorem remaining_eq (W : Finset E) :
-    remaining a W = cumulative (grouped a) Wᶜ := by
-  unfold cumulative grouped
+/-- Any finite set covering the live profiles suffices as the universe of releases. -/
+theorem remaining_eq_sdiff {U : Finset E} (hu : a.live.biUnion a.profile ⊆ U) (W : Finset E) :
+    remaining a W = cumulative (grouped a) (U \ W) := by
+  unfold cumulative grouped remaining
   rw [sum_fiberwise_eq_sum_filter]
-  simp only [remaining, mem_powerset, subset_compl_iff_disjoint_right]
+  refine congrArg (fun s ↦ ∑ c ∈ s, a.demand c) (filter_congr fun c hc ↦ ?_)
+  have sub := (subset_biUnion_of_mem a.profile hc).trans hu
+  rw [mem_powerset]
+  exact (le_sdiff.trans (and_iff_right sub)).symm
 
-/-- The two accounts may even use different claim identities. -/
+theorem remaining_eq [Fintype E] (W : Finset E) :
+    remaining a W = cumulative (grouped a) Wᶜ := by
+  rw [compl_eq_univ_sdiff]
+  exact remaining_eq_sdiff a (subset_univ _) W
+
+/-- The two accounts may use different claim identities and the type of acts may be infinite. -/
 theorem remaining_eq_iff : remaining a = remaining b ↔ grouped a = grouped b := by
+  let U := a.live.biUnion a.profile ∪ b.live.biUnion b.profile
+  have ha : a.live.biUnion a.profile ⊆ U := subset_union_left
+  have hb : b.live.biUnion b.profile ⊆ U := subset_union_right
   constructor
   · intro h
     apply cumulative_injective
     funext S
-    simpa only [remaining_eq, compl_compl] using congrFun h Sᶜ
+    have hS := congrFun h ((U ∪ S) \ S)
+    rwa [remaining_eq_sdiff a (ha.trans subset_union_left),
+      remaining_eq_sdiff b (hb.trans subset_union_left),
+      Finset.sdiff_sdiff_self_left, inter_eq_right.mpr subset_union_right] at hS
   · intro h
     funext W
-    rw [remaining_eq, remaining_eq, h]
+    rw [remaining_eq_sdiff a ha, remaining_eq_sdiff b hb, h]
 
 theorem observations_iff :
     (∀ W n, remaining a W ≤ n ↔ remaining b W ≤ n) ↔ grouped a = grouped b := by
   rw [← remaining_eq_iff]
-  constructor
-  · intro h
-    funext W
-    exact le_antisymm ((h W _).mpr le_rfl) ((h W _).mp le_rfl)
-  · intro h W n
-    rw [h]
+  exact ⟨fun h ↦ funext fun W ↦ eq_of_forall_ge_iff (h W), fun h W n ↦ by rw [h]⟩
 
+/-- Each live claim consumes one unit. -/
 def units (profile : C → Finset E) (live : Finset C) : Account C E :=
   ⟨live, profile, fun _ => 1⟩
 
@@ -107,11 +119,10 @@ theorem units_injective_iff (profile : C → Finset E) :
   · intro h c d he
     have hs : ({c} : Finset C) = {d} := by
       apply h
-      apply (remaining_eq_iff _ _).mpr
-      funext L
-      unfold grouped
-      rw [sum_filter, sum_filter]
-      by_cases hx : profile d = L <;> simp [units, he, hx]
+      funext W
+      dsimp only [remaining, units]
+      rw [sum_filter, sum_filter, sum_singleton, sum_singleton]
+      simp [he]
     simpa using hs
   · intro h s t hs
     have hg := (remaining_eq_iff (units profile s) (units profile t)).mp hs

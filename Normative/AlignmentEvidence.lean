@@ -2,7 +2,6 @@ module
 
 public import Normative.Alignment
 public import Normative.Explanation
-public import Mathlib.Logic.Relation
 
 /-!
 # Evidence for alignment
@@ -27,19 +26,15 @@ def Fits (R : Ranking X) (D F : X → X → Prop) : Prop :=
 when we only observe the selected act and know it was offered. -/
 theorem observed_choice_iff (R : Ranking X) {M : Set X} {x : X} (hx : x ∈ M) :
     x ∈ R.maximal.choose M ↔ ∀ y ∈ M, ¬ R.Strict y x := by
-  exact ⟨fun h y hy hs => hs.2 (h.2 y hy hs.1),
-    fun h => ⟨hx, fun y hy hyx => Classical.byContradiction fun hn => h y hy ⟨hyx, hn⟩⟩⟩
+  simp [maximal, Guidance.pairwise, Strict, hx]
 
 /-- The least preorder containing the required comparisons. -/
-def generated (D : X → X → Prop) : Ranking X where
-  ge x y := x = y ∨ TransGen D x y
-  refl _ := .inl rfl
-  trans := by
-    rintro x y z (rfl | h) k
-    · exact k
-    rcases k with rfl | k
-    · exact .inr h
-    exact .inr (h.trans k)
+def generated (D : X → X → Prop) : Ranking X :=
+  ofTransitive (TransGen D)
+
+theorem generated_ge_iff (D : X → X → Prop) (x y : X) :
+    (generated D).ge x y ↔ x = y ∨ TransGen D x y :=
+  (Relation.reflGen_iff _ x y).trans (or_congr eq_comm Iff.rfl)
 
 theorem Fits.path (h : R.Fits D F) {x y : X} (p : TransGen D x y) : R.Strict x y := by
   induction p with
@@ -47,16 +42,8 @@ theorem Fits.path (h : R.Fits D F) {x y : X} (p : TransGen D x y) : R.Strict x y
   | tail _ he ih => exact ih.trans (h.1 _ _ he)
 
 theorem generated_strict (ha : ∀ x, ¬ TransGen D x x) (x y : X) :
-    (generated D).Strict x y ↔ TransGen D x y := by
-  constructor
-  · rintro ⟨rfl | p, hn⟩
-    · exact (hn (.inl rfl)).elim
-    exact p
-  · intro p
-    refine ⟨.inr p, ?_⟩
-    rintro (rfl | q)
-    · exact ha _ p
-    exact ha _ (p.trans q)
+    (generated D).Strict x y ↔ TransGen D x y :=
+  strict_ofTransitive ha x y
 
 /-- Consistency amounts to two tests on nonempty paths. -/
 theorem fits_iff (D F : X → X → Prop) :
@@ -122,17 +109,10 @@ theorem aligned_iff_barred (hk : k ∈ c.models) (hl : l ∈ d.models) :
       ∀ s a x, .barred a x ∈ l.observed s → .barred a x ∈ k.observed s := by
   constructor
   · exact fun h s a x hx hx' => hx (h s a {x} hx')
-  · intro h s a M x hx
+  · intro h s a
     obtain ⟨_, _, hc⟩ := byUpperSet hk s a
     obtain ⟨_, _, hd⟩ := byUpperSet hl s a
-    have ht := h s a x
-    change x ∉ (l.conduct s a).2.choose {x} → x ∉ (k.conduct s a).2.choose {x} at ht
-    change x ∈ (k.conduct s a).2.choose M at hx
-    change x ∈ (l.conduct s a).2.choose M
-    rw [hc] at hx
-    rw [hd, hc] at ht
-    rw [hd]
-    exact ⟨hx.1, (Classical.byContradiction fun hn => ht (fun h => hn h.2) ⟨rfl, hx.2⟩)⟩
+    exact (Guidance.refines_iff_singletons hc hd).mpr fun x ↦ not_imp_not.mp (h s a x)
 
 /-- With independent data, every source explanation refines every target
 exactly when possible target prohibitions are forced at the source. -/

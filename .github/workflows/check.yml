@@ -21,6 +21,8 @@ jobs:
           auto-config: false
           build: true
           use-mathlib-cache: true
+      - name: Lint the Lean library
+        run: lake --wfail lint
       - name: Check the anonymous examples
         run: lake env python3 experiment/inputs.py --check
       - name: Check the recognition examples

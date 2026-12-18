@@ -65,6 +65,7 @@ def produced (k : System (List E) E N X) (J : Set E) (M : List E → Set N) :
 def Impact (D : Set N) (J : Set E) (k m : System (List E) E N X) : Prop :=
   m.possible = tree ∧ ∀ w, k.force w ∩ D = produced k J m.force w ∩ D
 
+/-- No duty in scope is present at the root, and each new one arises through an event in `J`. -/
 def Pedigree (D : Set N) (J : Set E) (k : System (List E) E N X) : Prop :=
   k.force [] ∩ D = ∅ ∧ ∀ w e n, n ∈ D → n ∈ k.force (e :: w) → n ∉ k.force w → e ∈ J
 
@@ -76,44 +77,98 @@ theorem Impact.bound (h : Impact D J k m) (w : List E) : k.force w ∩ D ⊆ m.f
   | nil => exact fun _ hn ↦ False.elim hn.1
   | cons => exact fun _ hn ↦ hn.1.1
 
+/-- At the next step a moral duty either continues an existing institutional
+duty or originates in a recognized event. -/
+theorem Impact.mem_cons_iff (h : Impact D J k m) (w : List E) (e : E) {n : N} (hd : n ∈ D) :
+    n ∈ k.force (e :: w) ↔ n ∈ m.force (e :: w) ∧
+      (n ∈ k.force w ∨ (e ∈ J ∧ e :: w ∈ k.recognized w e ∧ n ∉ m.force w)) := by
+  have eq (u) := Set.ext_iff.mp (h.2 u) n
+  simp only [mem_inter_iff, hd, and_true] at eq
+  rw [eq, eq w]
+  rfl
+
 theorem Impact.pedigree (h : Impact D J k m) : Pedigree D J k := by
   refine ⟨by rw [h.2]; simp [produced], ?_⟩
   intro w e n hd hn fresh
-  have hit : n ∈ produced k J m.force (e :: w) ∩ D := h.2 _ ▸
-    (show n ∈ k.force (e :: w) ∩ D from ⟨hn, hd⟩)
-  rcases hit.1.2 with old | seed
-  · have prior : n ∈ k.force w ∩ D := (h.2 w).symm ▸
-      (show n ∈ produced k J m.force w ∩ D from ⟨old, hd⟩)
-    exact (fresh prior.1).elim
-  · exact seed.1
+  exact (((h.mem_cons_iff w e hd).mp hn).2.resolve_left fresh).1
+
+/-- The local constraints imposed on a candidate table of moral duties. -/
+structure Supports (D : Set N) (J : Set E) (k : System (List E) E N X)
+    (M : List E → Set N) : Prop where
+  /-- Every live institutional duty in scope is morally binding. -/
+  live : ∀ w, k.force w ∩ D ⊆ M w
+  /-- A newly imposed duty was absent from the preceding moral stock. -/
+  prior : ∀ w e n, n ∈ D → n ∈ k.force (e :: w) → n ∉ k.force w → n ∉ M w
+  /-- A duty that lapses must also leave the moral stock. -/
+  ends : ∀ w e n, n ∈ D → n ∈ k.force w → n ∉ k.force (e :: w) → n ∉ M (e :: w)
+  /-- A later moral duty absent from the institution must already have held. -/
+  back : ∀ w e n, n ∈ D → e ∈ J → e :: w ∈ k.recognized w e →
+    n ∉ k.force (e :: w) → n ∈ M (e :: w) → n ∈ M w
+
+theorem impact_iff_supports {k m : System (List E) E N X} {D : Set N} {J : Set E}
+    (frame : k.possible = tree) (mf : m.possible = tree) :
+    Impact D J k m ↔ Pedigree D J k ∧ Supports D J k m.force := by
+  constructor
+  · intro h
+    refine ⟨h.pedigree, h.bound, ?_, ?_, ?_⟩
+    · intro w e n hd hn old
+      exact (((h.mem_cons_iff w e hd).mp hn).2.resolve_left old).2.2
+    · intro w e n hd old gone hn
+      exact gone ((h.mem_cons_iff w e hd).mpr ⟨hn, .inl old⟩)
+    · intro w e n hd hj hr absent hn
+      by_contra fresh
+      exact absent ((h.mem_cons_iff w e hd).mpr ⟨hn, .inr ⟨hj, hr, fresh⟩⟩)
+  · rintro ⟨⟨root, adds⟩, h⟩
+    refine ⟨mf, fun w => ?_⟩
+    induction w with
+    | nil => simp [root, produced]
+    | cons e w ih =>
+      ext n
+      by_cases hd : n ∈ D
+      · have eq := Set.ext_iff.mp ih n
+        simp only [mem_inter_iff, hd, and_true] at eq ⊢
+        simp only [produced, mem_ofPred_eq, ← eq]
+        constructor
+        · intro hn
+          refine ⟨h.live _ ⟨hn, hd⟩, ?_⟩
+          by_cases old : n ∈ k.force w
+          · exact .inl old
+          have edge : e :: w ∈ k.possible w e := by rw [frame]; exact rfl
+          exact .inr ⟨adds w e n hd hn old,
+            k.recognized_of_change edge (fun he => old (he ▸ hn)), h.prior w e n hd hn old⟩
+        · rintro ⟨hn, old | ⟨hj, hr, fresh⟩⟩
+          · by_contra gone
+            exact h.ends w e n hd old gone hn
+          · by_contra absent
+            exact fresh (h.back w e n hd hj hr absent hn)
+      · simp [hd]
+
+/-- A prescribed table of moral duties can be realized exactly when it
+satisfies the local constraints and the institutional duties have a pedigree. -/
+theorem exists_impact_force_iff (frame : k.possible = tree) (M : List E → Set N) :
+    (∃ m, Impact D J k m ∧ m.force = M) ↔ Pedigree D J k ∧ Supports D J k M := by
+  constructor
+  · rintro ⟨m, h, rfl⟩
+    exact (impact_iff_supports frame h.1).mp h
+  · intro h
+    let m : System (List E) E N X :=
+      { toDynamics := Dynamics.mark tree (fun _ _ _ ↦ True)
+        force := M
+        conduct := k.conduct
+        inertia := fun _ _ _ h ↦ (h.2 trivial).elim }
+    have mf : m.possible = tree := Dynamics.possible_mark _ _
+    exact ⟨m, (impact_iff_supports frame mf).mpr h, rfl⟩
 
 /-- Forgetting an unrestricted moral system leaves precisely a test on origins. -/
 theorem hidden_impact_iff (frame : k.possible = tree) (D : Set N) (J : Set E) :
     (∃ m, Impact D J k m) ↔ Pedigree D J k := by
   refine ⟨fun ⟨_,h⟩ ↦ h.pedigree, ?_⟩
-  rintro ⟨start, adds⟩
-  let m : System (List E) E N X :=
-    { toDynamics := Dynamics.mark tree (fun _ _ _ ↦ True)
-      force := fun w ↦ k.force w ∩ D
-      conduct := k.conduct
-      inertia := fun _ _ _ h ↦ (h.2 trivial).elim }
-  refine ⟨m, Dynamics.possible_mark _ _, ?_⟩
-  intro w
-  induction w with
-  | nil => simp [start, produced]
-  | cons e w ih =>
-    ext n
-    constructor
-    · rintro ⟨hn,hd⟩
-      refine ⟨⟨⟨hn,hd⟩, ?_⟩, hd⟩
-      by_cases old : n ∈ k.force w
-      · have prior : n ∈ produced k J m.force w ∩ D := ih ▸
-          (show n ∈ k.force w ∩ D from ⟨old,hd⟩)
-        exact Or.inl prior.1
-      · have change : k.force (e :: w) ≠ k.force w := fun eq ↦ old (eq ▸ hn)
-        have step : e :: w ∈ k.possible w e := by rw [frame]; exact rfl
-        exact Or.inr ⟨adds w e n hd hn old, k.recognized_of_change step change, fun h ↦ old h.1⟩
-    · exact fun h ↦ h.1.1
+  intro ped
+  have support : Supports D J k (fun w ↦ k.force w ∩ D) :=
+    ⟨fun _ ↦ Subset.rfl, fun _ _ _ _ _ old h ↦ old h.1,
+      fun _ _ _ _ _ gone h ↦ gone h.1, fun _ _ _ _ _ _ absent h ↦ (absent h.1).elim⟩
+  obtain ⟨m, hm, _⟩ := (exists_impact_force_iff frame _).mpr ⟨ped, support⟩
+  exact ⟨m, hm⟩
 
 /-- If recognition always requires a live grant, applying impact even to
 founding grants makes every recognized act impossible. -/
@@ -127,12 +182,8 @@ theorem Impact.no_bootstrap (h : Impact univ J k m)
     | cons e w ih =>
       apply Set.eq_empty_of_forall_notMem
       intro n hn
-      have hit : n ∈ produced k J m.force (e :: w) ∩ univ := by
-        rw [← h.2]
-        exact ⟨hn, trivial⟩
-      have old : produced k J m.force w = ∅ := by simpa [ih] using (h.2 w).symm
-      rcases hit.1.2 with prior | seed
-      · exact Set.notMem_empty _ (old ▸ prior)
+      rcases ((h.mem_cons_iff w e (mem_univ n)).mp hn).2 with old | seed
+      · exact ih.subset old
       · exact (needs w e _ seed.2.1).ne_empty ih
   exact fun w e ↦ Set.eq_empty_of_forall_notMem fun t ht ↦ (needs w e t ht).ne_empty (empty w)
 

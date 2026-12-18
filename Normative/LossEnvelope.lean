@@ -45,14 +45,8 @@ variable {u : P → ℕ}
 theorem le_lossEnvelope_iff :
     n ≤ lossEnvelope f y u x ↔
       n ≤ distance f x y ∧ ∀ q, n ≤ distance f x q + u q := by
-  unfold lossEnvelope
-  constructor
-  · intro h
-    exact ⟨h.trans (Nat.sInf_le (.inl rfl)),
-      fun q ↦ h.trans (Nat.sInf_le (.inr ⟨q, rfl⟩))⟩
-  · rintro ⟨direct, via⟩
-    exact (Nat.sInf_mem (s := {k | k = distance f x y ∨ ∃ q, k = distance f x q + u q})
-      ⟨_, .inl rfl⟩).elim (fun eq ↦ eq.symm ▸ direct) (fun ⟨q, eq⟩ ↦ eq.symm ▸ via q)
+  rw [lossEnvelope, le_csInf_iff' ⟨_, Or.inl rfl⟩]
+  simp [or_imp, forall_and]
 
 theorem Explains.loss_le_envelope [DecidableEq C] {A : P → Finset C} (ha : Explains f A)
     (cap : ∀ q, #(A q \ A y) ≤ u q) (x : P) : #(A x \ A y) ≤ lossEnvelope f y u x :=
@@ -60,9 +54,7 @@ theorem Explains.loss_le_envelope [DecidableEq C] {A : P → Finset C} (ha : Exp
     fun q ↦ (ha.loss_le_add x q y).trans (Nat.add_le_add_left (cap q) _)⟩
 
 theorem lossEnvelope_le (f u : P → ℕ) (y x : P) : lossEnvelope f y u x ≤ u x := by
-  have h := (le_lossEnvelope_iff.mp (le_refl (lossEnvelope f y u x))).2 x
-  have z := (Path.refl (f := f) x).bound
-  omega
+  simpa using (le_lossEnvelope_iff.mp (le_refl (lossEnvelope f y u x))).2 x
 
 theorem lossEnvelope_triangle (f u : P → ℕ) (y x q : P) :
     lossEnvelope f y u x ≤ distance f x q + lossEnvelope f y u q := by
@@ -91,15 +83,13 @@ theorem realize_lossEnvelope (hf : Monotone f) (cap : ∀ p, f p - f y ≤ u p) 
     have hu := (Path.up le (Path.refl (f := f) q)).bound
     have hd := (Path.down le (Path.refl (f := f) p)).bound
     omega
-  have initial : Explains f (fun p ↦ range (f p)) := ⟨range_mono.comp hf, fun _ ↦ card_range _⟩
-  have low (p q) := (initial.bounds p q).1.trans (initial.bounds p q).2
   have fits (p) : f p - f y ≤ g p := by
-    refine le_lossEnvelope_iff.mpr ⟨low p y, fun q ↦ ?_⟩
-    have := low p q
+    refine le_lossEnvelope_iff.mpr ⟨sub_le_distance hf p y, fun q ↦ ?_⟩
+    have := sub_le_distance hf p q
     have := cap q
     omega
   obtain ⟨A, ha, loss⟩ := realize_split bound steps
-  have zero := Nat.eq_zero_of_le_zero ((direct y).trans (Path.refl y).bound)
+  have zero : g y = 0 := by simpa using direct y
   exact ⟨A, ha, fun p ↦ loss p y zero (fits p)⟩
 
 /-- A common target turns interval feasibility into individual and

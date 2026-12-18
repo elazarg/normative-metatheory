@@ -15,7 +15,9 @@ namespace Normative
 
 /-- Silence, if possible, is a report in its own right. -/
 @[ext] structure Channel (S I : Type*) where
+  /-- Reports that may be issued in a given situation. -/
   outputs : S → Set I
+  /-- Every situation produces at least one possible report. -/
   total : ∀ s, (outputs s).Nonempty
 
 namespace Channel
@@ -25,6 +27,7 @@ variable {S I J X : Type*}
 /-- Situations consistent with one report. -/
 def cell (K : Channel S I) (i : I) : Set S := {s | i ∈ K.outputs s}
 
+/-- The nonempty cells of the channel, with duplicate cells identified. -/
 def cells (K : Channel S I) : Set (Set S) :=
   {A | ∃ i, (K.cell i).Nonempty ∧ A = K.cell i}
 
@@ -32,6 +35,7 @@ theorem covers (K : Channel S I) (s : S) : ∃ A ∈ K.cells, s ∈ A := by
   obtain ⟨i, hi⟩ := K.total s
   exact ⟨K.cell i, ⟨i, ⟨s, hi⟩, rfl⟩, hi⟩
 
+/-- Each possible report admits a response acceptable throughout its cell. -/
 def Works (K : Channel S I) (L : S → Set X) : Prop := Policy.OnReports K.cells L
 
 theorem works_iff (K : Channel S I) (L : S → Set X) :
@@ -59,11 +63,11 @@ theorem some_response_iff (K : Channel S I) (L : S → Set X) (i₀ : I) (x₀ :
       by_cases hi : (K.cell i).Nonempty
       · exact (works_iff ..).mp hw i hi
       · exact ⟨x₀, fun s hs => (hi ⟨s, hs⟩).elim⟩
-    refine ⟨fun i => if i = i₀ then x₀ else (h i).choose, by simp, fun i => ?_⟩
+    choose π hπ using h
+    refine ⟨Function.update π i₀ x₀, Function.update_self .., fun i ↦ ?_⟩
     by_cases hi : i = i₀
-    · subst i
-      simpa using h₀
-    · simpa [hi] using (h i).choose_spec
+    · simpa [hi] using h₀
+    · simpa [hi] using hπ i
 
 /-- Every rule consistent with the observation succeeds exactly when all
 still possible responses are acceptable, report by report. -/
@@ -160,13 +164,10 @@ theorem retrieval_iff {C : Type*} (v : S → I) (D : Channel I J) (c : S → C) 
     (((read v).seq D).withCue c).Refines (read a) ↔
     ∀ s t, c s = c t → ∀ j, j ∈ D.outputs (v s) → j ∈ D.outputs (v t) → a s = a t := by
   rw [refines_read_iff]
-  constructor
-  · intro h s t hc j hs ht
-    exact h s t (j, c s) ⟨⟨v s, rfl, hs⟩, rfl⟩ ⟨⟨v t, rfl, ht⟩, hc⟩
-  · rintro h s t ⟨j, z⟩ ⟨⟨i, hi, hs⟩, hz⟩ ⟨⟨k, hk, ht⟩, hz'⟩
-    change i = v s at hi
-    change k = v t at hk
-    exact h s t (hz.symm.trans hz') j (hi ▸ hs) (hk ▸ ht)
+  simp only [withCue, seq, read, Set.mem_ofPred_eq, Set.mem_singleton_iff,
+    Prod.forall, exists_eq_left]
+  exact ⟨fun h s t e j hs ht ↦ h s t j _ ⟨hs, rfl⟩ ⟨ht, e⟩,
+    fun h s t j _ hs ht ↦ h s t (hs.2.symm.trans ht.2) j hs.1 ht.1⟩
 
 end Channel
 end Normative

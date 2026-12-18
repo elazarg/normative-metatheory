@@ -12,16 +12,20 @@ replaces the live claims by the awards. -/
 
 namespace Normative.Hearing
 open Set Evidence
-open scoped Classical
 
 variable {C I G P E : Type*}
 
+/-- One finding per claim, with `none` for an open question. -/
 abbrev Verdict (C : Type*) := C → Option Bool
 
+/-- A docket entry recording a live duty or an issued finding. -/
 inductive Token (C : Type*) where
+  /-- A duty attached to the claim. -/
   | duty (c : C)
+  /-- An issued answer, including a decision to leave the question open. -/
   | finding (c : C) (answer : Option Bool)
 
+/-- Claims on which the verdict gives a positive finding. -/
 def affirmed (x : Verdict C) : Set C := {c | x c = some true}
 
 /-- A docket has no previous findings at the initial hearing. -/
@@ -37,6 +41,7 @@ def hearing (C : Type*) : Frame (Option (Verdict C)) (Verdict C) :=
 variable (before : Set C) (required : Verdict C) (counts : Verdict C → Prop)
   (effect : Verdict C → Set C)
 
+open scoped Classical in
 /-- The scope is one judge choosing at the initial point. On terminal
 points the conduct rule imposes no restrictions. -/
 noncomputable def trial :
@@ -71,6 +76,7 @@ theorem effects_agree_iff {x : Verdict C} (h : counts x) :
 
 variable [Preorder P] (issues : C → Issue I G P) (B : Set I)
 
+/-- The verdict obtained by applying the evidence rule to each issue. -/
 noncomputable def warranted : Verdict C := fun c ↦ warrant (issues c) B
 
 /-- A positive record suffices for the release experiment only under the
@@ -84,11 +90,13 @@ theorem live_iff_support {x : Verdict C}
   simp only [trial, ite_eq_left recognized]
   exact warrant_positive_iff _ _ (positive c)
 
+open scoped Classical in
 /-- Only live duties enter the account. A recorded finding makes no independent demand. -/
 noncomputable def account [Fintype C] (V : Set (Token C)) (profile : C → Finset E)
     (demand : C → ℕ) : Release.Account C E :=
   ⟨Finset.univ.filter (fun c ↦ Token.duty c ∈ V), profile, demand⟩
 
+open scoped Classical in
 theorem account_live [Fintype C] {x : Verdict C} (positive : ∀ c, false ∉ raw (issues c) B)
     (follows : x = warranted issues B) (recognized : counts x)
     (profile : C → Finset E) (demand : C → ℕ) :

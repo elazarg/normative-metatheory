@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Data.Set.Basic
+import Mathlib.Tactic.ByContra
 
 /-!
 # Outcomes under interventions
@@ -61,26 +62,20 @@ column satisfies H. Otherwise all the pairs avoiding H form a coupling. -/
 theorem forced_iff {P Q : Set O} (H : O → O → Prop) :
     (∀ R, Coupling P Q R → ∃ u v, R u v ∧ H u v) ↔
       (∃ u ∈ P, ∀ v ∈ Q, H u v) ∨ (∃ v ∈ Q, ∀ u ∈ P, H u v) := by
-  classical
   constructor
   · intro h
-    by_contra hn
-    have row : ∀ u ∈ P, ∃ v ∈ Q, ¬ H u v := by
-      intro u hu
-      by_contra h'
-      exact hn (.inl ⟨u, hu, fun v hv => Classical.byContradiction fun hh => h' ⟨v, hv, hh⟩⟩)
-    have col : ∀ v ∈ Q, ∃ u ∈ P, ¬ H u v := by
-      intro v hv
-      by_contra h'
-      exact hn (.inr ⟨v, hv, fun u hu => Classical.byContradiction fun hh => h' ⟨u, hu, hh⟩⟩)
-    have hc : Coupling P Q (fun u v => u ∈ P ∧ v ∈ Q ∧ ¬ H u v) := by
+    by_contra! bad
+    have hc : Coupling P Q (fun u v ↦ u ∈ P ∧ v ∈ Q ∧ ¬ H u v) := by
       constructor
-      · refine fun u => ⟨fun hu => ?_, fun ⟨_, hu, _⟩ => hu⟩
-        obtain ⟨v, hv, hh⟩ := row u hu
-        exact ⟨v, hu, hv, hh⟩
-      · refine fun v => ⟨fun hv => ?_, fun ⟨_, _, hv, _⟩ => hv⟩
-        obtain ⟨u, hu, hh⟩ := col v hv
-        exact ⟨u, hu, hv, hh⟩
+      · intro u
+        simp only [exists_and_left, iff_self_and]
+        exact bad.1 u
+      · intro v
+        constructor
+        · intro hv
+          obtain ⟨u, hu, hh⟩ := bad.2 v hv
+          exact ⟨u, hu, hv, hh⟩
+        · exact fun ⟨_, _, hv, _⟩ ↦ hv
     obtain ⟨_, _, ⟨_, _, nh⟩, hh⟩ := h _ hc
     exact nh hh
   · rintro (⟨u, hu, h⟩ | ⟨v, hv, h⟩) R hc

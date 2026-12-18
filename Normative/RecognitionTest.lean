@@ -11,16 +11,18 @@ recognition test. The bounds allow early termination at equality. -/
 namespace Normative.AttemptTable
 open Set Function
 
-private theorem stabilizes {α : Type} [Finite α] (s : ℕ → Set α)
-    (up : ∀ n, s n ⊆ s (n+1)) (step : ∀ n, s n = s (n+1) → s (n+1) = s (n+2)) :
-    s (Nat.card α) = s (Nat.card α + 1) := by
-  have growth (n) (ne : s n ≠ s (n+1)) : n < (s (n+1)).ncard := by
+/-- Count the elements gained, or the elements deleted by taking complements. -/
+private theorem stabilizes {α : Type} [Finite α] (f : Set α → Set α) (s : Set α)
+    (view : Set α → Set α) (inj : Injective view) (up : ∀ A, view A ⊆ view (f A)) :
+    f^[Nat.card α] s = f (f^[Nat.card α] s) := by
+  have lt (A : Set α) (ne : A ≠ f A) : (view A).ncard < (view (f A)).ncard :=
+    ncard_lt_ncard (ssubset_iff_subset_ne.mpr ⟨up A, inj.ne ne⟩)
+  have growth (n) (ne : f^[n] s ≠ f (f^[n] s)) : n < (view (f (f^[n] s))).ncard := by
     induction n with
-    | zero =>
-      exact (Nat.zero_le _).trans_lt (ncard_lt_ncard (ssubset_iff_subset_ne.mpr ⟨up _, ne⟩))
+    | zero => exact (Nat.zero_le _).trans_lt (lt _ ne)
     | succ n ih =>
-      have h := ih (mt (step n) ne)
-      exact lt_of_le_of_lt h (ncard_lt_ncard (ssubset_iff_subset_ne.mpr ⟨up _, ne⟩))
+      rw [iterate_succ_apply'] at ne ⊢
+      exact lt_of_le_of_lt (ih (mt (congrArg f) ne)) (lt _ ne)
   exact by_contra fun ne ↦ (growth _ ne).not_ge (ncard_le_card _)
 
 variable {P Q D E : Type} (t : AttemptTable E P Q D)
@@ -31,6 +33,7 @@ def grow (H : Set (Q → Q)) : Set (Q → Q) :=
   {a | a ∈ H ∨ (∃ h ∈ H, ∃ k ∈ H, a = h ∘ k) ∨
     ∃ h ∈ H, ∃ e, t.step e (h (t.root ∅)) ≠ h (t.root ∅) ∧ a = t.step e ∘ h}
 
+/-- Transformations obtained by iterating `grow` from the identity to stabilization. -/
 noncomputable def generated : Set (Q → Q) := t.grow^[Nat.card (Q → Q)] {id}
 
 /-- One simultaneous deletion round. Output contributions and masks
@@ -41,27 +44,16 @@ def prune (H : Set (Q → Q)) (W : Set (Row P Q)) : Set (Row P Q) :=
     (∀ h ∈ H, move h r ∈ W) ∧
     ∀ e, ∃ J, t.advance r e J ∈ W ∧ ∀ L, ∀ q ∈ r L, ¬(L ∩ J).Nonempty → t.step e q = q}
 
+/-- Rows left after iterating deletion from the full set of rows. -/
 noncomputable def survivors : Set (Row P Q) :=
   (t.prune t.generated)^[Nat.card (Row P Q)] univ
 
-private theorem stable_grow [Finite Q] : t.generated = t.grow t.generated := by
-  let s := fun n ↦ t.grow^[n] {id}
-  have next (n) : s (n+1) = t.grow (s n) := iterate_succ_apply' ..
-  have eq := stabilizes s (fun n ↦ by rw [next]; exact fun _ h ↦ Or.inl h)
-    (fun n h ↦ by rw [next (n+1), ← h, ← next]; exact h)
-  exact eq.trans (next _)
+private theorem stable_grow [Finite Q] : t.generated = t.grow t.generated :=
+  stabilizes t.grow {id} id injective_id fun _ _ h ↦ Or.inl h
 
 private theorem stable_prune [Finite P] [Finite Q] :
-    t.survivors = t.prune t.generated t.survivors := by
-  let s := fun n ↦ (t.prune t.generated)^[n] univ
-  have next (n) : s (n+1) = t.prune t.generated (s n) := iterate_succ_apply' ..
-  have eq := stabilizes (fun n ↦ (s n)ᶜ) (fun n ↦ by
-    apply compl_subset_compl.mpr
-    rw [next]
-    exact fun _ h ↦ h.1) (fun n h ↦ by
-      have he : s n = s (n+1) := compl_injective h
-      rw [next (n+1), ← he, ← next]; exact h)
-  exact (compl_injective eq).trans (next _)
+    t.survivors = t.prune t.generated t.survivors :=
+  stabilizes _ univ compl compl_injective fun _ ↦ compl_subset_compl.mpr fun _ h ↦ h.1
 
 theorem generated_subset {H W} (v : t.Viable H W) : t.generated ⊆ H := by
   suffices ∀ n : ℕ, t.grow^[n] {id} ⊆ H from this _

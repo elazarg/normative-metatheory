@@ -85,10 +85,10 @@ theorem same_guarantees_iff (I : Set H) (R : H → Set O) (J : Set S) (T : S →
     (∀ Y, (∀ h ∈ I, Secures (R h) Y) ↔ (∀ s ∈ J, Secures (T s) Y)) ↔
       replies I R = replies J T := by
   simp_rw [replies_iff]
-  cases replies I R <;> cases replies J T <;> simp
+  cases replies I R <;> cases replies J T <;> simp only [Option.some.injEq, exists_eq_left',
+    reduceCtorEq, false_and, exists_const, false_iff, iff_false, not_forall, not_not, implies_true]
   · exact ⟨_, Set.Subset.rfl⟩
   · exact ⟨_, Set.Subset.rfl⟩
-  · exact ⟨fun h ↦ Set.Subset.antisymm ((h _).mpr Set.Subset.rfl) ((h _).mp Set.Subset.rfl),
-      by rintro rfl Y; rfl⟩
+  · exact ⟨eq_of_forall_ge_iff, by rintro rfl Y; rfl⟩
 
 end Normative

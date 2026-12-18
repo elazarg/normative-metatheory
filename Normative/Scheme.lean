@@ -17,10 +17,15 @@ variable {A : Type*}
 /-- Fix the meaning and mandatory status of every candidate standard,
 the grants that would authorize each step, and any stock implications. -/
 structure Scheme (S E N : Type*) (X : A → Type*) where
+  /-- Possible occurrences before testing their recognition. -/
   frame : Frame S E
+  /-- Acts satisfying each standard at a given situation for a given actor. -/
   meets : S → ∀ a, N → Set (X a)
+  /-- Standards whose violations preclude permission when live. -/
   mandatory : S → Set N
+  /-- Standards that individually authorize the occurrence when live. -/
   grants : S → E → S → Set N
+  /-- Implications between live standards, possibly across situations. -/
   requires : S → N → S → N → Prop := fun _ _ _ _ ↦ False
 
 variable {S E N : Type*} {X : A → Type*}
@@ -29,6 +34,7 @@ namespace Scheme
 
 variable (c : Scheme S E N X)
 
+/-- The force map respects every stock implication. -/
 def closed (V : S → Set N) : Prop :=
   ∀ s n t m, c.requires s n t m → n ∈ V s → m ∈ V t
 
@@ -41,6 +47,7 @@ def kind : Kind S N X S (Set N) where
      Guidance.compliance (F ∩ c.mandatory s) (c.meets s a))
   gate := fun (G, F) ↦ (F ∩ G).Nonempty
 
+/-- Systems satisfying the scheme on its specified frame. -/
 def models := c.kind.models c.frame id c.grants
 
 theorem byUpperSet {c : Scheme S E N X} {k : System S E N X}

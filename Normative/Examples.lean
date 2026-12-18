@@ -10,12 +10,15 @@ public import Normative.Hearing
 namespace Normative.Examples
 open Set
 
+/-- Both targets are possible, but only the step to `true` counts. -/
 def split : Dynamics Bool Unit :=
   Dynamics.mark (fun _ _ ↦ univ) (fun _ _ t ↦ t = true)
 
+/-- The one-point dynamics in which every step counts. -/
 def collapsed : Dynamics Unit Unit :=
   Dynamics.mark (fun _ _ ↦ univ) (fun _ _ _ ↦ True)
 
+/-- Identify the two situations and forget the target of the step. -/
 def erase : Bool → Unit := fun _ ↦ ()
 
 /-- Preserving possible and recognized results separately can lose a rejection. -/
@@ -35,6 +38,7 @@ theorem lost_rejection :
 /-- The founding grant (false) survives and enacts a duty (true). -/
 def legis : Charter Unit Bool := ⟨fun _ ↦ {false}, fun _ _ ↦ univ⟩
 
+/-- The institution in which the founding grant authorizes enactment. -/
 noncomputable def assembly : System (List Unit) Unit Bool (fun _ : Unit ↦ Bool) :=
   legis.institution (fun _ n ↦ if n then {true} else univ) {false}
 
