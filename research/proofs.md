@@ -10,13 +10,18 @@ The question that led to the [inspection bound](recognition.md#counting-extra-si
 | [Loss of claims](../Normative/Recovery.lean) | Number two increasing groups separately. Only the second group needs to fit at the target. | [Partial interval data](identification.md#partial-losses-into-one-target) have a simultaneous greatest completion when feasible. Two intervals suffice to witness failure. |
 | [Comparison of reports](../Normative/ReportChoice.lean) | Offer every act outside the common intersection. This menu makes sense even when there is no minimal obstruction. | [Replacement on arbitrary files](reservations.md#arbitrary-files-and-actual-choice) and the exact extra condition on priorities for infinite menus. |
 | [Common witnesses](../Normative/CommonWitness.lean) and [report families](../Normative/Policy.lean) | Turn a missing sample into a task by asking the witness to name one absent record. | [Coverage of small samples](hyperproperties.md#pooling-the-records-of-several-explanations) characterizes when separate witnesses imply a common one for all tasks with a given certificate bound. |
+| [Report replacement](../Normative/ReportChoice.lean) | Keep one rejecting row per offered act. After minimizing the obstruction, keep one act per remaining row. | [The least separating file and menu](reservations.md#how-many-acts-does-a-separation-need) have equal finite sizes for fixed permissions. |
 | [Release inversion](../Normative/Release.lean) and [isolating tests](../Normative/TestDesign.lean) | Invert on occupied prefixes only. Orient several signed differences against the same account. | [Adaptive testing](observations.md#choosing-the-next-test-from-earlier-answers) takes linear worst-case cost at fixed positive demand. At sufficiently high demand every informative test can be forced on one path. |
 
-The first four rows have Lean proofs. The application of the interval test to fractional weights is a paper corollary. The adaptive bounds have mathematical arguments and the nine-test optimum for the worked example has an exhaustive Python check.
+The first five rows have Lean proofs. The application of the interval test to fractional weights is a paper corollary. The adaptive bounds have mathematical arguments and the nine-test optimum for the worked example has an exhaustive Python check.
+
+### What is the smallest menu that separates two reports?
+
+If a file with $k$ situations shows a loss, a menu with at most $k$ acts can show the same loss. The converse holds too. In fact one can shrink the original file and menu together, keeping a separation of equal finite sizes whenever either side was finite. See the [proof and the limit when permissions change](reservations.md#how-many-acts-does-a-separation-need) and [`Channel.Solves.separating_subsets`](../Normative/ReportChoice.lean).
 
 ## Next statements to formalize
 
-These are proof sketches. The first two give finite certificates without assuming that the entire system is finite.
+These are proof sketches. The first asks for a finite certificate without assuming that the entire system is finite.
 
 ### One positive observation and finitely many denials
 
@@ -27,12 +32,6 @@ Can an infinite body of evidence against a fixed scheme always be reduced to a f
 First prove **finite support for exclusion**. Every derivation excluding $(s,n)$ still goes through on finitely many of the denials. A veto uses one denial. A stock implication reuses the support of its premise. At an inertia step take the union of the supports for the transferred exclusion and for the exclusions of all eligible grants. Exclusion is monotone in the denials. Now apply `Scheme.exists_iff` and union the supports over all witnesses to one failed positive test.
 
 Both finiteness assumptions matter. A prohibition with infinitely many alternative witnesses can survive every finite set of denials of their presence. For the other assumption, require a duty live at the child, deny it at the parent and deny the presence of each of infinitely many alternative grants there. Every finite fragment permits a grant, but the complete denials force rejection and hence inertia. Use one edge, a duty distinct from the grants and no extra stock implications.
-
-### What is the smallest menu that separates two reports?
-
-Fix the permissible acts $L$ and two channels $K,D$. Allow arbitrary files but at most $k$ acts on the menu. Then $K$ can replace $D$ iff every nonempty [essential set](reservations.md#replacing-another-imperfect-report) of at most $k$ rows left together by $K$ is left together by $D$.
-
-For a failing report, keep one rejecting row per menu act, then minimize that finite subfile as in [`Channel.Solves.transfer`](../Normative/ReportChoice.lean). An empty menu on a nonempty file defeats both channels. In the other direction take just one separating act per essential row. They must be distinct. Thus the smallest separating menu and the smallest separating file have the same size whenever a finite separation exists. For [named reservations](../Normative/Reservations.lean) this is the minimum size of a set passing the private-claim test and separating the two channels.
 
 ### How many bits of conflict must an auditor keep?
 

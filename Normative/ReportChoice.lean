@@ -5,8 +5,9 @@ public import Normative.Objectives
 /-!
 # A fixed task with overlapping reports
 
-Vary both the file and the menu. On finite files it suffices to test
-minimal obstructions. Arbitrary files require the full intersection test.
+Vary both the file and the menu. If either is finite, a loss can
+be witnessed on equally many rows and acts. With neither restriction
+the full intersection test applies.
 -/
 
 @[expose] public section
@@ -86,51 +87,109 @@ theorem substitutes_id_iff_least (K : Channel S I) (L : S → Set X) :
     exact ⟨s, ⟨s, hs, rfl⟩, Subset.antisymm
       (fun _ good t ht ↦ least t ht (good s ⟨hs, rfl⟩)) (fun _ good t ht ↦ good t ht.1)⟩
 
-private theorem separation (K : Channel S I) (h : Essential L A) (ha : A.Nonempty) :
-    K.Solves L A {x | ∃ s ∈ A, x ∉ L s} ↔ ¬ K.Together A := by
-  constructor
-  · rintro hp ⟨i, sub⟩
+/-- Choose one act per row, rejected there and nowhere else in the
+file. The acts are distinct. Any old report leaves out some row and
+can use that row's act. One new report rules out the whole menu. -/
+private theorem separating_menu (hf : A.Finite) (ha : A.Nonempty)
+    (hk : K.Together A) (hd : ¬ D.Together A)
+    (w : ∀ s ∈ A, ∃ x ∈ M, x ∉ L s ∧ ∀ t ∈ A, t ≠ s → x ∈ L t) :
+    ∃ N ⊆ M, N.Finite ∧ N.ncard = A.ncard ∧ D.Solves L A N ∧ ¬ K.Solves L A N := by
+  let : Finite A := hf.to_subtype
+  choose act mem reject accept using fun s : A ↦ w s s.property
+  have inj : Function.Injective act := by
+    intro s t eq
+    apply Subtype.ext
+    by_contra ne
+    exact reject s (eq.symm ▸ accept t s s.property ne)
+  refine ⟨range act, ?_, finite_range _, ?_, ?_, ?_⟩
+  · rintro _ ⟨s, rfl⟩
+    exact mem s
+  · rw [ncard_range_of_injective inj, Nat.card_coe_set_eq]
+  · intro i _
+    obtain ⟨s, hs, miss⟩ := not_subset.mp fun sub ↦ hd ⟨i, sub⟩
+    refine ⟨act ⟨s, hs⟩, mem_range_self _, fun t ht ↦ accept ⟨s, hs⟩ t ht.1 ?_⟩
+    exact fun (e : t = s) ↦ miss (e ▸ ht.2)
+  · intro ok
+    obtain ⟨i, sub⟩ := hk
     obtain ⟨s, hs⟩ := ha
-    obtain ⟨x, ⟨t, ht, bad⟩, good⟩ := hp i ⟨s, hs, sub hs⟩
-    exact bad (good t ⟨ht, sub ht⟩)
-  · intro hn i _
-    obtain ⟨s, hs, hi⟩ := not_subset.mp fun sub => hn ⟨i, sub⟩
-    obtain ⟨x, hx, hgood⟩ := h s hs
-    exact ⟨x, ⟨s, hs, hx⟩, fun t ht => hgood t ht.1 (fun e => hi (e ▸ ht.2))⟩
+    obtain ⟨_, ⟨t, rfl⟩, good⟩ := ok i ⟨s, hs, sub hs⟩
+    exact reject t (good t ⟨t.property, sub t.property⟩)
+
+theorem Essential.separates (he : Essential L A) (hf : A.Finite) (ha : A.Nonempty)
+    (hk : K.Together A) (hd : ¬ D.Together A) :
+    ∃ M : Set X, M.Finite ∧ M.ncard = A.ncard ∧ D.Solves L A M ∧ ¬ K.Solves L A M := by
+  obtain ⟨M, _, h⟩ := separating_menu (L := L) (M := univ) hf ha hk hd
+    (by simpa [Essential] using he)
+  exact ⟨M, h⟩
+
+/-- When either side of a failed decision is finite, retain a finite
+group behind one new report. For a finite menu, one rejecting row
+per act suffices even if the original file is infinite. -/
+private theorem Solves.finite_failure (hp : D.Solves L F M) (bad : ¬ K.Solves L F M)
+    (fin : F.Finite ∨ M.Finite) :
+    M.Nonempty ∧ ∃ A ⊆ F, A.Finite ∧ K.Together A ∧ ¬ ∃ x ∈ M, ∀ s ∈ A, x ∈ L s := by
+  unfold Solves at bad
+  push Not at bad
+  obtain ⟨i, ⟨s, hs, _⟩, no⟩ := bad
+  obtain ⟨j, hj⟩ := D.total s
+  obtain ⟨x, hx, _⟩ := hp j ⟨s, hs, hj⟩
+  refine ⟨⟨x, hx⟩, ?_⟩
+  rcases fin with hf | hm
+  · refine ⟨_, inter_subset_left, hf.inter_of_left _, ⟨i, inter_subset_right⟩, ?_⟩
+    rintro ⟨a, ha, good⟩
+    obtain ⟨t, ht, reject⟩ := no a ha
+    exact reject (good t ht)
+  · let : Finite M := hm.to_subtype
+    choose row mem reject using fun x : M ↦ no x x.property
+    have sub : range row ⊆ F ∩ K.cell i := by
+      rintro _ ⟨x, rfl⟩
+      exact mem x
+    exact ⟨_, sub.trans inter_subset_left, finite_range _, ⟨i, sub.trans inter_subset_right⟩,
+      fun ⟨x, hx, good⟩ ↦ reject ⟨x, hx⟩ (good _ (mem_range_self _))⟩
+
+/-- Every separation with finite file or finite menu contains a
+separation on an essential subfile and an equally large submenu.
+The original channels and permissions stay fixed. -/
+theorem Solves.separating_subsets (hp : D.Solves L F M) (bad : ¬ K.Solves L F M)
+    (fin : F.Finite ∨ M.Finite) :
+    ∃ B ⊆ F, B.Finite ∧ (B.Nonempty ∧ Essential L B ∧ K.Together B ∧ ¬ D.Together B) ∧
+      ∃ N ⊆ M, N.Finite ∧ N.ncard = B.ncard ∧ D.Solves L B N ∧ ¬ K.Solves L B N := by
+  obtain ⟨⟨x₀, hx₀⟩, A, sub, ha, ⟨i, cell⟩, no⟩ := hp.finite_failure bad fin
+  let fail := fun B : Set S ↦ ¬ ∃ x ∈ M, ∀ t ∈ B, x ∈ L t
+  obtain ⟨B, ⟨hb, failB⟩, hmin⟩ := (ha.powerset.sep fail).exists_minimal ⟨_, Subset.rfl, no⟩
+  change B ⊆ A at hb
+  have ne : B.Nonempty := by
+    by_contra empty
+    exact failB ⟨x₀, hx₀, fun t ht ↦ (empty ⟨t, ht⟩).elim⟩
+  have hk : K.Together B := ⟨i, hb.trans cell⟩
+  have hd : ¬ D.Together B := by
+    rintro ⟨j, all⟩
+    obtain ⟨s, hs⟩ := ne
+    obtain ⟨x, hx, good⟩ := hp j ⟨s, sub (hb hs), all hs⟩
+    exact failB ⟨x, hx, fun t ht ↦ good t ⟨sub (hb ht), all ht⟩⟩
+  have w : ∀ s ∈ B, ∃ x ∈ M, x ∉ L s ∧ ∀ t ∈ B, t ≠ s → x ∈ L t := by
+    intro s hs
+    have good : ¬ fail (B \ {s}) := by
+      intro hn
+      have le : B ⊆ B \ {s} := hmin ⟨sdiff_subset.trans hb, hn⟩ sdiff_subset
+      exact (le hs).2 rfl
+    obtain ⟨x, hx, ok⟩ := not_not.mp good
+    refine ⟨x, hx, fun hxs ↦ failB ⟨x, hx, ?_⟩, fun t ht ne ↦ ok t ⟨ht, ne⟩⟩
+    intro t ht
+    by_cases e : t = s
+    · exact e.symm ▸ hxs
+    · exact ok t ⟨ht, e⟩
+  refine ⟨B, hb.trans sub, ha.subset hb, ⟨ne, ?_, hk, hd⟩, separating_menu (ha.subset hb) ne hk hd w⟩
+  intro s hs
+  obtain ⟨x, _, h⟩ := w s hs
+  exact ⟨x, h⟩
 
 theorem Solves.transfer (hp : D.Solves L F M) (hf : F.Finite)
     (h : ∀ B : Set S, B.Finite → B.Nonempty → Essential L B → K.Together B → D.Together B) :
     K.Solves L F M := by
-  intro i hi
-  obtain ⟨s, hs, _⟩ := hi
-  obtain ⟨j, hj⟩ := D.total s
-  obtain ⟨x₀, hx₀, _⟩ := hp j ⟨s, hs, hj⟩
   by_contra bad
-  let fail := fun B : Set S => ¬ ∃ x ∈ M, ∀ t ∈ B, x ∈ L t
-  have fin : (𝒫 (F ∩ K.cell i)).Finite := (hf.inter_of_left _).powerset
-  obtain ⟨B, ⟨hb, failB⟩, hmin⟩ :=
-    (fin.sep fail).exists_minimal ⟨_, Subset.rfl, bad⟩
-  change B ⊆ F ∩ K.cell i at hb
-  have ne : B.Nonempty := by
-    by_contra hn
-    exact failB ⟨x₀, hx₀, fun t ht => (hn ⟨t, ht⟩).elim⟩
-  have ess : Essential L B := by
-    intro t ht
-    have good : ¬ fail (B \ {t}) := by
-      intro hn
-      have sub : B ⊆ B \ {t} := hmin ⟨sdiff_subset.trans hb, hn⟩ sdiff_subset
-      exact (sub ht).2 rfl
-    obtain ⟨x, hx, ok⟩ := not_not.mp good
-    refine ⟨x, fun hxt => failB ⟨x, hx, ?_⟩, fun u hu he => ok u ⟨hu, he⟩⟩
-    intro u hu
-    by_cases e : u = t
-    · exact e.symm ▸ hxt
-    · exact ok u ⟨hu, e⟩
-  obtain ⟨k, sub⟩ := h B (hf.subset (hb.trans inter_subset_left)) ne ess
-    ⟨i, hb.trans inter_subset_right⟩
-  obtain ⟨t, ht⟩ := ne
-  obtain ⟨x, hx, good⟩ := hp k ⟨t, (hb ht).1, sub ht⟩
-  exact failB ⟨x, hx, fun u hu => good u ⟨(hb hu).1, sub hu⟩⟩
+  obtain ⟨B, _, fin, ⟨ne, ess, hk, hd⟩, _⟩ := hp.separating_subsets bad (.inl hf)
+  exact hd (h B fin ne ess hk)
 
 /-- Direction matters. A replacement may separate old obstructions,
 but must never introduce a new one. -/
@@ -140,8 +199,39 @@ theorem substitutes_iff (K : Channel S I) (D : Channel S J) (L : S → Set X) :
   constructor
   · intro h B hf hb he hk
     by_contra hn
-    exact (separation K he hb).mp (h B hf _ ((separation D he hb).mpr hn)) hk
-  · exact fun h _ hf _ hp => hp.transfer hf h
+    obtain ⟨M, _, _, ok, bad⟩ := he.separates hf hb hk hn
+    exact bad (h B hf M ok)
+  · exact fun h _ hf _ hp ↦ hp.transfer hf h
+
+/-- With at most k acts, even on arbitrary files, only essential
+groups of at most k situations can obstruct replacement. -/
+theorem substitutes_bounded_iff (K : Channel S I) (D : Channel S J) (L : S → Set X) (k : ℕ) :
+    (∀ F, ∀ M : Set X, M.Finite → M.ncard ≤ k → D.Solves L F M → K.Solves L F M) ↔
+    ∀ B : Set S, B.Finite → B.ncard ≤ k → B.Nonempty → Essential L B →
+      K.Together B → D.Together B := by
+  constructor
+  · intro h B hf size ne he hk
+    by_contra hd
+    obtain ⟨M, hm, eq, ok, bad⟩ := he.separates hf ne hk hd
+    exact bad (h B M hm (eq.le.trans size) ok)
+  · intro h F M hm size ok
+    by_contra bad
+    obtain ⟨B, _, hf, ⟨ne, he, hk, hd⟩, N, sub, _, eq, _⟩ :=
+      ok.separating_subsets bad (.inr hm)
+    exact hd (h B hf (eq.ge.trans ((ncard_le_ncard sub hm).trans size)) ne he hk)
+
+/-- The least finite separating file and the least finite separating
+menu have the same size. The unrestricted side may be infinite. -/
+theorem separation_size_iff (K : Channel S I) (D : Channel S J) (L : S → Set X) (k : ℕ) :
+    (∃ F : Set S, F.Finite ∧ F.ncard ≤ k ∧ ∃ M, D.Solves L F M ∧ ¬ K.Solves L F M) ↔
+    ∃ M : Set X, M.Finite ∧ M.ncard ≤ k ∧ ∃ F, D.Solves L F M ∧ ¬ K.Solves L F M := by
+  constructor
+  · rintro ⟨F, hf, size, M, ok, bad⟩
+    obtain ⟨B, sub, _, _, N, _, hn, eq, loss⟩ := ok.separating_subsets bad (.inl hf)
+    exact ⟨N, hn, eq.le.trans ((ncard_le_ncard sub hf).trans size), B, loss⟩
+  · rintro ⟨M, hm, size, F, ok, bad⟩
+    obtain ⟨B, _, hb, _, N, sub, _, eq, loss⟩ := ok.separating_subsets bad (.inr hm)
+    exact ⟨B, hb, eq.ge.trans ((ncard_le_ncard sub hm).trans size), N, loss⟩
 
 /-- Even an overlapping report matches full information on every finite
 file and menu precisely when it supports a priority ranking. -/

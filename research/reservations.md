@@ -63,9 +63,35 @@ This connects two [chapter 4](../theory/realization.md#overlapping-reports) resu
 
 The Lean theorems [`Recovery.replacement_iff`](../Normative/Reservations.lean) and [`Profiles.replacement_iff`](../Normative/Profiles.lean) give the two tests from counts. A private claim must be absent at every other record in the file, including those assigned to other profiles.
 
+### How many acts does a separation need?
+
+An office wants to test a new report against the old one. It can afford to try menus with at most $k$ acts. How many situations must a test cover? Keep the acceptable acts $L(s)$ fixed. A **separation** is a file and a menu on which the old channel $D$ admits a policy and the new channel $C$ does not.
+
+**Bounded replacement.** For menus of at most $k$ acts and arbitrary files, $C$ preserves every success of $D$ iff every nonempty essential set of at most $k$ situations left together by $C$ is also left together by $D$. The smallest finite separating menu and the smallest finite separating file have equal size whenever either exists.
+
+**Proof.** Start with any separation in which the file or the menu is finite. Pick a failing new report. If the file is finite, keep all rows behind that report. Otherwise keep one rejecting row behind it per offered act. Either way we have a finite obstruction. The menu must be nonempty since the old channel supplies a report at each situation and admits a policy.
+
+Minimize the obstruction by inclusion. For each remaining row choose a menu act that works after removing it. The removed row rejects this act and every other remaining row accepts it. Thus the rows form an essential set and the chosen acts are distinct. No old report can leave these rows together, since the original policy would then supply a common act. Each old report therefore misses a row and can use its chosen act. The new report still fails. This gives a separation **inside the original file and menu**, with equally many rows and acts.
+
+Conversely, given any essential set distinguishing the channels in this direction, take it as the file and offer one witnessing act per row. The same argument separates the channels. $\square$
+
+For named reservations, the least size is therefore the size of a smallest distinguishing set in which every record has a private claim. In the three-record example above, two-act menus cannot expose the loss even on larger files if the two channels agree on every pair.
+
+[Lean proofs](../Normative/ReportChoice.lean) of `Channel.Solves.separating_subsets`, `Channel.substitutes_bounded_iff` and `Channel.separation_size_iff`.
+
+**Why hold permissions fixed?** Four districts share one team per pair of districts. A team originally serves its two home districts. On a call from either, the dispatcher may receive that team's call sign. A change removes the call sign and adds one district to each team's service area.
+
+| Team | AB | AC | AD | BC | BD | CD |
+|---|---|---|---|---|---|---|
+| Added district | D | B | C | D | C | A |
+
+Every district gains teams. Yet the smallest separating file has **four districts** and the smallest separating menu has **six teams**. On all four districts, the original report AB forces the choice of AB, the only team originally covering both A and B. The same holds for every pair. Offering all six teams suffices under the original rule. Without a signal the dispatcher needs a team covering all four districts and none does.
+
+To see minimality, on any smaller file the original policy still needs the team for every pair present. On two districts that team still works. On three, one of the required teams now covers the triple. For ABC, ABD, ACD and BCD take AC, AB, AD and BC respectively. On a singleton every old choice remains available. This exhausts the possible losses. The [executable example](https://github.com/elazarg/law/tree/e72a0a401b9c54c1598ec3109d67cbf283dfbbe3/experiments/preservation) also checks all 1,024 file and menu combinations.
+
 ## Arbitrary files and actual choice
 
-Suppose the file and menu can both be infinite. A minimal failing subfile need no longer exist. The separating menu in the finite proof still works.
+Return to fixed permissions and allow both file and menu to be infinite. A minimal failing subfile need no longer exist. Instead we can offer every act outside the common intersection.
 
 Write $C(A)=\bigcap_{s\in A}L(s)$ for the **common acts** on $A$. Write $D_j$ for an old report cell. A new channel $K$ can replace $D$ on every file and menu iff every nonempty $A$ left together by $K$ admits an old report $j$ with
 

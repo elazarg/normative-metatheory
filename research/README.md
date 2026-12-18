@@ -60,7 +60,7 @@ The models in [chapter 1](../theory/systems.md) differ in the sources of their s
 
 ## Shared mathematics
 
-- [What else follows from the proofs?](proofs.md) traces five results to reusable proof steps and gives six further statements to formalize.
+- [What else follows from the proofs?](proofs.md) traces six results to reusable proof steps and gives five further statements to formalize.
 - [Constructions](constructions.md) gives the common calculations for dependence on a view, joint choice, generation, comparison and update.
 - [Interfaces](interfaces.md) asks which data must cross between two descriptions or survive into the future.
 - [Order theory](information.md) treats the fragment closed under arbitrary unions and intersections. The restrictions matter when a rule needs two inputs jointly.
