@@ -1,22 +1,41 @@
 # Normative metatheory
 
-Laws, moral codes and conventions guide conduct. They can also give people the power to change what others may or must do. A promise can create a duty, a creditor can release a debtor, and a court can settle a dispute even when its ruling is mistaken.
+We use the Lean 4 proof assistant to formalize **normative systems** such as legal systems, moral codes and conventions. These systems govern what people may or must do and who has the power to change those obligations.
 
-This project studies mathematical accounts of such **normative systems**. Two theories may describe the same rules in different terms. They may also agree on every decision we have observed and disagree about the effect of a single amendment. A **metatheory** compares the assumptions of these theories and the conclusions they entail.
+A **theory** makes assumptions about how a system works. Each system satisfying those assumptions is a **model** of the theory. A conclusion follows from the theory if it holds in every model. Our **metatheory** compares theories and proves when different rules give the same permissions, what decisions reveal about the rules and when people can comply with them given limited information.
 
-**[What a register must remember](theory/connections.md)** brings the results together through one decision. A club knows it owes one bus. That settles the budget for a voucher either team can use. It can still leave the treasurer unable to make a reservation in a team's name. The difference connects the source of the duty, the evidence for it, the identity of the claimant and the information required for action.
+[Mathematical introduction](theory/README.md) · [Lean proofs and build instructions](Normative/README.md) · [Worked example across the chapters](theory/connections.md)
+
+## What a system specifies
+
+An actor chooses an **act** from a **menu** of available options. A **frame** specifies the possible transitions from one situation to another when an event occurs. Issuing a ruling, for example, is an act for the judge and an event that can create a duty for someone else.
+
+A **standard** can impose a duty, recommend an act or grant a power. A [system](Normative/System.lean#L16-L28) on a frame specifies four things.
+
+| Concept | What the system specifies | Example from a club's rules |
+|---|---|---|
+| **Force** | Which standards apply in each situation | A Friday deadline for rosters, a recommendation to file by Thursday and a grant of authority to the secretary |
+| **Value** | How each actor's options rank, allowing ties and incomparable acts | Filing on Thursday ranks above filing on Friday |
+| **Guidance** | Which acts the actor may choose from each menu, possibly none | Both Thursday and Friday are permitted |
+| **Recognition** | Which possible transitions the system accepts or rejects | The secretary's acceptance of a late roster counts as registration |
+
+Value and guidance together describe **conduct**. The system also satisfies **inertia**, meaning that a rejected transition leaves the standards in force unchanged. A change in force therefore proves recognition. A recognized transition may leave every standard unchanged.
 
 ## Preference, permission and power
 
-Suppose a club requires teams to submit their rosters by Friday. It encourages submission by Thursday to give the organizers time to prepare. The secretary has authority to register a roster even after the deadline.
+A team filing on Saturday violates the deadline. The secretary still has the **power** to make the players eligible by registering the roster. Even the person exercising a power can act impermissibly. In a [Lean example](Normative/Examples.lean#L74-L84), a judge's forbidden ruling settles the issue and creates a duty.
 
-Filing on Thursday meets both standards. Filing on Friday meets only the binding one. The club therefore has a reason to prefer Thursday, although it permits either day. A team that files on Saturday breaks the rule. If the secretary registers the roster, the players are nevertheless eligible to play.
+The general definition leaves open how standards determine conduct and recognition. A [`Kind`](Normative/System.lean#L30-L39) restricts which standards can be in force. It supplies two rules, one for conduct and one for recognition. Each uses the standards in force and specified facts about the situation or event.
 
-The example separates three judgments. **Preference** compares the merits of the alternatives. **Permission** determines which of them the team may choose. **Power** concerns the effect of the secretary's act. The distinctions matter even when every team files on Thursday.
+One such kind, a [`Scheme`](Normative/Scheme.lean), uses the standards in force in three ways.
+
+- An act **ranks** at least as high as another exactly when it meets every standard the other meets.
+- An available act is **permitted** exactly when it meets every mandatory standard. This is why Friday is permitted even though Thursday is preferred.
+- A possible transition is **recognized** exactly when at least one grant of authority in force before the event covers it.
 
 ## Two rules for deriving permissions
 
-Consider two ways of deriving permissions from the club's standards. The first requires compliance with every binding standard. The second requires the best available option. Suppose Thursday ranks above Friday and both rank above Saturday.
+Hold the ranking fixed, with Thursday above Friday and Friday above Saturday. Compare the scheme's compliance rule with a rule requiring the best available option.
 
 | Days available to the team | Compliance with the deadline | Best available option |
 |---|---|---|
@@ -24,37 +43,40 @@ Consider two ways of deriving permissions from the club's standards. The first r
 | Thursday and Friday | Thursday or Friday | Thursday |
 | Saturday | No permitted option | Saturday |
 
-The first rule judges a filing against a fixed deadline. Adding Thursday to the available days cannot make a Friday filing late. The second rule compares Friday with its alternatives, so adding Thursday changes the verdict.
+The [representation theorem](Normative/Scheme.lean#L124-L136) characterizes the rankings and permissions a scheme can produce. If we may choose the standards and their meanings freely, two conditions are necessary and sufficient for each actor in each situation.
 
-The deadline illustrates **independence of the menu**. Holding the team and the situation fixed, an act that meets the deadline remains permissible on every menu that contains it. An act that misses the deadline remains impermissible even when it is the only option.
+1. **Independence of the menu.** An act's permission is the same on every menu containing it.
+2. **Positivity.** Every act ranked at least as high as a permitted act is also permitted.
 
-A second restriction arises when the same standards also determine the ranking. Suppose one act ranks at least as high as another exactly when it meets every standard the other meets. If the second act meets all the binding standards, the first must meet them too. Permission therefore extends to every act ranked at least as high as a permissible one, including acts tied with it.
+The deadline rule passes both tests. Requiring the best option fails the first because adding Thursday removes permission to file on Friday. [Chapter 1](theory/systems.md#joint-representation-of-rankings-permissions-and-recognition) proves that when both tests pass, we can also reproduce any specified pattern of recognition.
 
-[Chapter 1](theory/systems.md#joint-representation-of-rankings-permissions-and-recognition) proves a converse. If we are free to choose the standards, these two conditions suffice to represent the entire pattern of rankings and permissions. [Chapter 4](theory/realization.md#existence-and-uniqueness-from-partial-observations) studies the more demanding case in which the standards and their meanings are specified in advance.
+## What partial information determines
+
+An **explanation** is a model that fits the observations. A fact is **identified** if at least one explanation exists and all explanations agree on it.
+
+Suppose the club owes one bus to one of two teams. The register identifies the amount due but leaves open which team holds the **claim** to the bus. A voucher redeemable by either team works in both cases. A reservation in one team's name works in only one.
+
+A [policy](Normative/Channel.lean) assigns an act to each report. It succeeds exactly when the act chosen for each report works in every situation that could have produced it. [What a register must remember](theory/connections.md) shows how the identity of claims affects the cost of such a policy.
+
+## The mathematics and the Lean proofs
+
+The [four chapters](theory/README.md) give the assumptions and arguments. The [Lean library](Normative/README.md) contains machine-checked proofs of selected results.
+
+1. [Systems and their origins](theory/systems.md) compares accounts of how duties arise through practice, moral commitments and exercises of authority.
+2. [Evidence, rulings and discharge](theory/cases.md) distinguishes what the evidence warrants from what a ruling establishes. It also models how performance or release can end a duty.
+3. [The identity of claims](theory/recovery.md) uses counts to bound how many claims present in one record can be absent from another. The bounds are sharp when the records include the empty record and adding evidence preserves established claims.
+4. [The adequacy of a representation](theory/realization.md) studies what a summary preserves. For a [fixed scheme](theory/realization.md#existence-and-uniqueness-from-partial-observations), if the recorded tests admit any explanation, they admit a greatest one. At each situation it includes every standard that could be in force in any explanation.
+
+Case studies cover [compliance and alignment](theory/alignment.md), [responsibility for a missed inquiry](theory/responsibility.md) and [obligations over time](theory/time.md).
 
 ## From the literature to Lean
 
-We use Lean, a proof assistant, to formalize selected ideas from the literature and check what follows when we combine them.
+- [Van Benthem, Grossi and Liu](https://doi.org/10.1111/theo.12028) compare alternatives by the properties they satisfy. Our [ranking](Normative/Guidance.lean#L236-L246) makes acts incomparable when each meets a standard the other misses.
+- [Hansson](https://doi.org/10.1023/A:1004233913104) calls the extension of permission to equally good or better acts *positivity*. The [Lean definition](Normative/Guidance.lean#L50-L53) combines positivity with independence of the menu.
+- [Jones and Sergot](https://www.doc.ic.ac.uk/~mjs/publications/InstitPower.pdf) distinguish power from permission to exercise it. The [hearing model](Normative/Hearing.lean) gives separate rules for the verdict the judge may issue and the effect of the verdict actually issued.
 
-- **Preference.** [Van Benthem, Grossi and Liu](https://doi.org/10.1111/theo.12028) compare alternatives by the properties they satisfy. Our [Lean definition](Normative/Guidance.lean#L236-L246) compares acts by the standards they meet. If each act meets a standard the other misses, the two are incomparable.
-- **Permission.** [Hansson](https://doi.org/10.1023/A:1004233913104) calls the principle that permission extends to every equally good or better act *positivity*. The [Lean proof of the converse](Normative/Scheme.lean#L124-L136) combines positivity with independence of the menu.
-- **Power.** [Jones and Sergot](https://www.doc.ic.ac.uk/~mjs/publications/InstitPower.pdf) distinguish an official's power to change another person's obligations from permission to exercise that power. In a [worked example in Lean](Normative/Examples.lean#L74-L84), a judge's ruling is forbidden, yet it settles the issue and creates a duty.
+See the [reading list](REFERENCES.md), [research notes](research/README.md), [Horton's rescue problem](research/ethics.md#the-cost-of-a-rescue), [open problems](research/README.md#open-problems) and [experiment with anonymous definitions](experiment/README.md).
 
-The [discussion of Horton's rescue problem](research/ethics.md#the-cost-of-a-rescue) shows how much turns on the meaning of “better” when saving lives comes at great personal cost.
-
-## The research
-
-The [introduction](theory/README.md) develops a single example through the four chapters. Each chapter states its assumptions and gives the mathematical arguments. The [Lean library](Normative/README.md) contains computer-checked proofs of selected results.
-
-1. [Systems and their origins](theory/systems.md). A common description of standards, conduct and institutional change allows several accounts of law, morality and convention to be compared on the same terms.
-2. [Evidence, rulings and discharge](theory/cases.md). The facts of a case, the findings warranted by the record and the obligations that follow from a ruling can all differ.
-3. [The identity of claims](theory/recovery.md). The amounts due under different records can place sharp bounds on how many of the same obligations persist across them.
-4. [The adequacy of a representation](theory/realization.md). A summary may preserve the facts needed for a decision while losing the information needed to determine the effects of an act.
-
-Three case studies follow the club's decisions. [Compliance and alignment](theory/alignment.md) compares a record of timely filings with the guarantee a filing service can give when the available dates change. [Responsibility for a missed inquiry](theory/responsibility.md) examines what the dispatcher could have learned and remembered. [Obligations over time](theory/time.md) follows the team's claim for reimbursement and shows why an auditor might need to compare many cases to assess a single promise.
-
-The [research notes](research/README.md) examine alternative assumptions and [open problems](research/README.md#open-problems). The [reading list](REFERENCES.md) connects the models to work in philosophy, law and mathematics. A separate [experiment with anonymous definitions](experiment/README.md) examines how much of the intended interpretation readers could infer from the mathematics alone.
-
-The project grew out of work on [a language for expressing rules](https://github.com/elazarg/law). The models here are independent of that language. The conclusions concern the consequences of specified assumptions. Applying them to a particular dispute requires a separate account of which rules apply, how to interpret them and which facts are established.
+The project grew out of work on [a language for expressing rules](https://github.com/elazarg/law). The models here are independent of that language. Applying a result to a particular dispute requires an account of which rules apply, how to interpret them and which facts are established.
 
 [Discussions](https://github.com/elazarg/normative-metatheory/discussions) · [Contributing](CONTRIBUTING.md) · [Corrections](https://github.com/elazarg/normative-metatheory/issues/new/choose)
