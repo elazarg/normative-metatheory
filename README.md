@@ -14,12 +14,14 @@ A **standard** can impose a duty, recommend an act or grant a power. A [system](
 
 | Concept | What the system specifies | Example from a club's rules |
 |---|---|---|
-| **Force** | Which standards apply in each situation | A Friday deadline for rosters, a recommendation to file by Thursday and a grant of authority to the secretary |
+| **Standards in force** | Which duties, recommendations and grants of power apply in each situation | A Friday deadline for rosters, a recommendation to file by Thursday and a grant of authority to the secretary |
 | **Value** | How each actor's options rank, allowing ties and incomparable acts | Filing on Thursday ranks above filing on Friday |
 | **Guidance** | Which acts the actor may choose from each menu, possibly none | Both Thursday and Friday are permitted |
 | **Recognition** | Which possible transitions the system accepts or rejects | The secretary's acceptance of a late roster counts as registration |
 
-Value and guidance together describe **conduct**. The system also satisfies **inertia**, meaning that a rejected transition leaves the standards in force unchanged. A change in force therefore proves recognition. A recognized transition may leave every standard unchanged.
+Value and guidance together describe **conduct**.
+
+**Inertia** is a condition on transitions. If the system rejects a transition, the same standards are in force before and after it. A vote that adds a new filing requirement must therefore have counted. A vote to keep the existing rules can count too.
 
 ## Preference, permission and power
 

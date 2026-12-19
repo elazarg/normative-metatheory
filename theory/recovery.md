@@ -18,7 +18,7 @@ $$
 n(B,W)=\sum_{c\in F(B):\ \lambda(c)\cap W=\varnothing} w_c .
 $$
 
-This observes a part of guidance. Offer the debtor a menu of all allocations of at most $b$ units and ask whether any permissible action exists. Full compliance and exclusive credit give the displayed threshold. Varying the record compares possible hearings. A release changes actual force after the hearing.
+This observes a part of guidance. Offer the debtor a menu of all allocations of at most $b$ units and ask whether any permissible action exists. Full compliance and exclusive credit give the displayed threshold. Varying the record compares possible hearings. Exercising a release after the hearing ends the duties corresponding to the claims it covers.
 
 ## Identification by release
 

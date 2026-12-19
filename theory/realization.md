@@ -30,7 +30,7 @@ The same interpretation must work jointly across the chosen observations. For ex
 
 The [representation theorem in chapter 1](systems.md#joint-representation-of-rankings-permissions-and-recognition) allows us to choose a scheme after seeing the complete pattern of conduct and recognition. Here the scheme is given in advance. The observations can be partial, and a single assignment of standards to situations must account for all of them.
 
-Fix the frame, candidate standards, their contents $P_n(s,a)$, which are mandatory, and the grants $G(s,e,t)$ that could authorize each possible occurrence. Allow any fixed implications $(s,n)\Rightarrow(t,m)$ between live standards, including across dates. Use the [violation preorder](systems.md#from-force-to-guidance), require compliance with the mandatory part, and recognize an occurrence iff some eligible grant is live at its source. Require inertia. On recognition the implications are the only restrictions on how force changes.
+Fix the frame, candidate standards, their contents $P_n(s,a)$, which are mandatory, and the grants $G(s,e,t)$ that could authorize each possible occurrence. Allow any fixed implications $(s,n)\Rightarrow(t,m)$ between live standards, including across dates. Use the [violation preorder](systems.md#from-force-to-guidance), require compliance with the mandatory part, and recognize an occurrence iff some eligible grant is live at its source. Require inertia. On recognized transitions, only the specified implications restrict which standards can enter or leave the set.
 
 For each test the table gives a witness that must be live at $s$. The data may affirm, deny or omit any test.
 
@@ -51,7 +51,7 @@ Form the **least** set of excluded pairs $(s,n)$ satisfying three rules.
 
 Write $V^*(s)$ for the standards left at $s$. In particular, an empty grant list activates the third rule immediately. Missing evidence of recognition alone does not activate it.
 
-**Representation theorem.** A system exists iff every affirmed test has a witness in $V^*$. When one exists, $V^*$ is the greatest possible force. The corresponding system realizes every individually possible test in the table simultaneously.
+**Representation theorem.** A system exists iff every affirmed test has a witness in $V^*$. When one exists, $V^*$ is the greatest assignment under pointwise inclusion. Each $V^*(s)$ contains every standard that could be in force at $s$ in any solution. The corresponding system realizes every individually possible test in the table simultaneously.
 
 **Proof.** Every solution omits the exclusions. The first two rules follow from the observations and implications. In the third no solution can recognize the step, so inertia equates its endpoint stocks. Conversely take every surviving pair. The first two rules ensure the denials and implications hold. If this stock rejects a step, all its grants are excluded, so the third rule gives precisely the required equality. This constructs a system provided the affirmations have witnesses. A witness in any smaller solution survives in this one. $\square$
 
@@ -76,14 +76,14 @@ The result permits hidden recognition and histories that merge. A prescribed tra
 
 ## Preservation of recognition
 
-Use a surjection $p$ as above, preserve current force and keep event labels fixed. Suppose the description has possible successors $U_H(h,e)$ and recognized successors $T_H(h,e)\subseteq U_H(h,e)$. To preserve every possible result **together with whether the act counted**, require
+Let $p:H\to S$ be a surjection. Require the same standards to be in force at $h$ and $p(h)$, and keep event labels fixed. Suppose the description has possible successors $U_H(h,e)$ and recognized successors $T_H(h,e)\subseteq U_H(h,e)$. To preserve every possible result **together with whether the act counted**, require
 
 $$
 p[T_H(h,e)]=T(p(h),e),\qquad
 p[U_H(h,e)\setminus T_H(h,e)]=U(p(h),e)\setminus T(p(h),e).
 $$
 
-These equations permit every concrete step to project, and every target step to lift with the same recognition status from each representative. Induction gives both statements for finite paths. Conversely one-step paths suffice to test the equations. When the description satisfies inertia and target force is a function of concrete force, a lifted unrecognized step proves target inertia.
+These equations permit every concrete step to project, and every target step to lift with the same recognition status from each representative. Induction gives both statements for finite paths. Conversely one-step paths suffice to test the equations. Suppose the detailed system satisfies inertia and the standards in force at $p(h)$ depend only on those in force at $h$. Lifting a rejected step then proves inertia for the summary.
 
 **Why both equations matter.** A holder files a release after the debt has already been paid. In one outcome it is accepted and in another rejected. Both leave the same empty balance. Collapse the two outcomes to $t$. The images of *all* outcomes and of *accepted* outcomes are both $\lbrace t\rbrace$. Taking these images for $U,T$ would certify that the attempt always counts. The second equation fails because rejection was possible.
 

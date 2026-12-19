@@ -46,7 +46,7 @@ Choose one of two rules for the last term.
 | Declaratory | $F(\omega)$ |
 | Constitutive, with relief only on affirmation | $A(x)$ |
 
-The second replaces the entire docket, including removing any earlier claim left open. This is a substantive assumption. Both rules [settle the issued answers](../research/institutions.md#finality-and-fallibility) whenever the recognized successor set is nonempty. For $?$ this settles that the finding was left open. Every unrecognized successor preserves force. The rules give identical force on a recognized occurrence iff $F(\omega)=A(x)$.
+The second replaces the entire docket, including removing any earlier claim left open. This is a substantive assumption. Both rules [settle the issued answers](../research/institutions.md#finality-and-fallibility) whenever the recognized successor set is nonempty. For $?$ this settles that the finding was left open. At every rejected successor $t$, inertia gives $V(t)=V(\omega)$. At a recognized successor, the two rules give the same $V(t)$ iff $F(\omega)=A(x)$.
 
 Thus a ruling can settle a finding and still be unwarranted. Finality would further require the settlement to survive every recognized review path.
 
@@ -59,9 +59,9 @@ h_c(M)=\max(0,w_c-\#\lbrace j\mid (j,c)\in M\rbrace),\qquad
 Z(M)=\lbrace c\in F(t)\mid h_c(M)=0\rbrace .
 ```
 
-Full compliance requires an allowed allocation and $Z(M)=F(t)$. A recognized performance with allowed allocation $M$ removes exactly $Z(M)$ from force. This leaves the ruling tokens intact, even after all awarded claims have been discharged. Use cumulative credits if performance occurs in stages.
+Full compliance requires an allowed allocation and $Z(M)=F(t)$. A recognized performance with allowed allocation $M$ discharges exactly the claims in $Z(M)$. This leaves the ruling tokens intact, even after all awarded claims have been discharged. Use cumulative credits if performance occurs in stages.
 
-**One realization as a kind.** Take a tree with a hearing, possible releases as in the [next chapter](recovery.md), then one delivery before the deadline. Fix the initial stock, recognition of rulings, the record and the matching facts. Use one debtor for the docket. Recognize deliveries exactly when their credits are allowed. Inertia handles unrecognized occurrences. With one of the two effects chosen for rulings, these conditions fix force along the tree. For the judge require warrant and for the debtor full compliance. Treat releases by the designated holders and all remaining acts as permissible. In each role rank passing acts above failing acts, tie within each class and intersect the menu with the passing acts.
+**One realization as a kind.** Take a tree with a hearing, possible releases as in the [next chapter](recovery.md), then one delivery before the deadline. Fix the initial stock, recognition of rulings, the record and the matching facts. Use one debtor for the docket. Recognize deliveries exactly when their credits are allowed. Inertia handles unrecognized occurrences. With one of the two effects chosen for rulings, these conditions determine which standards are in force at every node. For the judge require warrant and for the debtor full compliance. Treat releases by the designated holders and all remaining acts as permissible. In each role rank passing acts above failing acts, tie within each class and intersect the menu with the passing acts.
 
 <a name="which-answers-can-be-combined"></a>
 

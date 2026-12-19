@@ -17,6 +17,10 @@ The [toolchain](../lean-toolchain) and [manifest](../lake-manifest.json) pin Lea
 
 For the same lint checks as CI, run `lake --wfail lint`. The build uses Mathlib’s standard linters except for its project-specific copyright header. It also checks documentation for public definitions, fields and constructors. The lint command runs the Batteries environment checks on `Normative`.
 
+## Reading the system definition
+
+In [`System`](System.lean#L19-L28), `k.force s` is the set of standards **in force** in situation `s`. The chapters write this set as $V(s)$. The field `k.inertia` is a proof that every rejected transition from $s$ to $t$ satisfies $V(t)=V(s)$. A recognized transition may add standards, remove them or leave the set unchanged.
+
 ## An example of a binding but unwarranted ruling
 
 The example [`unwarranted_award`](Examples.lean) illustrates how to read a theorem statement. Before `:= by` the statement describes a judge's answer and makes three claims about it. The answer is outside the permitted choices, it becomes the recorded finding, and it puts a duty in force. The lines after `by` prove these claims. [Hearing.lean](Hearing.lean) supplies the particular rules of the hearing that make this combination possible.
@@ -37,8 +41,8 @@ Use `import Normative` for the [whole library](../Normative.lean) or import a si
 
 | Subject | Modules and results |
 |---|---|
-| Generation from standards | [System](System.lean) gives the bijection with admissible force maps in `Kind.force_bijective`. The converse test `Kind.generated_iff` asks whether a whole family admits common rules at given inputs. |
-| Freely chosen standards | [Scheme](Scheme.lean) proves the exact restriction on conduct in `Scheme.free_iff`. The construction `Scheme.realize_constant` realizes every compatible profile and every pattern of recognition with constant force. |
+| Generation from standards | [System](System.lean) uses `Kind.force_bijective` to put models in bijection with the admissible assignments of standards to situations. The converse test `Kind.generated_iff` asks whether a whole family admits common rules at given inputs. |
+| Freely chosen standards | [Scheme](Scheme.lean) proves the exact restriction on conduct in `Scheme.free_iff`. The construction `Scheme.realize_constant` realizes every compatible profile and every pattern of recognition with the same standards in force everywhere. |
 | Partial observations | [Explanation](Explanation.lean) proves the [representation and identification tests](../theory/realization.md#existence-and-uniqueness-from-partial-observations) in `Scheme.exists_iff` and `Scheme.unique_iff`. The tests include unobserved recognition. |
 | Choice and the origins of standards | [Guidance](Guidance.lean) characterizes pairwise choice and represents every preorder by violations. [Origins](Origins.lean) treats social inputs, hidden acceptance and moral impact. [Authority](Authority.lean) proves the union law when each founding stock separately authorizes every step. |
 | Choice and permission | [Guidance](Guidance.lean) tests greatest and maximal representation. `Guidance.screen_eq_restrict_iff_closed` characterizes [when screening commutes with choice](../research/models.md#screening-and-restricting-a-menu). `Guidance.agrees_iff_smallest` tests agreement wherever compliance is possible. |

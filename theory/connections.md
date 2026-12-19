@@ -10,7 +10,7 @@ Suppose the club wants to simplify its register. What would it lose by keeping o
 
 | What the club asks | What connects the observations | Where the connection can fail |
 |---|---|---|
-| Did the secretary bind the club? | A live grant authorizes an update to force. A change in force proves recognition by [inertia](systems.md#a-frame-and-four-observations). | An accepted act can leave force unchanged. A change in guidance alone can come from a change in circumstances. |
+| Did the secretary bind the club? | A grant in force can give the secretary authority to bind the club. If signing creates a duty, [inertia](systems.md#a-frame-and-four-observations) implies that the signature counted. | A recognized act can leave all standards unchanged. A change in guidance alone can come from a change in circumstances. |
 | What will the panel establish? | [Evidence and warrant](cases.md) constrain the panel's permissible rulings. | A final ruling can be unwarranted. A warranted finding can be false. |
 | What does the club owe now? | A recognized constitutive ruling replaces the claims on the docket by the awards. | A declaratory ruling can leave the original obligations intact. |
 | How many buses are needed? | [Exclusive credit](recovery.md#observations-and-assumptions) turns live claims into a sum of demands. | The amount can hide which creditor can release a claim. |
