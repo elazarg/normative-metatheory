@@ -75,4 +75,4 @@ cat "$sample/response.md"
 
 The [generator](inputs.py) selects lines from the original snapshot. It checks each file against the [recorded SHA-256 values](digests.json), which identify the exact input bytes. After [setting up Lean](../Normative/README.md), run `lake env python3 experiment/inputs.py --check` to check all eleven inputs locally without calling a model.
 
-[Discussion of the experimental design](https://github.com/elazarg/normative-metatheory/discussions/2) · [Return to the project](../README.md)
+[Discussion of the experimental design](https://github.com/formal-law/normative-metatheory/discussions/2) · [Return to the project](../README.md)

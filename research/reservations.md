@@ -87,7 +87,7 @@ For named reservations, the least size is therefore the size of a smallest disti
 
 Every district gains teams. Yet the smallest separating file has **four districts** and the smallest separating menu has **six teams**. On all four districts, the original report AB forces the choice of AB, the only team originally covering both A and B. The same holds for every pair. Offering all six teams suffices under the original rule. Without a signal the dispatcher needs a team covering all four districts and none does.
 
-To see minimality, on any smaller file the original policy still needs the team for every pair present. On two districts that team still works. On three, one of the required teams now covers the triple. For ABC, ABD, ACD and BCD take AC, AB, AD and BC respectively. On a singleton every old choice remains available. This exhausts the possible losses. The [executable example](https://github.com/elazarg/law/tree/e72a0a401b9c54c1598ec3109d67cbf283dfbbe3/experiments/preservation) also checks all 1,024 file and menu combinations.
+To see minimality, on any smaller file the original policy still needs the team for every pair present. On two districts that team still works. On three, one of the required teams now covers the triple. For ABC, ABD, ACD and BCD take AC, AB, AD and BC respectively. On a singleton every old choice remains available. This exhausts the possible losses. The [executable example](https://github.com/formal-law/hereby/tree/e72a0a401b9c54c1598ec3109d67cbf283dfbbe3/experiments/preservation) also checks all 1,024 file and menu combinations.
 
 ## Arbitrary files and actual choice
 

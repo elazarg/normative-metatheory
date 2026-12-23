@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: Questions, examples and alternative theories
-    url: https://github.com/elazarg/normative-metatheory/discussions
+    url: https://github.com/formal-law/normative-metatheory/discussions
     about: Discuss an idea even if you have no proposed change to the text or code.

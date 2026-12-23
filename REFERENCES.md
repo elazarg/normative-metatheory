@@ -75,4 +75,4 @@ The [case of the missed inquiry](theory/responsibility.md) combines three lines 
 - [Mathematical antecedents of the recovery results](research/identification.md#mathematical-antecedents) compare the bounds in chapter 3 with related work on finite sets.
 - [The Lean proof guide](Normative/README.md) identifies the statements checked by computer and gives instructions for checking them yourself.
 
-If a model misses a distinction made in a source, a passage reference and a small example are especially helpful. [Discuss a reading](https://github.com/elazarg/normative-metatheory/discussions) · [Research index](research/README.md) · [Project home](README.md)
+If a model misses a distinction made in a source, a passage reference and a small example are especially helpful. [Discuss a reading](https://github.com/formal-law/normative-metatheory/discussions) · [Research index](research/README.md) · [Project home](README.md)

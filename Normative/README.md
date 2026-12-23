@@ -7,7 +7,7 @@ The [mathematical chapters](../theory/README.md) give arguments in ordinary math
 [Install Lean with Elan](https://lean-lang.org/install/). From a terminal run
 
 ```sh
-git clone https://github.com/elazarg/normative-metatheory.git
+git clone https://github.com/formal-law/normative-metatheory.git
 cd normative-metatheory
 lake exe cache get
 lake build
@@ -79,4 +79,4 @@ Use `import Normative` for the [whole library](../Normative.lean) or import a si
 
 The formal results have local hypotheses. Grant generation and moral impact use the full tree of finite event histories, with the newest event at the head of a list. A hearing has one judge and one ruling. The allocation test assumes interchangeable units and exclusive credit. The proofs leave merging histories, review procedures, more general matching rules and most of the alternative accounts in the research notes open.
 
-[Return to the introduction](../README.md) · [Read the chapters](../theory/README.md) · [Ask about a proof](https://github.com/elazarg/normative-metatheory/discussions)
+[Return to the introduction](../README.md) · [Read the chapters](../theory/README.md) · [Ask about a proof](https://github.com/formal-law/normative-metatheory/discussions)

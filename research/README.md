@@ -4,7 +4,7 @@ The [four chapters](../theory/README.md) study one family of models in detail. T
 
 For example, a ranking can be known in advance, in which case we can test whether a rule selects the highest ranked options. If the ranking is hidden, the same choices might be consistent with several rankings. The [comparison of observable implications](expressiveness.md#projection-onto-selected-observations) gives results of this kind across several theories.
 
-[Introduction](../theory/README.md) · [References](../REFERENCES.md) · [Proof guide](../Normative/README.md) · [Discuss a model](https://github.com/elazarg/normative-metatheory/discussions)
+[Introduction](../theory/README.md) · [References](../REFERENCES.md) · [Proof guide](../Normative/README.md) · [Discuss a model](https://github.com/formal-law/normative-metatheory/discussions)
 
 [What a register must remember](../theory/connections.md) connects the results on origins, claim identity, choice and auditing. The [priority tests](../theory/connections.md#when-priority-rules-can-replace-information) show why a separate ranking for each explanation and a single ranking across explanations can require very different information.
 

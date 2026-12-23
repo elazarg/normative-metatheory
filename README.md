@@ -79,6 +79,6 @@ Case studies cover [compliance and alignment](theory/alignment.md), [responsibil
 
 See the [reading list](REFERENCES.md), [research notes](research/README.md), [Horton's rescue problem](research/ethics.md#the-cost-of-a-rescue), [open problems](research/README.md#open-problems) and [experiment with anonymous definitions](experiment/README.md).
 
-The project grew out of work on [a language for expressing rules](https://github.com/elazarg/law). The models here are independent of that language. Applying a result to a particular dispute requires an account of which rules apply, how to interpret them and which facts are established.
+The project grew out of work on [a language for expressing rules](https://github.com/formal-law/hereby). The models here are independent of that language. Applying a result to a particular dispute requires an account of which rules apply, how to interpret them and which facts are established.
 
-[Discussions](https://github.com/elazarg/normative-metatheory/discussions) · [Contributing](CONTRIBUTING.md) · [Corrections](https://github.com/elazarg/normative-metatheory/issues/new/choose)
+[Discussions](https://github.com/formal-law/normative-metatheory/discussions) · [Contributing](CONTRIBUTING.md) · [Corrections](https://github.com/formal-law/normative-metatheory/issues/new/choose)

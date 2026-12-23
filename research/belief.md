@@ -70,7 +70,7 @@ The threshold is met if and only if $q\ge 6r$.
 
 **Bounds from individual error rates.** On clear days the two positive reports must overlap on at least $3/5$ of days. On blocked days they can overlap on at most $1/5$. Thus the chance after two positive reports can be as low as $3/5$. This happens if the scouts' mistakes never coincide on clear days and always coincide on blocked days. Conversely, if mistakes never coincide on blocked days, two positive reports guarantee a clear gate. Mixing these accounts gives every intermediate value. The individual rates alone leave the decision open.
 
-The [executable example in Law](https://github.com/elazarg/law/blob/main/experiments/confidence/README.md#a-second-note-counts-only-as-far-as-it-is-separate) checks the independent and copied cases. The calculation here also covers other patterns of dependence. The probability describes the evidence. The [standard for a decision](adjudication.md#standards-of-proof-and-findings-of-fact) supplies the cutoff. Neither fact establishes who has authority to order departure.
+The [executable example in Law](https://github.com/formal-law/hereby/blob/main/experiments/confidence/README.md#a-second-note-counts-only-as-far-as-it-is-separate) checks the independent and copied cases. The calculation here also covers other patterns of dependence. The probability describes the evidence. The [standard for a decision](adjudication.md#standards-of-proof-and-findings-of-fact) supplies the cutoff. Neither fact establishes who has authority to order departure.
 
 ## Individual, distributed and common knowledge
 
